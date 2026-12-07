@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
@@ -123,12 +123,22 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:4px 0 4px}
 .lrow svg{width:44px;height:44px;flex:none}.lrow .nm{flex:1;min-width:0;font-weight:600;font-size:14px}.lrow small{display:block;font-size:12px;color:var(--muted);font-weight:400}
 .lrow .ch{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}.lrow .ch b{display:block;color:var(--gold);font-family:var(--display);font-weight:500}
 .rollbox{position:relative;overflow:hidden;border-radius:18px;background:#0a0713;border:1px solid var(--violet);box-shadow:inset 0 0 30px rgba(168,85,247,.3),0 0 26px rgba(168,85,247,.3);padding:12px 0;margin-bottom:14px}
+.rollbox{transition:border-color .8s,box-shadow .8s}
+.rollbox.rrspin{border-color:var(--rc)!important;box-shadow:inset 0 0 36px var(--rc),0 0 36px var(--rc)!important}
+.rollbox.rrdone{border-color:var(--rc)!important;box-shadow:inset 0 0 56px var(--rc),0 0 56px var(--rc)!important;animation:rrp .55s ease-out}
+@keyframes rrp{0%,100%{transform:scale(1)}35%{transform:scale(1.013)}}
+.pbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:4px 0 6px;padding:0 2px}
+.pbg{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.pbf{height:100%;border-radius:3px;background:linear-gradient(90deg,#4ade80,#e8c468);transition:width .5s;min-width:4px}
+.pbar.full .pbf{background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pbpulse .9s ease-in-out infinite}
+@keyframes pbpulse{50%{box-shadow:0 0 18px var(--gold)}}
 .rollbox::before,.rollbox::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
 .rollbox::before{left:0;background:linear-gradient(90deg,#0a0713,transparent)}.rollbox::after{right:0;background:linear-gradient(270deg,#0a0713,transparent)}
 .marker{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold);box-shadow:0 0 14px var(--gold);z-index:3}
 .strip{display:flex;gap:8px;will-change:transform}
-.rt{flex:none;width:104px;padding:8px 6px 6px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);border-bottom:3px solid var(--rc);text-align:center}
-.rt svg{width:72px;height:72px}.rt small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{flex:none;width:104px;padding:8px 6px 6px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);border-bottom:3px solid var(--rc);text-align:center;position:relative;overflow:hidden}
+.rt svg{width:72px;height:72px;position:relative;z-index:1}.rt small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:1}
+.rt .gvbg{z-index:0}
 .sellbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.sellbar .sub{margin:0;flex:1;min-width:140px}
 .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,2,8,.78);backdrop-filter:blur(6px);z-index:20}
 .modal.on{display:flex}
@@ -427,6 +437,14 @@ button.pill.lv{cursor:pointer}
 .rkm.boom{animation:bm .5s}@keyframes bm{0%{transform:scale(1.5)}100%{transform:scale(1)}}
 .rkp{position:absolute;left:0;right:0;top:calc(12px + clamp(34px,10vw,46px) + 8px);text-align:center;font-weight:800;font-size:13px;color:#d9c9a0;z-index:2;pointer-events:none}
 .rkhist{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.rkpity{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:700;margin:6px 0;border:1px solid;cursor:default}
+.rkpity.rp1{color:#c084fc;border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.08);animation:rkpg .9s ease-in-out infinite}
+.rkpity.rp2{color:#e8c468;border-color:rgba(232,196,104,.5);background:rgba(232,196,104,.1);animation:rkpg2 .8s ease-in-out infinite}
+@keyframes rkpg{50%{box-shadow:0 0 14px rgba(192,132,252,.4)}}
+@keyframes rkpg2{50%{box-shadow:0 0 22px rgba(232,196,104,.55)}}
+.rknm{font-size:12px;color:#f87171;font-weight:700;margin-top:4px;animation:rknma .4s ease-out}
+.rknm.stre{color:#fbbf24}
+@keyframes rknma{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .hp{flex:none;padding:5px 10px;border-radius:999px;font-family:var(--display);font-size:11px;border:1px solid var(--line);background:var(--panel)}
 .hp.lo{color:#ff8fa3;border-color:rgba(255,77,109,.4)}.hp.mid{color:var(--gold);border-color:var(--gold-d)}.hp.hi{color:#c084fc;border-color:var(--violet)}.hp.max{color:#ff4d8d;border-color:#ff4d8d;box-shadow:0 0 12px rgba(255,77,141,.4)}
 .hp.won{background:rgba(74,222,128,.1)}
@@ -469,6 +487,9 @@ nav button span{font-size:10.5px;filter:none;line-height:1.1}
 .qty{margin-bottom:12px}
 .qsum{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);font-weight:700;padding:0 4px}
 .qsum span:first-child{color:var(--text)}
+.qtog{display:flex;align-items:center;gap:8px;margin:8px 0 4px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none}
+.qtog input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;flex:none}
+.qtog:has(input:checked) span{color:var(--gold);font-weight:600}
 .qsum.bad span:first-child{color:var(--bad)}
 .cdstrip{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;margin-top:6px}
 .cdstrip .mini{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--rc)}
@@ -502,7 +523,39 @@ nav button span{font-size:10.5px;filter:none;line-height:1.1}
 .wst{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;min-height:16px}
 .upchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:30px}
 .uc{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--text)}
+/* referral */
+.reflink-card{display:flex;flex-direction:column;gap:10px}
+.reflink-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.reflink-code{flex:1;font-size:11px;color:var(--gold);word-break:break-all;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace}
+.ref-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ref-stat{text-align:center;padding:14px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ref-stat b{display:block;font-size:28px;font-family:var(--display);font-weight:700;color:var(--gold)}
+.ref-stat span{font-size:12px;color:var(--muted);margin-top:2px;display:block}
+.ref-mile{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.ref-mile:last-child{border-bottom:none}
+.ref-mile .rm-left{display:flex;align-items:center;gap:10px}
+.ref-mile .rm-ico{font-size:22px;width:36px;text-align:center}
+.ref-mile .rm-label{font-size:13px;font-weight:700}
+.ref-mile .rm-sub{font-size:11.5px;color:var(--muted)}
+.ref-mile .rm-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+.ref-mile.done .rm-badge{background:rgba(232,196,104,.12);color:var(--gold);border-color:var(--gold-d)}
+.ref-how{padding-left:18px;display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
+.ref-how li{font-size:13.5px;line-height:1.5;color:var(--text)}
+.ref-friend{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ref-friend:last-child{border-bottom:none}
+.ref-friend .rf-av{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ref-friend .rf-nm{flex:1;font-size:13px;font-weight:700}
+.ref-friend .rf-op{font-size:11.5px;color:var(--muted)}
+.ref-friend .rf-earn{font-size:12px;color:var(--gold);font-weight:700}
+.ref-tile{border-color:rgba(74,222,128,.25)!important}
+.ref-tile:hover,.ref-tile:active{border-color:#4ade80!important;box-shadow:0 0 20px rgba(74,222,128,.25)!important}
+/* end referral */
 .uc i{width:8px;height:8px;border-radius:50%}.uc.g i{background:var(--gold);box-shadow:0 0 8px var(--gold)}.uc.v i{background:#a855f7;box-shadow:0 0 8px #a855f7}.uc.x{color:var(--gold);border-color:var(--gold-d);font-family:var(--display)}
+.uc.uphook{font-size:11.5px}
+.uc.uphook.hot{color:#fb923c;border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.12);animation:uphk .9s ease-in-out infinite}
+.uc.uphook.drain{color:#38bdf8;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.1)}
+.uc.uphook.first{color:#c084fc;border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.1);animation:uphk .9s ease-in-out infinite}
+@keyframes uphk{50%{box-shadow:0 0 10px rgba(251,146,60,.45)}}
 .uparena.run{border-color:var(--rc,var(--violet))}.uparena.run .upp{opacity:.78}
 .upgo{margin:0 0 14px;min-height:56px;font-size:17px;letter-spacing:.02em}
 .upcond{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
@@ -525,7 +578,7 @@ nav button span{font-size:10.5px;filter:none;line-height:1.1}
 .ucd .ck{position:absolute;top:6px;right:6px;z-index:2;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#1a1204;background:var(--gold)}
 .ucd .dop{position:relative;z-index:1}
 .ucd.more,.upgrid .more{grid-column:1/-1}
-.revc{position:relative}.revc>*{position:relative;z-index:1}
+.revc{position:relative;overflow:hidden}.revc>*{position:relative;z-index:1}.revc .gvbg,.revc .gvrays,.revc .gvs{z-index:0}
 .rays{position:absolute!important;z-index:0!important;left:50%;top:92px;width:460px;height:460px;margin:-230px 0 0 -230px;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,transparent 0 9deg,color-mix(in srgb,var(--rc) 38%,transparent) 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 66%);mask:radial-gradient(circle,#000 8%,transparent 66%);animation:spin 14s linear infinite}
 @media(max-width:640px){
@@ -856,7 +909,7 @@ button.gc.ucd:active,.gct:active{transform:scale(.97)}
 .gvrt{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rc)}
 .gvs{position:absolute;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:gvs 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes gvs{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:.95;transform:scale(1.1)}}
-.r5.gview .gvs{background:#ff9cc0}.r4.gview .gvs{background:#fde68a}
+.r5.gview .gvs,.r5.revc .gvs{background:#ff9cc0}.r4.gview .gvs,.r4.revc .gvs{background:#fde68a}
 .gvdr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .gvc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:12px;background:var(--panel2);border:1px solid rgba(255,255,255,.08);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .gvc span{font-size:12px;font-weight:700;line-height:1.2}.gvc b{color:var(--gold);font-size:13px}.gvc small{font-size:11px;color:var(--muted)}
@@ -911,9 +964,10 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M10 18h4"/></symbol>
 <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 7h14l-1 13H6z"/><path d="M9 10a3 3 0 0 0 6 0"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
 <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+<symbol id="i-ref" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 21c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/><circle cx="19" cy="8" r="2.5"/><path d="M17 20.5c0-2.5 1.5-4 4-4.2"/></symbol>
 </defs></svg>
 <div class="splash" id="splash"><canvas id="spg"></canvas><canvas id="spc"></canvas><div class="sp-in"><div class="sp-tag" data-i="splash.tag"></div><div class="sp-bar"><i id="spbar"></i></div></div><button class="sp-skip" id="spSkip" data-i="splash.skip"></button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -944,9 +998,8 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
       <button class="tile" data-go="rating"><svg class="ic"><use href="#i-trophy"/></svg><div><b data-i="n.rating"></b><em data-i="tile.rating"></em></div></button>
       <button class="tile" data-go="shop"><svg class="ic"><use href="#i-shop"/></svg><div><b data-i="n.shop"></b><em id="tileShop"></em></div></button>
       <button class="tile" data-go="profile"><svg class="ic"><use href="#i-user"/></svg><div><b data-i="n.profile"></b><em data-i="tile.profile"></em></div></button>
+      <button class="tile ref-tile" data-go="ref"><svg class="ic" style="color:#4ade80;filter:drop-shadow(0 0 8px rgba(74,222,128,.5))"><use href="#i-ref"/></svg><div><b data-i="n.ref"></b><em data-i="tile.ref"></em></div></button>
     </div>
-    <p class="note" data-i="home.note"></p>
-    <p class="note" id="modeNote" hidden></p>
   </section>
 
   <section class="view" id="v-cases">
@@ -971,6 +1024,8 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
       <div class="qsum" id="qsum"></div>
     </div>
     <button class="btn gold block" id="cdBtn"></button>
+    <label class="qtog" id="qtog"><input type="checkbox" id="qtogCb"><span data-i="case.quick"></span></label>
+    <div class="pbar" id="pityBar" hidden><span id="pityIco">🔥</span><div class="pbg"><div class="pbf" id="pityFill"></div></div><span id="pityTxt"></span></div>
     <div class="cdstrip" id="cdStrip"></div>
   </section>
 
@@ -1037,7 +1092,6 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 
   <section class="view" id="v-profile">
     <div id="profBody"></div>
-    <p class="note" data-i="prof.note"></p>
   </section>
 
   <section class="view" id="v-settings">
@@ -1054,6 +1108,36 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
   <section class="view" id="v-user">
     <button class="btn ghost sm" data-go="rating" style="margin-bottom:14px" data-i="user.back"></button>
     <div id="userBody"></div>
+  </section>
+
+  <section class="view" id="v-ref">
+    <h2 data-i="n.ref"></h2>
+    <p class="sub" data-i="ref.sub"></p>
+    <div class="card reflink-card">
+      <div class="ch3" data-i="ref.link"></div>
+      <div class="reflink-row" id="refLinkRow">
+        <code class="reflink-code" id="refLinkCode">—</code>
+        <button class="btn ghost sm" id="refCopyBtn" data-i="ref.copy"></button>
+      </div>
+      <button class="btn gold block" id="refShareBtn" data-i="ref.share"></button>
+    </div>
+    <div class="card" id="refStatsCard">
+      <div class="ref-stats-grid" id="refStatsGrid"></div>
+    </div>
+    <div class="card" id="refMilesCard">
+      <div class="ch3" data-i="ref.milesH"></div>
+      <div id="refMilesList"></div>
+    </div>
+    <div class="card">
+      <div class="ch3" data-i="ref.howH"></div>
+      <ol class="ref-how" id="refHow">
+        <li data-i="ref.how1"></li>
+        <li data-i="ref.how2"></li>
+        <li data-i="ref.how3"></li>
+        <li data-i="ref.how4"></li>
+      </ol>
+    </div>
+    <div id="refFriendsList"></div>
   </section>
 
   <section class="view" id="v-upgrade">
@@ -1085,6 +1169,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
     <p class="sub" data-i="rk.sub"></p>
     <p class="note" id="rkOff" hidden data-i="rk.offline"></p>
     <div class="rkhist" id="rkHist"></div>
+    <div id="rkPity" hidden></div>
     <div class="rk" id="rkBox"><canvas id="rkc"></canvas><div class="rkfx" id="rkFx" aria-hidden="true"></div><div class="rkm dim" id="rkm">×1.00</div><div class="rkp" id="rkp"></div><button class="sndb" type="button"></button></div>
     <div class="rkpc" id="rkPc"></div>
     <div class="result" id="rkRes" aria-live="polite"></div>
@@ -1961,6 +2046,8 @@ var RKR=.12,RK_RTP=.97,RK_MAX=250;
 function rkMult(ms){return Math.floor(Math.exp(RKR*ms/1000)*100)/100}
 function rkT(c){return Math.log(c)/RKR*1000}
 function rkCrash(u){var c=Math.min(RK_MAX,Math.floor(RK_RTP*100/(1-u))/100);return c<1?1:c}
+/* Pity crash: мінімальний множник після серії програшів — ремапуємо u щоб crash >= minMult. */
+function rkCrashMin(u,minMult){var uMin=Math.max(0,1-RK_RTP/minMult);return rkCrash(uMin+(1-uMin)*u)}
 
 var AV=["🦊","🐼","🐯","🦁","🐸","🐙","🦉","🐺","🦄","🐲","🐧","🦋","🐝","🐢","🦈","🐳","🐱","🐶","🐰","🐻","🦖","🦜","🪐","🌙"];
 var SC=[["frame","Рамки"],["effect","Ефекти профілю"],["theme","Теми"],["nickc","Кольори ніка"],["vip","VIP-статуси"],["badge","Значки"],["title","Титули"],["bg","Фони профілю"],["anav","Анімовані аватари"],["deco","Декор"],["lrow","Рейтинг: ефекти рядка"],["skin","Оформлення інвентарю"],["bundle","Сезонні набори"]];
@@ -2145,13 +2232,13 @@ function day(t){return new Date(t).toISOString().slice(0,10)}
 function init(now,name){return norm({cur:2,bal:420,inv:[],hist:[],cases:0,best:0,sold:0,seq:0,streak:{n:0,last:"",run:0,max:0},day:"",dc:{},cl:{}},now||Date.now(),name)}
 function norm(s,now,name){
   var d=day(now);if(s.day!==d){s.day=d;s.dc={login:1,cases:0,rk:0,ups:0,sells:0};s.cl={};if(!s.st)s.st={};s.st.days=(s.st.days||0)+1}
-  if(!s.st)s.st={days:1};['wag','md','un','ul','uv','um','s5','s5m','rbm','rq','r2','rm','days'].forEach(function(k){if(!s.st[k])s.st[k]=0});
+  if(!s.st)s.st={days:1};['wag','md','un','ul','uv','um','s5','s5m','rbm','rq','r2','rm','days','cmn'].forEach(function(k){if(!s.st[k])s.st[k]=0});
   if(!s.prof)s.prof={nick:name||"",av:{t:"emoji",v:"🦊"},joined:now,nc:0,paid:0,eq:{}};
   if(!s.prof.nick&&name)s.prof.nick=name;
   if(!s.rk)s.rk={best:1,pts:0,runs:0,crashes:0,bestPts:0,v:2};if(s.rk.bestPts===undefined)s.rk.bestPts=0;delete s._rk;
   if(!s.rkh)s.rkh=[];
   if(s.rk.v!==2){s.rk.v=2;s.rk.pts=0;s.rk.bestPts=0;s.rkh=[]}
-  if(s.ups===undefined)s.ups=0;if(s.upw===undefined)s.upw=0;
+  if(s.ups===undefined)s.ups=0;if(s.upw===undefined)s.upw=0;if(s.st.upcons===undefined)s.st.upcons=0;
   if(!s.fr){s.fr=[0,0,0,0,0,0];if(s.col)Object.keys(s.col).forEach(function(g){if(GIFT[g])s.fr[GIFT[g].ri]+=s.col[g].n});else s.inv.forEach(function(i){if(GIFT[i.g])s.fr[GIFT[i.g].ri]++})}
   delete s.col;if(!s.cu)s.cu={};if(!s.dh)s.dh=[];if(!s.rh)s.rh=[];migGifts(s);
   if(s.cur!==2){/* одноразово: ⭐ → ⭐ (баланс, грошові лічильники, історія, колекційні бонуси) */var K=1/CUR;s.bal=Math.round(s.bal*K);
@@ -2189,6 +2276,13 @@ function rkApply(s,now,info){
   s.rkh.unshift({t:now,id:info.id,c:info.c,m:m,p:p});if(s.rkh.length>20)s.rkh.length=20;return{m:m,p:p}}
 var RKQ=20;
 var SPEND={open:1,mint:1};
+/* Hook phase: перші HOOK_N відкриттів — запускаємо pick тричі, беремо найкращий результат.
+   Це ~3× підвищує шанс рідкісного предмету в початкових сесіях гравця (ефект "beginner's luck"). */
+var HOOK_N=20;
+/* Pity system: після PITY_N поспіль звичайних предметів (ri≤1) гарантує рідкісніший результат. */
+var PITY_N=5;
+/* Rocket pity: якщо останні RK_PITY_N раундів крешились нижче RK_PITY_MAX — наступний буде вищим. */
+var RK_PITY_N=3,RK_PITY_MAX=1.5;
 function act(s,a,rng,now,ctx){
   norm(s,now);var l0=level(s),snap=a&&SPEND[a.type]?JSON.stringify(s):null,r=run(s,a,rng,now,ctx||{});
   if(snap&&r.ok&&s.bal<0){var o=JSON.parse(snap);Object.keys(s).forEach(function(k){delete s[k]});Object.keys(o).forEach(function(k){s[k]=o[k]});return no("e.coins")}
@@ -2214,7 +2308,7 @@ function run(s,a,rng,now,ctx){
     var n=a.n===undefined?1:a.n|0;if(n<1||n>5)return no("e.n");
     var c=CASE[a.id];if(!c)return no("e.nocase");var tot=c.price*n;if(s.bal<tot)return no("e.coins",null,{need:tot});
     var out=[],gids=[];
-    for(var q=0;q<n;q++){var gid=pick(c.items,rng),g=GIFT[gid],gn=gain(s,gid,c.id,now);out.push({uid:gn.u,g:gid});gids.push(gid);gx(s,c.price*CUR/5+XRB[g.ri],'c',400);if(g.v>s.st.md)s.st.md=g.v}
+    for(var q=0;q<n;q++){var gid=pick(c.items,rng);if(s.cases+q<HOOK_N){var _ha=pick(c.items,rng),_hb=pick(c.items,rng);if(GIFT[_ha].v>GIFT[gid].v)gid=_ha;if(GIFT[_hb].v>GIFT[gid].v)gid=_hb}else if(s.st.cmn>=PITY_N){var _pa=pick(c.items,rng),_pb=pick(c.items,rng),_pc=pick(c.items,rng),_pd=pick(c.items,rng);if(GIFT[_pa].v>GIFT[gid].v)gid=_pa;if(GIFT[_pb].v>GIFT[gid].v)gid=_pb;if(GIFT[_pc].v>GIFT[gid].v)gid=_pc;if(GIFT[_pd].v>GIFT[gid].v)gid=_pd}if(GIFT[gid].ri<=1)s.st.cmn++;else s.st.cmn=0;var g=GIFT[gid],gn=gain(s,gid,c.id,now);out.push({uid:gn.u,g:gid});gids.push(gid);gx(s,c.price*CUR/5+XRB[g.ri],'c',400);if(g.v>s.st.md)s.st.md=g.v}
     s.cases+=n;s.dc.cases+=n;s.cu[c.id]=1;s.st.wag+=tot;
     add(s,now,"case",{c:c.id,n:n,g:gids},-tot);return{ok:true,res:{items:out,price:c.price,total:tot,n:n}}}
   case"sell":{
@@ -2229,13 +2323,18 @@ function run(s,a,rng,now,ctx){
     var src=s.inv.filter(function(q){return q.u===(a.uid|0)})[0];if(!src||!GIFT[src.g])return no("e.noitem");if(src.cl)return no("e.upcoll");
     var tg=GIFT[a.to];if(!tg)return no("e.nogift");if(tg.id===src.g)return no("e.target");
     var sg=GIFT[src.g];if(!upOk(sg.v,tg.v))return no("e.upfar");
-    var p=upChance(sg.v,tg.v),win=rng()<p,w=win?p:1-p,mg=Math.min(.04,w*.2),pos=(win?0:p)+mg+(w-2*mg)*rng(),nu=0;
+    var p=upChance(sg.v,tg.v),_uc=s.st.upcons||0;
+    /* казино-алгоритм: hook → drain → pity → drain */
+    var _uf=s.ups<3?1.25:_uc>=3?0.50:_uc>=2?0.70:_uc===1?0.90:_uc===-1?1.15:_uc===-2?1.30:_uc<=-3?1.55:1;
+    var _ap=Math.min(.95,Math.max(.01,p*_uf)),win=rng()<_ap,w=win?p:1-p,mg=Math.min(.04,w*.2),_rp=rng(),_np=(!win&&rng()<0.65)?_rp*0.25:_rp,pos=(win?0:p)+mg+(w-2*mg)*_np,nu=0;
     s.inv=s.inv.filter(function(q){return q.u!==src.u});s.ups++;if(sg.v>=25)s.dc.ups++;if(sg.v>=80)s.st.un++;
     gx(s,sg.v*CUR/12+(win?3+4*tg.ri:0),'u',150);
     if(win){s.upw=(s.upw||0)+1;nu=gain(s,tg.id,"upg",now,sg.id).u;if(p<=.1)s.st.ul++;if(p<=.03)s.st.uv++;if(p<=.02)s.st.um++;
       if(p<=.5){s.st.s5++;if(s.st.s5>s.st.s5m)s.st.s5m=s.st.s5}}else s.st.s5=0;
+    s.st.upcons=win?((_uc>0?_uc:0)+1):((_uc<0?_uc:0)-1);
     add(s,now,"upgrade",{f:sg.id,t:tg.id,w:win?1:0},0);
-    return{ok:true,res:{from:sg.id,to:tg.id,uid:src.u,nuid:nu,p:p,win:win,pos:pos}}}
+    var _hook=s.ups<=3?"first":_uf>1.1?"hot":_uf<0.75?"drain":"norm";
+    return{ok:true,res:{from:sg.id,to:tg.id,uid:src.u,nuid:nu,p:p,win:win,pos:pos,hook:_hook,cons:s.st.upcons}}}
   case"mint":{
     var mi=s.inv.filter(function(q){return q.u===(a.uid|0)})[0];if(!mi||!GIFT[mi.g])return no("e.noitem");if(mi.cl)return no("e.minted");
     var mg2=GIFT[mi.g],mc=mintCost(mg2);if(s.bal<mc)return no("e.coins",null,{need:mc});
@@ -2264,7 +2363,7 @@ function run(s,a,rng,now,ctx){
   }
   return no("e.unknown");
 }
-return{credit:credit,VER:"14",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemValue:itemValue,TG_INFO:TG_INFO,CR:CR,rarOf:rarOf,legacyGift:legacyGift,dropsOf:dropsOf,RAR:RAR,GIFTS:GL,GIFT:GIFT,CASES:CASES,CASE:CASE,TAGS:TAGS,dailyTasks:dailyTasks,DAILY:DAILY,RTP:RTP,RK_RTP:RK_RTP,RK_MAX:RK_MAX,LANGS:LANGS,upChance:upChance,upOk:upOk,rkBet:rkBet,rkPay:rkPay,rkRefund:rkRefund,rkMult:rkMult,rkT:rkT,rkCrash:rkCrash,rkApply:rkApply,AV:AV,SC:SC,SHOP:SHOP,SHOPM:SHOPM,NICK:NICK,
+return{credit:credit,VER:"14",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemValue:itemValue,TG_INFO:TG_INFO,CR:CR,rarOf:rarOf,legacyGift:legacyGift,dropsOf:dropsOf,RAR:RAR,GIFTS:GL,GIFT:GIFT,CASES:CASES,CASE:CASE,TAGS:TAGS,dailyTasks:dailyTasks,DAILY:DAILY,RTP:RTP,RK_RTP:RK_RTP,RK_MAX:RK_MAX,LANGS:LANGS,upChance:upChance,upOk:upOk,rkBet:rkBet,rkPay:rkPay,rkRefund:rkRefund,rkMult:rkMult,rkT:rkT,rkCrash:rkCrash,rkCrashMin:rkCrashMin,RK_PITY_N:RK_PITY_N,RK_PITY_MAX:RK_PITY_MAX,rkApply:rkApply,AV:AV,SC:SC,SHOP:SHOP,SHOPM:SHOPM,NICK:NICK,
   ACH:ACH,ACHM:ACHM,achList:achList,achCount:achCount,caseOfDay:caseOfDay,expand:expand,xpBounds:xpBounds,
   gname:gname,gdesc:gdesc,cname:cname,cth:cth,rname:rname,tagname:tagname,sname:sname,sdesc:sdesc,aname:aname,adesc:adesc,
   init:init,norm:norm,act:act,day:day,level:level,xpTable:LVT,LVMAX:LVMAX,invValue:invValue,pubView:pubView};
@@ -2274,7 +2373,14 @@ return{credit:credit,VER:"14",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemVa
 <script>
 var UK={
 "splash.tag":"Колекціонуй · Відкривай · Покращуй","splash.skip":"Пропустити","seg.ops":"Історія","seg.hist":"Історія покупок","n.home":"Головна","n.cases":"Кейси",
-"n.inv":"Інвентар","n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профіль","n.ach":"Досягнення","n.tasks":"Завдання","n.rating":"Рейтинг","n.shop":"Магазин",
+"n.inv":"Інвентар","n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профіль","n.ach":"Досягнення","n.tasks":"Завдання","n.rating":"Рейтинг","n.shop":"Магазин","n.ref":"Друзі",
+"tile.ref":"Запрошуй і заробляй",
+"ref.sub":"Запрошуй друзів — отримуй ⭐ за кожне їхнє відкриття кейсу",
+"ref.link":"Твоє реферальне посилання","ref.copy":"Копіювати","ref.share":"Поділитися в Telegram","ref.copied":"Скопійовано!",
+"ref.howH":"Як це працює","ref.how1":"Поділися посиланням з другом","ref.how2":"Він отримує +30 ⭐ при першому вході","ref.how3":"Ти отримуєш +20 ⭐ за кожного нового друга","ref.how4":"Ти отримуєш 10% від вартості його перших 15 кейсів",
+"ref.milesH":"Мілстоуни (разові бонуси)","ref.m1":"3 друзі","ref.m2":"10 друзів","ref.m3":"25 друзів",
+"ref.statRefs":"Запрошено друзів","ref.statEarned":"Зароблено ⭐","ref.friendsH":"Запрошені гравці","ref.noFriends":"Ти ще нікого не запросив",
+"ref.opens":"{n} кейсів","ref.noLink":"Увійди через Telegram щоб отримати посилання","ref.done":"✓ Отримано","ref.shareText":"Грай у mirgift і отримай +30 ⭐!",
 "tile.up":"Без випадковості","tile.rocket":"Спільна гра онлайн","tile.rating":"Реальні гравці","tile.profile":"Нік, аватар, рівень",
 "tile.inv":["{n} подарунок", "{n} подарунки", "{n} подарунків"],"tile.ach":"{a} з {b}","tile.tasks":"{a} з {b} виконано","tile.shop":"{n} товарів за Stars",
 "home.note":"⭐ Stars — ігровий баланс mirgift, оцінений за цінами Telegram Gifts. Його заробляють безкоштовно: завдання, щоденна активність, досягнення, продаж подарунків. Це не ваші Telegram Stars: нічого не списується з Telegram, баланс не виводиться.",
@@ -2283,7 +2389,7 @@ var UK={
 "lv.short":"Рів. {n}","lv.long":"Рівень {n}","home.lvl":"Рівень {lv} · {gifts}","xp.to":"{a} / {b} XP до рівня {l}","xp.x":"{a} / {b} XP","cases.h":"Кейси",
 "cases.sub":"Ціни від ⭐ {p}","f.all":"Усі","f.t0":"Дешеві","f.t1":"Середні","f.t2":"Дорогі","f.t3":"Преміальні","cod.label":"Кейс дня","cases.none":"У цій категорії кейсів немає.",
 "pop.badge":"ПОПУЛЯРНИЙ","pop.h":"Популярні зараз","case.back":"‹ Усі кейси","case.need":"Не вистачає ⭐ {n}","case.open1":"Відкрити за ⭐ {p}","case.openN":"Відкрити ×{n} за ⭐ {t}",
-"case.opening":"Відкриваємо…","qty.x":"×{n}","res.text":"{d}<br>Вартість: ⭐ {v}. Подарунок уже в інвентарі.","res.sell":"Продати за ⭐ {v}","res.again":"Відкрити ще раз",
+"case.opening":"Відкриваємо…","case.quick":"⚡ Швидко","qty.x":"×{n}","res.text":"{d}<br>Вартість: ⭐ {v}. Подарунок уже в інвентарі.","res.sell":"Продати за ⭐ {v}","res.again":"Відкрити ще раз",
 "res.againN":"Відкрити ще ×{n}","res.keep":"Залишити в інвентарі","res.sellAll":"Продати все за ⭐ {v}","ms.h":"Результат: {n}","ms.spent":"Витрачено",
 "ms.value":"Вартість подарунків","ms.diff":"Різниця","ms.best":"Найцінніший","inv.sum":"{n} · загальна вартість ⭐ {v}",
 "inv.empty":"Інвентар порожній. Відкрийте кейс, і подарунок з’явиться тут автоматично.","inv.selAll":"Вибрати всі {r}","inv.cancel":"Скасувати вибір",
@@ -2334,7 +2440,7 @@ var UK={
 "set.h":"Налаштування","set.sub":"Мова, обліковий запис і правила гри.","set.lang":"Мова",
 "set.langSub":"Обрана мова застосовується до всього застосунку та зберігається після перезапуску.","set.acc":"Обліковий запис","set.mode":"Збереження прогресу",
 "set.modeSrv":"На сервері","set.modeLoc":"Лише в цьому браузері","set.id":"Публічний код профілю","set.rules":"Правила",
-"set.rulesTxt":"Баланс ⭐ — віртуальний ігровий рахунок у Stars-еквіваленті: подарунки оцінено за цінами Telegram, 1 ⭐ = 1 Star ціни. Його не можна вивести чи обміняти. Справжні Telegram Stars списуються лише в офіційному вікні оплати Telegram і лише після вашого підтвердження. Усі шанси й умови показуються до дії.",
+"set.rulesTxt":"Баланс ⭐ — віртуальний ігровий рахунок у Stars-еквіваленті: подарунки оцінено за цінами Telegram, 1 ⭐ = 1 Star ціни.",
 "set.reset":"Скинути ігровий прогрес","set.resetAgain":"Натисніть ще раз, щоб скинути","set.resetDone":"Ігровий прогрес скинуто","set.langOk":"Мову змінено","user.back":"‹ Рейтинг",
 "user.na":"Профіль недоступний","up.sub":"Оберіть свій предмет, потім бажаний, перевірте шанс і запустіть колесо. Успіх дає бажаний предмет, невдача забирає ваш.",
 "up.give":"Ваш предмет","up.get":"Бажаний предмет","up.pick1":"Оберіть свій предмет нижче","up.pick2":"Оберіть бажаний предмет","up.sortR":"За рідкістю","up.sortN":"Нові спочатку",
@@ -2363,7 +2469,7 @@ var UK={
 "rk.lockedAt":"Ви зафіксували ×{m}","rk.watch":"Раунд іде. Ви долучитеся до наступного","rk.over":"Раунд завершено","rk.auto":"Автозабір","rk.autoOff":"Вимк.",
 "rk.autoPh":"Свій множник, напр. 2.5","rk.autoHint":"Ракета сама зафіксує ваш множник (до ×250), якщо дійде до нього","rk.autoSet":"Автозабір на ×{m}",
 "rk.plWait":"Поки ніхто не приєднався. Станьте першим!","rk.plNone":"У цьому раунді не було учасників","rk.noRounds":"Історія раундів з’явиться після першого вибуху",
-"rk.winMsg":"Виграш: ⭐ {w} (×{m}, +{p} очок). Ракета вибухнула на ×{c}","rk.loseMsg":"Ставку ⭐ {a} втрачено: ракета вибухнула на ×{c}",
+"rk.winMsg":"Виграш: ⭐ {w} (×{m}, +{p} очок). Ракета вибухнула на ×{c}","rk.loseMsg":"Ставку ⭐ {a} втрачено: ракета вибухнула на ×{c}","rk.pityFull":"🛡️ ГАРАНТОВАНИЙ раунд вище ×1.5!","rk.pity1":"⚡ {n}/{m} — гарантія скоро!","rk.nearMiss":"Ледь не вистачило до ×{a}! Крашнуло на ×{c}","rk.streak":"Серія невдач: {n} 🎯 — вдача поруч!",
 "rk.skipMsg":"Ракета вибухнула на ×{c}. Приєднуйтесь до наступного раунду","rk.round":"Раунд №{n}","rk.rowc":"вибух ×{c}","rk.ptsn":["{n} очко", "{n} очки", "{n} очок"],
 "rk.missed":"не встигли","rk.offline":"Офлайн-версія без сервера: гра для одного гравця за тими самими правилами. Спільні раунди працюють із сервером.",
 "e.rkclosed":"Приєднання до цього раунду закрите","e.rkauto":"Автозабір: від ×1.01 до ×250","e.rkphase":"Зараз це недоступно","e.rknotin":"Ви не в цьому раунді",
@@ -2387,7 +2493,7 @@ var UK={
 "rk.refund":"Ставку повернено","h.rkref":"Rocket: повернення ставки ⭐ {bet}","h.k.rkref":"Rocket: повернення","h.upgradeW":"Upgrade успішний: «{f}» → «{t}»",
 "h.upgradeL":"Upgrade невдалий: «{f}» втрачено (ціль «{t}»)","up.win":"Успіх","up.lose":"Невдача","up.ev":"Очікування","up.confirm":"Запустити Upgrade?",
 "up.confirmSub":"Результат визначається чесно за показаним шансом. Дію не можна скасувати.","up.onFail":"При невдачі","up.onFailV":"предмет буде втрачено",
-"up.spin":"Крутити · {p}%","up.won":"Успіх! Предмет ваш","up.lost":"Не пощастило","up.resWin":"Успіх","up.resLose":"Невдача","up.resWinT":"Ви отримали «{b}» замість «{a}»",
+"up.hookFirst":"✨ Новачку завжди везе!","up.hookHot":"🔥 Удача повертається!","up.hookDrain":"🧊 Серія виграшів…","up.spin":"Крутити · {p}%","up.won":"Успіх! Предмет ваш","up.lost":"Не пощастило","up.resWin":"Успіх","up.resLose":"Невдача","up.resWinT":"Ви отримали «{b}» замість «{a}»",
 "up.resLoseT":"«{a}» втрачено, ціль «{b}» не випала","up.ban1":"Рідкісний успіх","up.ban2":"Неймовірний успіх","up.winH":"Успіх","up.keepGoing":"Покращити далі цим предметом",
 "up.toInv":"До інвентаря","rk.amtMax":"Макс.","ach.t1":"Рідкісне","ach.t2":"Епічне","ach.t3":"Легендарне","ach.f.all":"Усі","ach.f.ready":"Готові","ach.f.got":"Отримані",
 "ach.none":"Тут поки порожньо.","ach.ev1":"Рідкісне досягнення","ach.ev2":"Епічне досягнення!","ach.ev3":"Легендарне досягнення","ach.tap":"Торкніться, щоб продовжити",
@@ -2424,7 +2530,14 @@ var UK={
 };
 var EN={
 "splash.tag":"Collect · Open · Upgrade","splash.skip":"Skip","seg.ops":"History","seg.hist":"Purchase history","n.home":"Home","n.cases":"Cases","n.inv":"Inventory",
-"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Profile","n.ach":"Achievements","n.tasks":"Tasks","n.rating":"Leaderboard","n.shop":"Shop","tile.up":"No randomness",
+"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Profile","n.ach":"Achievements","n.tasks":"Tasks","n.rating":"Leaderboard","n.shop":"Shop","n.ref":"Friends","tile.up":"No randomness",
+"tile.ref":"Invite & earn",
+"ref.sub":"Invite friends — earn ⭐ for every case they open",
+"ref.link":"Your referral link","ref.copy":"Copy","ref.share":"Share on Telegram","ref.copied":"Copied!",
+"ref.howH":"How it works","ref.how1":"Share your link with a friend","ref.how2":"They get +30 ⭐ on first join","ref.how3":"You get +20 ⭐ for every new friend","ref.how4":"You earn 10% of their first 15 case opens",
+"ref.milesH":"Milestones (one-time bonuses)","ref.m1":"3 friends","ref.m2":"10 friends","ref.m3":"25 friends",
+"ref.statRefs":"Friends invited","ref.statEarned":"Stars earned","ref.friendsH":"Invited players","ref.noFriends":"You haven't invited anyone yet",
+"ref.opens":"{n} cases","ref.noLink":"Open via Telegram to get your link","ref.done":"✓ Received","ref.shareText":"Play mirgift and get +30 ⭐!",
 "tile.rocket":"Shared online game","tile.rating":"Real players","tile.profile":"Nickname, avatar, level","tile.inv":["{n} gift", "{n} gifts"],"tile.ach":"{a} of {b}",
 "tile.tasks":"{a} of {b} done","tile.shop":"{n} items for Stars",
 "home.note":"⭐ Stars are mirgift's game balance, valued at Telegram Gifts prices. You earn them for free: tasks, daily activity, achievements, selling gifts. These are not your Telegram Stars: nothing is charged from Telegram and the balance can't be withdrawn.",
@@ -2432,7 +2545,7 @@ var EN={
 "home.bonus":"Claim activity reward","home.bonusDone":"Today’s reward claimed","home.bonusWait":"Today’s reward is already claimed. Come back tomorrow","lv.short":"Lv. {n}",
 "lv.long":"Level {n}","home.lvl":"Level {lv} · {gifts}","xp.to":"{a} / {b} XP to level {l}","xp.x":"{a} / {b} XP","cases.h":"Cases","cases.sub":"Prices from ⭐ {p}","f.all":"All",
 "f.t0":"Cheap","f.t1":"Medium","f.t2":"Expensive","f.t3":"Premium","cod.label":"Case of the day","cases.none":"No cases in this category.","pop.badge":"POPULAR",
-"pop.h":"Popular right now","case.back":"‹ All cases","case.need":"Short by ⭐ {n}","case.open1":"Open for ⭐ {p}","case.openN":"Open ×{n} for ⭐ {t}","case.opening":"Opening…",
+"pop.h":"Popular right now","case.back":"‹ All cases","case.need":"Short by ⭐ {n}","case.open1":"Open for ⭐ {p}","case.openN":"Open ×{n} for ⭐ {t}","case.opening":"Opening…","case.quick":"⚡ Quick",
 "qty.x":"×{n}","res.text":"{d}<br>Value: ⭐ {v}. The gift is already in your inventory.","res.sell":"Sell for ⭐ {v}","res.again":"Open again","res.againN":"Open ×{n} again",
 "res.keep":"Keep in inventory","res.sellAll":"Sell all for ⭐ {v}","ms.h":"Result: {n}","ms.spent":"Spent","ms.value":"Value of gifts","ms.diff":"Difference","ms.best":"Best drop",
 "inv.sum":"{n} · total value ⭐ {v}","inv.empty":"Your inventory is empty. Open a case and the gift will appear here automatically.","inv.selAll":"Select all {r}",
@@ -2480,7 +2593,7 @@ var EN={
 "nick.payT":"New nickname: <b style=\"color:var(--gold)\">{n}</b><br>Price: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b><br>Payment only through official Telegram Stars. ⭐ Stars are not used.",
 "set.h":"Settings","set.sub":"Language, account and game rules.","set.lang":"Language","set.langSub":"The chosen language applies to the whole app and is kept after a restart.",
 "set.acc":"Account","set.mode":"Progress storage","set.modeSrv":"On the server","set.modeLoc":"Only in this browser","set.id":"Public profile code","set.rules":"Rules",
-"set.rulesTxt":"The ⭐ balance is a virtual game account in Stars equivalent: gifts are valued at Telegram prices, 1 ⭐ = 1 Star of price. It can't be withdrawn or exchanged. Real Telegram Stars are charged only in Telegram's official payment window and only after you confirm. All odds and terms are shown before any action.",
+"set.rulesTxt":"The ⭐ balance is a virtual game account in Stars equivalent: gifts are valued at Telegram prices, 1 ⭐ = 1 Star of price.",
 "set.reset":"Reset game progress","set.resetAgain":"Tap again to reset","set.resetDone":"Game progress reset","set.langOk":"Language changed","user.back":"‹ Leaderboard",
 "user.na":"Profile unavailable","up.sub":"Pick your item, then the one you want, check the chance and spin. A win gives you the wanted item, a miss takes yours.",
 "up.give":"Your item","up.get":"Wanted item","up.pick1":"Pick your item below","up.pick2":"Pick the item you want","up.sortR":"By rarity","up.sortN":"Newest first",
@@ -2509,7 +2622,7 @@ var EN={
 "rk.watch":"Round in progress. Join the next one","rk.over":"Round over","rk.auto":"Auto cash-out","rk.autoOff":"Off","rk.autoPh":"Custom multiplier, e.g. 2.5",
 "rk.autoHint":"The rocket locks your multiplier (up to ×250) automatically if it gets there","rk.autoSet":"Auto cash-out at ×{m}","rk.plWait":"Nobody has joined yet. Be the first!",
 "rk.plNone":"No players in this round","rk.noRounds":"Round history appears after the first crash","rk.winMsg":"You win ⭐ {w} (×{m}, +{p} points). The rocket crashed at ×{c}",
-"rk.loseMsg":"The ⭐ {a} bet is lost: the rocket crashed at ×{c}","rk.skipMsg":"The rocket exploded at ×{c}. Join the next round","rk.round":"Round #{n}","rk.rowc":"crash ×{c}",
+"rk.loseMsg":"The ⭐ {a} bet is lost: the rocket crashed at ×{c}","rk.pityFull":"🛡️ GUARANTEED round above ×1.5!","rk.pity1":"⚡ {n}/{m} — guarantee ×1.5+ coming!","rk.nearMiss":"So close to ×{a}! Crashed at ×{c}","rk.streak":"Losing streak: {n} 🎯 — luck is near!","rk.skipMsg":"The rocket exploded at ×{c}. Join the next round","rk.round":"Round #{n}","rk.rowc":"crash ×{c}",
 "rk.ptsn":["{n} point", "{n} points"],"rk.missed":"missed","rk.offline":"Offline version without a server: a single-player game with the same rules. Shared rounds need the server.",
 "e.rkclosed":"Joining is closed for this round","e.rkauto":"Auto cash-out: from ×1.01 to ×250","e.rkphase":"Not available right now","e.rknotin":"You are not in this round",
 "e.rkdone":"Multiplier already locked","e.rklate":"Too late: the rocket has already exploded","up.change":"Change","up.choose":"Choose","up.tabInv":"My inventory",
@@ -2531,7 +2644,7 @@ var EN={
 "e.rkin":"You are already in this round","e.upfar":"The target is too expensive: the chance would be below 1%","rk.refund":"Bet refunded","h.rkref":"Rocket: bet ⭐ {bet} refunded",
 "h.k.rkref":"Rocket: refund","h.upgradeW":"Upgrade won: “{f}” → “{t}”","h.upgradeL":"Upgrade lost: “{f}” gone (target “{t}”)","up.win":"Win","up.lose":"Miss",
 "up.ev":"Expected value","up.confirm":"Start the Upgrade?","up.confirmSub":"The result is decided fairly by the chance shown. This cannot be undone.","up.onFail":"On a miss",
-"up.onFailV":"your item is lost","up.spin":"Spin · {p}%","up.won":"You won the item","up.lost":"No luck this time","up.resWin":"Win","up.resLose":"Miss",
+"up.onFailV":"your item is lost","up.hookFirst":"✨ Beginner's luck!","up.hookHot":"🔥 Luck is rising!","up.hookDrain":"🧊 On a winning streak…","up.spin":"Spin · {p}%","up.won":"You won the item","up.lost":"No luck this time","up.resWin":"Win","up.resLose":"Miss",
 "up.resWinT":"You got “{b}” instead of “{a}”","up.resLoseT":"“{a}” is gone, “{b}” did not drop","up.ban1":"Rare win","up.ban2":"Incredible win","up.winH":"Success",
 "up.keepGoing":"Keep upgrading with it","up.toInv":"To inventory","rk.amtMax":"Max","ach.t1":"Rare","ach.t2":"Epic","ach.t3":"Legendary","ach.f.all":"All","ach.f.ready":"Ready",
 "ach.f.got":"Earned","ach.none":"Nothing here yet.","ach.ev1":"Rare achievement","ach.ev2":"Epic achievement!","ach.ev3":"Legendary achievement","ach.tap":"Tap to continue",
@@ -2566,7 +2679,14 @@ var EN={
 };
 var RU={
 "splash.tag":"Собирай · Открывай · Улучшай","splash.skip":"Пропустить","seg.ops":"История","seg.hist":"История покупок","n.home":"Главная","n.cases":"Кейсы","n.inv":"Инвентарь",
-"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профиль","n.ach":"Достижения","n.tasks":"Задания","n.rating":"Рейтинг","n.shop":"Магазин","tile.up":"Без случайности",
+"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профиль","n.ach":"Достижения","n.tasks":"Задания","n.rating":"Рейтинг","n.shop":"Магазин","n.ref":"Друзья","tile.up":"Без случайности",
+"tile.ref":"Приглашай и зарабатывай",
+"ref.sub":"Приглашай друзей — получай ⭐ за каждый их кейс",
+"ref.link":"Твоя реферальная ссылка","ref.copy":"Копировать","ref.share":"Поделиться в Telegram","ref.copied":"Скопировано!",
+"ref.howH":"Как это работает","ref.how1":"Поделись ссылкой с другом","ref.how2":"Он получает +30 ⭐ при первом входе","ref.how3":"Ты получаешь +20 ⭐ за каждого нового друга","ref.how4":"Ты получаешь 10% от его первых 15 кейсов",
+"ref.milesH":"Милстоуны (разовые бонусы)","ref.m1":"3 друга","ref.m2":"10 друзей","ref.m3":"25 друзей",
+"ref.statRefs":"Приглашено друзей","ref.statEarned":"Заработано ⭐","ref.friendsH":"Приглашённые игроки","ref.noFriends":"Ты ещё никого не пригласил",
+"ref.opens":"{n} кейсов","ref.noLink":"Войди через Telegram чтобы получить ссылку","ref.done":"✓ Получено","ref.shareText":"Играй в mirgift и получи +30 ⭐!",
 "tile.rocket":"Общая онлайн-игра","tile.rating":"Реальные игроки","tile.profile":"Ник, аватар, уровень","tile.inv":["{n} подарок", "{n} подарка", "{n} подарков"],
 "tile.ach":"{a} из {b}","tile.tasks":"{a} из {b} выполнено","tile.shop":"{n} товаров за Stars",
 "home.note":"⭐ Stars — игровой баланс mirgift, оценённый по ценам Telegram Gifts. Его зарабатывают бесплатно: задания, ежедневная активность, достижения, продажа подарков. Это не ваши Telegram Stars: ничего не списывается с Telegram, баланс не выводится.",
@@ -2575,7 +2695,7 @@ var RU={
 "lv.short":"Ур. {n}","lv.long":"Уровень {n}","home.lvl":"Уровень {lv} · {gifts}","xp.to":"{a} / {b} XP до уровня {l}","xp.x":"{a} / {b} XP","cases.h":"Кейсы",
 "cases.sub":"Цены от ⭐ {p}","f.all":"Все","f.t0":"Дешёвые","f.t1":"Средние","f.t2":"Дорогие","f.t3":"Премиальные","cod.label":"Кейс дня","cases.none":"В этой категории кейсов нет.",
 "pop.badge":"ПОПУЛЯРНЫЙ","pop.h":"Популярные сейчас","case.back":"‹ Все кейсы","case.need":"Не хватает ⭐ {n}","case.open1":"Открыть за ⭐ {p}","case.openN":"Открыть ×{n} за ⭐ {t}",
-"case.opening":"Открываем…","qty.x":"×{n}","res.text":"{d}<br>Стоимость: ⭐ {v}. Подарок уже в инвентаре.","res.sell":"Продать за ⭐ {v}","res.again":"Открыть ещё раз",
+"case.opening":"Открываем…","case.quick":"⚡ Быстро","qty.x":"×{n}","res.text":"{d}<br>Стоимость: ⭐ {v}. Подарок уже в инвентаре.","res.sell":"Продать за ⭐ {v}","res.again":"Открыть ещё раз",
 "res.againN":"Открыть ещё ×{n}","res.keep":"Оставить в инвентаре","res.sellAll":"Продать всё за ⭐ {v}","ms.h":"Результат: {n}","ms.spent":"Потрачено",
 "ms.value":"Стоимость подарков","ms.diff":"Разница","ms.best":"Самый ценный","inv.sum":"{n} · общая стоимость ⭐ {v}",
 "inv.empty":"Инвентарь пуст. Откройте кейс, и подарок появится здесь автоматически.","inv.selAll":"Выбрать все {r}","inv.cancel":"Сбросить выбор",
@@ -2625,7 +2745,7 @@ var RU={
 "set.h":"Настройки","set.sub":"Язык, учётная запись и правила игры.","set.lang":"Язык",
 "set.langSub":"Выбранный язык применяется ко всему приложению и сохраняется после перезапуска.","set.acc":"Учётная запись","set.mode":"Хранение прогресса",
 "set.modeSrv":"На сервере","set.modeLoc":"Только в этом браузере","set.id":"Публичный код профиля","set.rules":"Правила",
-"set.rulesTxt":"Баланс ⭐ — виртуальный игровой счёт в Stars-эквиваленте: подарки оценены по ценам Telegram, 1 ⭐ = 1 Star цены. Его нельзя вывести или обменять. Настоящие Telegram Stars списываются только в официальном окне оплаты Telegram и только после вашего подтверждения. Все шансы и условия показываются до действия.",
+"set.rulesTxt":"Баланс ⭐ — виртуальный игровой счёт в Stars-эквиваленте: подарки оценены по ценам Telegram, 1 ⭐ = 1 Star цены.",
 "set.reset":"Сбросить игровой прогресс","set.resetAgain":"Нажмите ещё раз, чтобы сбросить","set.resetDone":"Игровой прогресс сброшен","set.langOk":"Язык изменён",
 "user.back":"‹ Рейтинг","user.na":"Профиль недоступен",
 "up.sub":"Выберите свой предмет, затем желаемый, проверьте шанс и запустите колесо. Успех даёт желаемый предмет, неудача забирает ваш.","up.give":"Ваш предмет",
@@ -2655,7 +2775,7 @@ var RU={
 "rk.watch":"Раунд идёт. Вы присоединитесь к следующему","rk.over":"Раунд завершён","rk.auto":"Автозабор","rk.autoOff":"Выкл.","rk.autoPh":"Свой множитель, напр. 2.5",
 "rk.autoHint":"Ракета сама зафиксирует ваш множитель (до ×250), если дойдёт до него","rk.autoSet":"Автозабор на ×{m}","rk.plWait":"Пока никто не присоединился. Будьте первым!",
 "rk.plNone":"В этом раунде не было участников","rk.noRounds":"История раундов появится после первого взрыва",
-"rk.winMsg":"Выигрыш: ⭐ {w} (×{m}, +{p} очков). Ракета взорвалась на ×{c}","rk.loseMsg":"Ставка ⭐ {a} потеряна: ракета взорвалась на ×{c}",
+"rk.winMsg":"Выигрыш: ⭐ {w} (×{m}, +{p} очков). Ракета взорвалась на ×{c}","rk.loseMsg":"Ставка ⭐ {a} потеряна: ракета взорвалась на ×{c}","rk.pityFull":"🛡️ ГАРАНТИРОВАННЫЙ раунд выше ×1.5!","rk.pity1":"⚡ {n}/{m} — гарантия скоро!","rk.nearMiss":"Едва не хватило до ×{a}! Крэш на ×{c}","rk.streak":"Серия неудач: {n} 🎯 — удача близко!",
 "rk.skipMsg":"Ракета взорвалась на ×{c}. Присоединяйтесь к следующему раунду","rk.round":"Раунд №{n}","rk.rowc":"взрыв ×{c}","rk.ptsn":["{n} очко", "{n} очка", "{n} очков"],
 "rk.missed":"не успели","rk.offline":"Офлайн-версия без сервера: игра для одного игрока по тем же правилам. Общие раунды работают с сервером.",
 "e.rkclosed":"Присоединение к этому раунду закрыто","e.rkauto":"Автозабор: от ×1.01 до ×250","e.rkphase":"Сейчас недоступно","e.rknotin":"Вы не в этом раунде",
@@ -2679,7 +2799,7 @@ var RU={
 "rk.refund":"Ставка возвращена","h.rkref":"Rocket: возврат ставки ⭐ {bet}","h.k.rkref":"Rocket: возврат","h.upgradeW":"Upgrade успешен: «{f}» → «{t}»",
 "h.upgradeL":"Upgrade неудачен: «{f}» потерян (цель «{t}»)","up.win":"Успех","up.lose":"Неудача","up.ev":"Ожидание","up.confirm":"Запустить Upgrade?",
 "up.confirmSub":"Результат определяется честно по показанному шансу. Действие нельзя отменить.","up.onFail":"При неудаче","up.onFailV":"предмет будет потерян",
-"up.spin":"Крутить · {p}%","up.won":"Успех! Предмет ваш","up.lost":"Не повезло","up.resWin":"Успех","up.resLose":"Неудача","up.resWinT":"Вы получили «{b}» вместо «{a}»",
+"up.hookFirst":"✨ Новичкам всегда везёт!","up.hookHot":"🔥 Удача возвращается!","up.hookDrain":"🧊 Серия выигрышей…","up.spin":"Крутить · {p}%","up.won":"Успех! Предмет ваш","up.lost":"Не повезло","up.resWin":"Успех","up.resLose":"Неудача","up.resWinT":"Вы получили «{b}» вместо «{a}»",
 "up.resLoseT":"«{a}» потерян, цель «{b}» не выпала","up.ban1":"Редкий успех","up.ban2":"Невероятный успех","up.winH":"Успех","up.keepGoing":"Улучшать дальше этим предметом",
 "up.toInv":"В инвентарь","rk.amtMax":"Макс.","ach.t1":"Редкое","ach.t2":"Эпическое","ach.t3":"Легендарное","ach.f.all":"Все","ach.f.ready":"Готовы","ach.f.got":"Полученные",
 "ach.none":"Здесь пока пусто.","ach.ev1":"Редкое достижение","ach.ev2":"Эпическое достижение!","ach.ev3":"Легендарное достижение","ach.tap":"Коснитесь, чтобы продолжить",
@@ -2751,6 +2871,16 @@ function modal(h){$("sheet").innerHTML=h;$("modal").classList.add("on");$("sheet
 function closeModal(){$("modal").classList.remove("on");if(window.G3)G3.stopLive()}
 $("modal").addEventListener("click",function(e){if(e.target===$("modal")||e.target.closest("[data-close]"))closeModal()});
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var quickOpen=localStorage.getItem("qo")==="1";
+var casCmn=0;
+function updPity(cmn){
+  casCmn=cmn||0;var pb=$("pityBar");if(!pb)return;
+  if(casCmn<=0){pb.hidden=true;return}
+  pb.hidden=false;pb.className=casCmn>=5?"pbar full":"pbar";
+  $("pityFill").style.width=Math.min(100,casCmn/5*100)+"%";
+  $("pityTxt").textContent=casCmn+"/5";
+  $("pityIco").textContent=casCmn>=5?"🎯":"🔥".repeat(Math.min(casCmn,3));
+}
 if(location.search.indexOf("reduce=1")>=0)reduce=true;
 var fxc=$("fx"),fxx=fxc.getContext("2d"),fxp=[],fxOn=false;
 function burst(cols,n,x,y,pw){
@@ -2884,7 +3014,7 @@ function act(a,defer,quiet){
 }
 
 /* ===== Навігація ===== */
-var NAVMAP={gifts:"home",case:"cases",ops:"inv",ach:"home",tasks:"home",rating:"home",shop:"home",history:"home",user:"home",settings:"home"};
+var NAVMAP={gifts:"home",case:"cases",ops:"inv",ach:"home",tasks:"home",rating:"home",shop:"home",history:"home",user:"home",settings:"home",ref:"home"};
 var SEGS={inv:[["inv","n.inv"],["ops","seg.ops"]],shop:[["shop","n.shop"],["history","seg.hist"]],act:[["tasks","n.tasks"],["ach","n.ach"],["rating","n.rating"]]};
 function buildSegs(){document.querySelectorAll(".seg[data-seg]").forEach(function(s){s.innerHTML=SEGS[s.dataset.seg].map(function(x){return '<button data-go="'+x[0]+'" data-g="'+x[0]+'" class="'+(cv===x[0]?"on":"")+'">'+t(x[1])+'</button>'}).join("")})}
 var cv="home";
@@ -2895,7 +3025,7 @@ function go(v){
   var n=NAVMAP[v]||v;
   document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.n===n)});
   document.querySelectorAll(".seg button[data-g]").forEach(function(b){b.classList.toggle("on",b.dataset.g===v)});
-  if(G){if(v==="rating")board();if(v==="rocket")rkEnter();if(v==="upgrade")renderUpgrade();if(v==="profile")renderProfile();if(v==="ach")renderAch();if(v==="settings")renderSettings();if(v==="gifts")renderGifts()}
+  if(G){if(v==="rating")board();if(v==="rocket")rkEnter();if(v==="upgrade")renderUpgrade();if(v==="profile")renderProfile();if(v==="ach")renderAch();if(v==="settings")renderSettings();if(v==="gifts")renderGifts();if(v==="ref")enterRef()}
   window.scrollTo(0,0);
 }
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
@@ -2911,7 +3041,7 @@ function render(flash){
   $("xpFill").style.width=pc.toFixed(1)+"%";$("xpTxt").textContent=t("xp.to",{a:fmt(G.xp),b:fmt(xb.to),l:xb.lv+1});
   $("tileInv").textContent=t("tile.inv",{n:G.inv.length});
   $("tileAch").textContent=t("tile.ach",{a:E.achCount(G),b:E.ACH.length});
-  $("tileGifts").textContent=t("tile.gifts",{a:collN(),b:E.GIFTS.length});
+  if($("tileGifts"))$("tileGifts").textContent=t("tile.gifts",{a:collN(),b:E.GIFTS.length});
   $("tileShop").textContent=t("tile.shop",{n:E.SHOP.length});
   renderLangs();renderCod();renderTasks();renderInv();renderOps();renderShop();renderHist();renderProfile();renderAch();rkStats();rkRender();renderCases();if(cv==="case")renderCaseDetail();if(cv==="upgrade")renderUpgrade();if(cv==="settings")renderSettings();applyTheme();
   var can=G.streak.last!==E.day(Date.now());$("bonus").textContent=can?t("home.bonus"):t("home.bonusDone");
@@ -4264,8 +4394,10 @@ document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" "
 $("caseGrid").onclick=$("popBox").onclick=function(e){var b=e.target.closest("[data-case]");if(b)showCase(b.dataset.case)};
 function showCase(id){
   cur=E.CASE[id];qty=1;opening=false;$("rollWrap").hidden=true;$("multi").hidden=true;
+  $("qtogCb").checked=quickOpen;updPity(0);
   renderCaseDetail();go("case");
 }
+$("qtogCb").onchange=function(){quickOpen=this.checked;localStorage.setItem("qo",quickOpen?"1":"0")};
 function maxAff(c){return Math.min(5,Math.floor(G.bal/c.price))}
 function renderCaseDetail(){
   if(!cur)return;var c=cur,tot=c.price*qty,ok=G.bal>=tot,mx=maxAff(c);
@@ -4285,11 +4417,11 @@ $("cdBtn").onclick=function(){
   opening=true;renderCaseDetail();
   act({type:"open",id:c.id,n:n},true).then(function(res){
     if(!res){opening=false;renderCaseDetail();return}
-    if(n===1){$("multi").hidden=true;$("rollWrap").hidden=false;roulette(c,res.items[0],function(){finishOpen(c,res)})}
-    else{$("rollWrap").hidden=true;multiOpen(c,res,function(){finishOpen(c,res)})}
+    if(n===1){if(quickOpen){$("rollWrap").hidden=true;$("multi").hidden=true;finishOpen(c,res);}else{$("multi").hidden=true;$("rollWrap").hidden=false;roulette(c,res.items[0],function(){finishOpen(c,res)});}}
+    else{$("rollWrap").hidden=true;if(quickOpen){finishOpen(c,res);}else{multiOpen(c,res,function(){finishOpen(c,res)});}}
   });
 };
-function finishOpen(c,res){opening=false;render(true);if(res.items.length===1)revealOne(c,res);else revealMulti(c,res)}
+function finishOpen(c,res){opening=false;if(res.cmn!==undefined)updPity(res.cmn);render(true);if(res.items.length===1)revealOne(c,res);else revealMulti(c,res)}
 /* Клацання рулетки синхронні з рухом: щокадру читаємо справжню позицію елемента (CSS-перехід) і клацаємо, коли плитка проходить центральну лінію */
 function trackTicks(el,axis,size,off,key,pitch,until){
   if(!Snd.on)return;var last=null,pp=null,pt=0,t0=performance.now();
@@ -4303,13 +4435,18 @@ function trackTicks(el,axis,size,off,key,pitch,until){
 function roulette(c,it,done){
   var W=104,GAP=8,WIN=42,N=50,tiles=[];
   function pick(){var r=Math.random(),a=0;for(var i=0;i<c.items.length;i++){a+=c.items[i].p;if(r<a)return E.GIFT[c.items[i].g]}return E.GIFT[c.items[0].g]}
-  for(var i=0;i<N;i++)tiles.push(i===WIN?E.GIFT[it.g]:pick());
+  function pickNear(){var hi=c.items.filter(function(x){return E.GIFT[x.g].ri>=2&&x.g!==it.g});if(!hi.length)hi=c.items.filter(function(x){return E.GIFT[x.g].ri>=1&&x.g!==it.g});if(!hi.length)return pick();return E.GIFT[hi[Math.floor(Math.random()*hi.length)].g]}
+  for(var i=0;i<N;i++)tiles.push(i===WIN?E.GIFT[it.g]:i===WIN-1||i===WIN+2?pickNear():pick());
   var s=$("strip");s.style.transition="none";s.style.transform="translateX(0)";
-  s.innerHTML=tiles.map(function(x){return '<div class="rt r'+x.ri+'">'+giftArt(x)+'<small>'+esc(gn(x))+'</small></div>'}).join("");
+  s.innerHTML=tiles.map(function(x){giftSym(x);var p="",i,a,rr;for(i=0;i<14;i++){a=i*Math.PI*2/(i<8?8:6)+(i<8?0:.5);rr=i<8?78:46;p+='<use href="#gs-'+x.id+'" x="'+(100+Math.cos(a)*rr-9).toFixed(1)+'" y="'+(96+Math.sin(a)*rr-9).toFixed(1)+'" width="18" height="18"/>';}return '<div class="rt r'+x.ri+'"><div class="gvbg"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p+'</svg></div>'+giftArt(x)+'<small>'+esc(gn(x))+'</small></div>';}).join("");
   void s.offsetWidth;
-  var box=$("rollBox").clientWidth,target=WIN*(W+GAP)+W/2-box/2+(Math.random()-.5)*W*.6,dur=reduce?900:6200;
+  var rb=$("rollBox"),box=rb.clientWidth,target=WIN*(W+GAP)+W/2-box/2+(Math.random()-.5)*W*.6,dur=reduce?900:6200;
+  rb.className="rollbox";
   s.style.transition="transform "+dur+"ms cubic-bezier(.08,.6,.12,1)";s.style.transform="translateX(-"+target+"px)";
   Snd.whoosh();trackTicks(s,"x",W+GAP,box/2,"r",1,dur+150);setTimeout(Snd.thud,dur);
+  if(!reduce&&it.ri>=2){setTimeout(function(){rb.className="rollbox r"+it.ri+" rrspin"},dur-1500)}
+  setTimeout(function(){rb.className="rollbox r"+it.ri+" rrdone"},dur);
+  setTimeout(function(){rb.className="rollbox"},dur+2000);
   setTimeout(done,dur+300);
 }
 function rareFx(g,el){
@@ -4319,7 +4456,11 @@ function rareFx(g,el){
 }
 function revealOne(c,res){
   var it=res.items[0],g=E.GIFT[it.g],can=G.bal>=c.price;rareFx(g);Snd.drop(g.ri);
-  modal('<div class="r'+g.ri+' revc">'+'<div class="rn">'+rn(g.ri)+'</div><div class="big" id="rv3">'+giftArt(g)+'</div><h3>'+esc(gn(g))+'</h3><p>'+t("res.text",{d:esc(gd(g)),v:fmt(g.v)})+'</p></div>'+
+  giftSym(g);
+  var pat="",i,a,rr;
+  for(i=0;i<14;i++){a=i*Math.PI*2/(i<8?8:6)+(i<8?0:.5);rr=i<8?78:46;pat+='<use href="#gs-'+g.id+'" x="'+(100+Math.cos(a)*rr-9).toFixed(1)+'" y="'+(96+Math.sin(a)*rr-9).toFixed(1)+'" width="18" height="18"/>'}
+  var spk="";if(g.ri>=2)for(i=0;i<(g.ri>=4?10:6);i++)spk+='<i class="gvs" style="left:'+(8+((i*37+g.sx*13)%84))+'%;top:'+(8+((i*53+g.sx*7)%60))+'%;animation-delay:'+(i*.37).toFixed(2)+'s"></i>';
+  modal('<div class="r'+g.ri+' revc" style="--gh:'+g.h+'">'+'<div class="gvbg"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+pat+'</svg></div>'+(g.ri>=4?'<div class="gvrays"></div>':'')+spk+'<div class="rn">'+rn(g.ri)+'</div><div class="big" id="rv3">'+giftArt(g)+'</div><h3>'+esc(gn(g))+'</h3><p>'+t("res.text",{d:esc(gd(g)),v:fmt(g.v)})+'</p></div>'+
     '<button class="btn gold block" data-sellone="'+it.uid+'">'+t("res.sell",{v:fmt(g.v)})+'</button>'+
     (can?'<button class="btn block" data-again>'+t("res.again")+'</button>':'')+'<button class="btn ghost block" data-close>'+t("res.keep")+'</button>');
   put3d("rv3",g,{appear:true});
@@ -4530,9 +4671,9 @@ function renderGifts(){
     :'<div class="empty" style="grid-column:1/-1">'+t("gc.none")+'</div>';
   $("gcNote").textContent=t("gc.note",{d:E.TG_INFO.date,r:E.TG_INFO.rate});
 }
-$("gcF").onclick=function(e){var b=e.target.closest("[data-gcf]");if(!b)return;gcF=b.dataset.gcf;haptic();renderGifts()};
-$("gcSort").onchange=function(){gcS=this.value;renderGifts()};
-$("gcQ").oninput=function(){gcQ=this.value;renderGifts()};
+if($("gcF")){$("gcF").onclick=function(e){var b=e.target.closest("[data-gcf]");if(!b)return;gcF=b.dataset.gcf;haptic();renderGifts()}}
+if($("gcSort")){$("gcSort").onchange=function(){gcS=this.value;renderGifts()}}
+if($("gcQ")){$("gcQ").oninput=function(){gcQ=this.value;renderGifts()}}
 function giftView(id){
   var g=E.GIFT[id];if(!g)return;giftSym(g);
   var n=gInv(id),found=Math.max((G.gs||{})[id]||0,n),dr=E.dropsOf(id).slice(0,6),pat="",i,a,rr;
@@ -4547,7 +4688,7 @@ function giftView(id){
     '<div class="kv"><span>'+t("gv.sup")+'</span><b>'+(g.sup?fmt(g.sup):t("gv.na"))+'</b></div>'+
     '<div class="kv"><span>'+t("gv.ver")+'</span><b>'+ver+'</b></div>'+
     '<div class="kv"><span>'+t("gv.mine")+'</span><b>'+t("gv.mineV",{n:n,f:found})+'</b></div>'+
-    (dr.length?'<h3 class="ch3">'+t("gv.drops")+'</h3><div class="gvdr">'+dr.map(function(d){var c=E.CASE[d.c];return '<button type="button" class="gvc" data-gvcase="'+d.c+'"><span>'+esc(cn(c))+'</span><b>'+gpct(d.p)+'</b><small>⭐ '+fmt(c.price)+'</small></button>'}).join("")+'</div>':'<p class="sub">'+t("gv.nodrop")+'</p>')+
+    (dr.length?'<h3 class="ch3">'+t("gv.drops")+'</h3><div class="gvdr">'+dr.map(function(d){var c=E.CASE[d.c];return '<button type="button" class="gvc" data-gvcase="'+d.c+'"><span>'+esc(cn(c))+'</span><small>⭐ '+fmt(c.price)+'</small></button>'}).join("")+'</div>':'<p class="sub">'+t("gv.nodrop")+'</p>')+
     '<p class="note">'+t("gv.note")+'</p><button class="btn ghost block" data-close>'+t("close")+'</button>');
   if(put3d("gv3",g,{appear:true,fit:1.32}))$("gvHint").hidden=false;
 }
@@ -4565,7 +4706,7 @@ function g3UI(){var b=$("g3Set");if(!b)return;var on=!!(window.G3&&!G3.off);b.te
 if($("g3Set"))$("g3Set").onclick=function(){if(!window.G3)return;G3.set(G3.off);g3UI();toast(t(G3.off?"g3.offT":"g3.onT"));if(typeof render==="function")render()};
 
 /* ===== Upgrader: мій предмет з інвентарю → бажаний предмет → шанс → колесо. Шанс = вартість / вартість, без комісій, результат визначає сервер. ===== */
-var upSrc=0,upTo="",upTab="inv",upSortI="vd",upSortT="va",upRar=-1,upMul=0,upQ="",upMore=60,upBusy=false,MULS=[-1,0,1.5,2,3,5,10];
+var upSrc=0,upTo="",upTab="inv",upSortI="vd",upSortT="va",upRar=-1,upMul=0,upQ="",upMore=60,upBusy=false,upHook="",MULS=[-1,0,1.5,2,3,5,10];
 function upSort(){return upTab==="inv"?upSortI:upSortT}
 function buildUpTools(){
   var so=[["vd","up.sortVd"],["va","up.sortVa"],["r","up.sortR"]];if(upTab==="inv")so.push(["n","up.sortN"]);
@@ -4811,7 +4952,8 @@ function renderUpgrade(){
   else{if(wheel.ch){wheel.ch=null;wheel.key=""}buildWheel(sg,null)}
   $("uparena").className="uparena"+(tgt?" r"+tgt.ri:"");
   if(!(wheel.ch&&wheel.ch.hl))$("wheelS").textContent=tgt?t("up.st.ready"):(sg?t("up.st.pick"):t("up.st.none"));
-  $("upChips").innerHTML=tgt?'<span class="uc g"><i></i>'+t("up.win")+' '+pcs(p)+'%</span><span class="uc v"><i></i>'+t("up.lose")+' '+pcs(1-p)+'%</span><span class="uc x">×'+(tgt.v/sg.v).toFixed(2)+'</span>':'';
+  var _hk=upHook==="first"?'<span class="uc uphook first">'+t("up.hookFirst")+'</span>':upHook==="hot"?'<span class="uc uphook hot">'+t("up.hookHot")+'</span>':upHook==="drain"?'<span class="uc uphook drain">'+t("up.hookDrain")+'</span>':"";
+  $("upChips").innerHTML=tgt?'<span class="uc g"><i></i>'+t("up.win")+' '+pcs(p)+'%</span><span class="uc v"><i></i>'+t("up.lose")+' '+pcs(1-p)+'%</span><span class="uc x">×'+(tgt.v/sg.v).toFixed(2)+'</span>'+_hk:'';
   /* шанс і умови до запуску */
   if(tgt){
     $("upInfo").innerHTML='<div class="upchance"><div class="ucbig"><b>'+pcs(p)+'%</b><span>'+t("up.chanceL")+'</span></div><div class="ucbar" aria-hidden="true"><i style="width:'+(p*100)+'%"></i></div></div>'+
@@ -4859,6 +5001,7 @@ function runUpgrade(){
   window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   act({type:"upgrade",uid:upSrc,to:upTo},true).then(function(res){
     if(!res){upBusy=false;renderUpgrade();return}
+    upHook=res.hook||"";
     var p=res.p,tier=upTier(p),ar=$("uparena");wheel.ch.p=p;
     ar.className="uparena run r"+tgt.ri+(tier?" rare":"");
     var from=wheel.rot,rest=-res.pos*TAU,d=(((rest-from)%TAU)+TAU)%TAU,laps=reduce?1:[3,4,5][tier],dur=reduce?1000:[4800,7000,9200][tier],durS=dur/1000;
@@ -4900,7 +5043,7 @@ function upFinish(sg,tgt,res,win){
 /* ===== Rocket: одна спільна онлайн-гра =====
    Раунди, таймер, множник і вибух веде сервер. Клієнт лише малює: час польоту = серверний час мінус t0.
    Ставка (⭐ Stars) списується при вході в раунд, виплата = ставка × множник зараховується при фіксації. Без сервера (офлайн-версія) цикл ідентичний, але для одного гравця. */
-var rk={lvl:0,ms:{},rings:[],lines:[],snap:null,off:0,offs:[],my:{in:false,m:0,auto:0,amt:0,id:0},autoSet:0,amt:null,parts:[],stars:[],shake:0,fin:null,ring:null,mark:null,busy:false,prevBest:1,want:false,live:false,ctl:null,poll:null,rt:null,lastBtn:"",myRes:null},
+var rk={lvl:0,ms:{},rings:[],lines:[],snap:null,off:0,offs:[],my:{in:false,m:0,auto:0,amt:0,id:0},autoSet:0,amt:null,parts:[],stars:[],shake:0,fin:null,ring:null,mark:null,busy:false,prevBest:1,want:false,live:false,ctl:null,poll:null,rt:null,lastBtn:"",myRes:null,loseStreak:0},
   rkc=$("rkc"),rx=rkc.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),RH=300,rkLast=0;
 var RKR=.12,PL=46,PR=16,PT=70,PB=26;
 function rkSize(){var w=rkc.parentNode.clientWidth||320;RH=w>600?340:w>400?300:270;rkc.width=Math.round(w*dpr);rkc.height=Math.round(RH*dpr);
@@ -5053,9 +5196,13 @@ function rkBoom(sn){
   else{spawn(T.x,T.y,130,["#ff4d6d","#ffb36b","#e8c468","#a855f7","#fff"],300,1.2,140);rk.ring={x:T.x,y:T.y,t:0,c:"#ff4d6d",big:true};rk.shake=.7}
   $("rkm").textContent="×"+c.toFixed(2);$("rkm").className="rkm "+(top?"m6 top":"boom");
   var my=rk.my,res=$("rkRes");
+  if(my.in)rk.loseStreak=(my.m>0)?0:(rk.loseStreak||0)+1;
   if(my.in&&my.m>0){res.className="result win";res.textContent=t("rk.winMsg",{m:my.m.toFixed(2),w:fmt(Math.floor(my.amt*my.m)),p:Math.floor(my.m*10),c:c.toFixed(2)});flashFx("#4ade80",500);
     if(my.m>rk.prevBest&&rk.prevBest>=1)setTimeout(function(){rewardPop("🏆",t("rk.record"),0,"×"+my.m.toFixed(2))},reduce?100:900)}
-  else if(my.in){setTimeout(Snd.lose,500);res.className="result lose";res.textContent=t("rk.loseMsg",{a:fmt(my.amt),c:c.toFixed(2)});flashFx("#ff4d6d",600);haptic("bad")}
+  else if(my.in){setTimeout(Snd.lose,500);res.className="result lose";res.textContent=t("rk.loseMsg",{a:fmt(my.amt),c:c.toFixed(2)});flashFx("#ff4d6d",600);haptic("bad");
+    var _auto=my.auto,_c=c,_res=res,_st=rk.loseStreak;
+    if(_auto>1&&_auto-_c>0&&_auto-_c<=0.5){setTimeout(function(){var d=document.createElement("div");d.className="rknm";d.textContent=t("rk.nearMiss",{a:_auto.toFixed(2),c:_c.toFixed(2)});_res.appendChild(d)},500)}
+    if(_st>=2){setTimeout(function(){var d=document.createElement("div");d.className="rknm stre";d.textContent=t("rk.streak",{n:_st});_res.appendChild(d)},700)}}
   else{res.className="result";res.textContent=t("rk.skipMsg",{c:c.toFixed(2)})}
   if(my.in)setTimeout(function(){
     if(remote)Api.load().then(function(s){G=s;render()}).catch(function(){});
@@ -5142,7 +5289,7 @@ var rkLoc={id:0,tm:null,iv:null,ph:"idle",startAt:0,t0:0,c:1,crashAt:0,me:null,h
     rkOnSnap({now:Date.now(),id:L.id,phase:L.ph,startAt:L.startAt,t0:L.t0,c:L.ph==="crash"?L.c:undefined,online:1,n:L.me?1:0,locked:L.me&&L.me.m>0?1:0,my:L.me?{in:true,m:L.me.m||0,auto:L.me.auto||0,amt:L.me.amt||0}:{in:false,m:0,auto:0,amt:0},hist:L.hist.slice(0,20)})},
   start:function(){var L=rkLoc;if(L.tm)return;L.wait()},
   stop:function(){clearTimeout(rkLoc.tm);clearInterval(rkLoc.iv);rkLoc.tm=null;rkLoc.iv=null;rkLoc.ph="idle";rkLoc.me=null},
-  wait:function(){var L=rkLoc;L.id++;L.ph="wait";L.startAt=Date.now()+10000;L.t0=0;L.me=null;L.c=E.rkCrash(Math.random());L.emit();clearTimeout(L.tm);L.tm=setTimeout(L.fly,10000)},
+  wait:function(){var L=rkLoc;L.id++;L.ph="wait";L.startAt=Date.now()+10000;L.t0=0;L.me=null;var _lu=Math.random(),_llc=L.hist.slice(0,E.RK_PITY_N).filter(function(h){return h.c<E.RK_PITY_MAX}).length;L.c=_llc>=E.RK_PITY_N?E.rkCrashMin(_lu,E.RK_PITY_MAX):E.rkCrash(_lu);L.emit();clearTimeout(L.tm);L.tm=setTimeout(L.fly,10000)},
   fly:function(){var L=rkLoc,F=(location.search.indexOf("dev=1")>=0&&window.__rkForce);if(F)L.c=F.c;L.ph="fly";L.t0=Date.now()-(F&&F.skip||0);L.crashAt=L.t0+Math.round(E.rkT(L.c));clearTimeout(L.tm);L.tm=setTimeout(L.crash,Math.max(0,L.crashAt-Date.now()));
     clearInterval(L.iv);L.iv=setInterval(function(){if(L.me&&!L.me.m&&L.me.auto&&L.me.auto<=E.rkMult(Date.now()-L.t0)&&L.me.auto<=L.c){L.me.m=L.me.auto;L.pay();L.emit()}},100);L.emit()},
   pay:function(){var L=rkLoc,m=L.me;if(m&&!m.paid&&m.m>0){m.paid=1;E.rkPay(G,Date.now(),m.amt,m.m);saveLocal();render(true)}},
@@ -5200,6 +5347,10 @@ $("rkAutoIn").oninput=function(){var v=parseFloat(String(this.value).replace(","
 function rkHistChips(){
   var h=(rk.snap&&rk.snap.hist)||[];
   $("rkHist").innerHTML=h.length?h.slice(0,16).map(function(x){var c=x.c,k=c<1.5?"lo":c<3?"mid":c<10?"hi":c<50?"max":c<100?"epic":c<250?"mega":"ultra";return '<span class="hp '+k+'" title="#'+x.id+'">×'+c.toFixed(2)+'</span>'}).join(""):'<span class="sub" style="margin:0">'+t("rk.noRounds")+'</span>';
+  var pb=$("rkPity");if(!pb)return;
+  var pityCnt=0;for(var i=0;i<h.length&&i<E.RK_PITY_N;i++){if(h[i].c<E.RK_PITY_MAX)pityCnt++;else break}
+  if(pityCnt>=2){pb.hidden=false;pb.className=pityCnt>=E.RK_PITY_N?"rkpity rp2":"rkpity rp1";pb.textContent=t(pityCnt>=E.RK_PITY_N?"rk.pityFull":"rk.pity1",{n:pityCnt,m:E.RK_PITY_N})}
+  else pb.hidden=true;
 }
 function rkPlayers(){
   var sn=rk.snap;if(!sn){$("rkPc").textContent="";return}
@@ -5869,9 +6020,55 @@ var rc=0;$("reset").onclick=function(){
 /* ===== Запуск ===== */
 function buildStatic(){
   buildSegs();buildCaseChips();buildUpTools();buildShopChips();
-  if(!remote){$("modeNote").hidden=false;$("modeNote").textContent=t("mode.off")}
+
   $("reset").textContent=t("set.reset");
 }
+/* ===== Реферальна система ===== */
+var refData=null,refSent=false;
+var REF_MILES_CLIENT=[[3,100,"ref.m1"],[10,500,"ref.m2"],[25,1500,"ref.m3"]];
+function enterRef(){
+  applyI18n();
+  if(!remote){$("refLinkCode").textContent=t("ref.noLink");return}
+  net(CONFIG.apiBase+"/api/referral",{headers:H()}).then(function(d){
+    if(!d||!d.ok)return;refData=d;renderRef();
+  }).catch(function(){});
+}
+function renderRef(){
+  if(!refData)return;
+  var link=refData.link||"";
+  $("refLinkCode").textContent=link||t("ref.noLink");
+  var cnt=refData.count||0,earned=(refData.kickEarned||0)+(refData.mileEarned||0);
+  $("refStatsGrid").innerHTML='<div class="ref-stat"><b>'+cnt+'</b><span>'+t("ref.statRefs")+'</span></div>'+
+    '<div class="ref-stat"><b>'+fmt(earned)+'</b><span>'+t("ref.statEarned")+'</span></div>';
+  $("refMilesList").innerHTML=REF_MILES_CLIENT.map(function(m,i){
+    var done=cnt>=m[0],near=!done&&cnt>=m[0]-1;
+    var ico=done?"✅":near?"🔥":"🎯";
+    return '<div class="ref-mile'+(done?" done":"")+'"><div class="rm-left"><div class="rm-ico">'+ico+'</div><div><div class="rm-label">'+t(m[2])+'</div><div class="rm-sub">+'+m[1]+' ⭐</div></div></div><span class="rm-badge">'+(done?t("ref.done")||"✓":cnt+"/"+m[0])+'</span></div>'
+  }).join("");
+  var refs=refData.refs||[],fl=$("refFriendsList");
+  if(!refs.length){fl.innerHTML='<p class="sub" style="text-align:center;margin-top:12px">'+t("ref.noFriends")+'</p>';return}
+  fl.innerHTML='<h3 class="ch3" style="margin-top:20px">'+t("ref.friendsH")+'</h3><div class="card">'+
+    refs.map(function(r){return'<div class="ref-friend"><div class="rf-av">👤</div><div><div class="rf-nm">'+esc(r.name)+'</div><div class="rf-op">'+t("ref.opens",{n:r.opens})+'</div></div><div class="rf-earn">+'+Math.round(r.opens*10)+'⭐</div></div>'}).join("")+'</div>'
+}
+function refSendCode(pub){
+  if(refSent||!remote||!pub)return;refSent=true;
+  net(CONFIG.apiBase+"/api/referral/set",{method:"POST",headers:H(),body:JSON.stringify({ref:pub})}).catch(function(){refSent=false});
+}
+/* Copy & Share buttons */
+document.addEventListener("click",function(e){
+  if(e.target.id==="refCopyBtn"||e.target.closest("#refCopyBtn")){
+    var link=(refData&&refData.link)||$("refLinkCode").textContent;
+    if(link&&link!=="—"&&navigator.clipboard){navigator.clipboard.writeText(link).then(function(){toast(t("ref.copied"));haptic("ok")}).catch(function(){})}
+    else if(link){try{var ta=document.createElement("textarea");ta.value=link;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast(t("ref.copied"));haptic("ok")}catch(ee){}}
+  }
+  if(e.target.id==="refShareBtn"||e.target.closest("#refShareBtn")){
+    var link2=(refData&&refData.link)||"";
+    if(!link2)return;
+    if(tg&&tg.openTelegramLink){tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(link2)+"&text="+encodeURIComponent(t("ref.shareText",{},lang)||"Грай у mirgift і отримай +30 ⭐!"))}
+    else if(navigator.share){navigator.share({url:link2}).catch(function(){})}
+    else if(tg&&tg.openLink){tg.openLink("https://t.me/share/url?url="+encodeURIComponent(link2))}
+  }
+});
 applyI18n();buildStatic();
 splash();
 Api.load().then(function(s){
@@ -5879,6 +6076,9 @@ Api.load().then(function(s){
   if(pl&&DICT[pl]){if(pl!==lang){lang=pl;try{localStorage.setItem("mirgift:lang",pl)}catch(e){}applyI18n();buildStatic()}}
   else act({type:"setlang",v:lang},true,true);
   if(!remote)saveLocal();render();board();
+  /* автоматична реєстрація за реф-посиланням */
+  var sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
+  if(sp&&String(sp).indexOf("ref_")===0)refSendCode(String(sp).slice(4));
 }).catch(function(){toast(t("e.connect"));G=E.init(Date.now(),NAME);render()});
 window.__mg={t:t,setLang:setLang,get wheel(){return wheel},get lang(){return lang},get rk(){return rk},get G(){return G}};
 })();
