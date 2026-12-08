@@ -86,6 +86,7 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:4px 0 4px}
 .dy{padding:8px 0;text-align:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:10px;color:var(--muted)}
 .dy b{display:block;font-family:var(--display);font-size:12px;color:var(--text);font-weight:500}
 .dy.ok{border-color:var(--gold-d);opacity:.65}.dy.now{border-color:var(--gold);box-shadow:0 0 14px rgba(232,196,104,.4)}
+.dy.wk{background:linear-gradient(160deg,rgba(232,196,104,.13),var(--panel2));border-color:rgba(232,196,104,.45)}.dy.wk b{color:var(--gold)}.dy.wk.now{border-color:var(--gold);box-shadow:0 0 16px rgba(232,196,104,.55)}.dy.wk.ok{opacity:.7}
 .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin-bottom:8px}
 .row.me{border-color:var(--violet);box-shadow:0 0 16px rgba(168,85,247,.3)}
 .row .n{width:26px;font-family:var(--display);color:var(--muted);font-size:14px}#board .row:nth-child(-n+3) .n{color:var(--gold)}
@@ -115,6 +116,11 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:4px 0 4px}
 .gc svg{width:68px;height:68px;filter:drop-shadow(0 0 6px var(--rc))}
 .gc b{font-size:12px;font-weight:700;line-height:1.2}.gc small{font-size:11px;color:var(--muted)}
 .gc.sel{box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(232,196,104,.5)}
+.gc.sk-gold{border-color:#e8c468;box-shadow:0 0 12px rgba(232,196,104,.45)}
+.gc.sk-neon{border-color:#a855f7;box-shadow:0 0 14px rgba(168,85,247,.6)}
+.gc.sk-crystal{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.07);backdrop-filter:blur(2px)}
+.gc.sk-dark{background:#06030e;border-color:#1e1530}
+.gc.sk-holo{border-color:transparent;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(135deg,#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7,#ff4d8d) border-box}
 .r4.gc,.r5.gc{box-shadow:0 0 16px -2px var(--rc)}
 .r4.gc::after,.r5.gc::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sh 3.2s infinite}
 @keyframes sh{to{left:130%}}
@@ -157,7 +163,7 @@ h2.tt-gold .nmx{background:linear-gradient(180deg,#fff3c4,var(--gold) 60%,var(--
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
 .stat b{display:block;font-family:var(--display);font-weight:500;font-size:20px;color:var(--gold)}.stat small{color:var(--muted);font-size:12px}
 nav{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(10,7,18,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:5}
-nav div{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+nav div{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:600}
 nav button span{font-size:20px;filter:grayscale(1) opacity(.7)}
 nav button.on{color:var(--gold)}nav button.on span{filter:none;text-shadow:0 0 12px var(--violet)}
@@ -416,12 +422,13 @@ button.pill.lv{cursor:pointer}
 .upslot-w b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;text-align:center}
 .upslot .ph{color:var(--muted);font-size:12px}
 .upslot small{color:var(--muted);font-size:11px}
-.wheelbox{position:relative;aspect-ratio:1;width:100%}
-.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.wheelbox{position:relative;aspect-ratio:1;width:100%;animation:wpulse 3s ease-in-out infinite;touch-action:pan-y}
+@keyframes wpulse{0%,100%{filter:drop-shadow(0 0 14px rgba(168,85,247,.28))}50%{filter:drop-shadow(0 0 38px rgba(168,85,247,.62))}}
+.wheelbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .wc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 28%}
 .wc-t{font-family:var(--display);font-weight:700;font-size:clamp(20px,6vw,30px);color:var(--gold);text-shadow:0 0 14px rgba(232,196,104,.6)}
 .wc-s{font-size:10.5px;color:var(--muted);line-height:1.2;margin-top:2px}
-@media(max-width:560px){.uparena{grid-template-columns:1fr 1fr;padding:12px}.wheelbox{grid-column:1/-1;order:-1;max-width:330px;margin:0 auto}}
+@media(max-width:560px){.uparena{grid-template-columns:1fr 1fr;padding:12px}.wheelbox{grid-column:1/-1;order:-1;max-width:420px;margin:0 auto}}
 .dop{color:var(--gold)!important;font-weight:700}
 #upInfo{font-size:14px;line-height:1.6}
 .gc .dop{position:relative;z-index:1}
@@ -523,33 +530,6 @@ nav button span{font-size:10.5px;filter:none;line-height:1.1}
 .wst{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;min-height:16px}
 .upchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:30px}
 .uc{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--text)}
-/* referral */
-.reflink-card{display:flex;flex-direction:column;gap:10px}
-.reflink-row{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-.reflink-code{flex:1;font-size:11px;color:var(--gold);word-break:break-all;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace}
-.ref-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ref-stat{text-align:center;padding:14px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.ref-stat b{display:block;font-size:28px;font-family:var(--display);font-weight:700;color:var(--gold)}
-.ref-stat span{font-size:12px;color:var(--muted);margin-top:2px;display:block}
-.ref-mile{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.ref-mile:last-child{border-bottom:none}
-.ref-mile .rm-left{display:flex;align-items:center;gap:10px}
-.ref-mile .rm-ico{font-size:22px;width:36px;text-align:center}
-.ref-mile .rm-label{font-size:13px;font-weight:700}
-.ref-mile .rm-sub{font-size:11.5px;color:var(--muted)}
-.ref-mile .rm-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,.12);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
-.ref-mile.done .rm-badge{background:rgba(232,196,104,.12);color:var(--gold);border-color:var(--gold-d)}
-.ref-how{padding-left:18px;display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
-.ref-how li{font-size:13.5px;line-height:1.5;color:var(--text)}
-.ref-friend{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.ref-friend:last-child{border-bottom:none}
-.ref-friend .rf-av{width:36px;height:36px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.ref-friend .rf-nm{flex:1;font-size:13px;font-weight:700}
-.ref-friend .rf-op{font-size:11.5px;color:var(--muted)}
-.ref-friend .rf-earn{font-size:12px;color:var(--gold);font-weight:700}
-.ref-tile{border-color:rgba(74,222,128,.25)!important}
-.ref-tile:hover,.ref-tile:active{border-color:#4ade80!important;box-shadow:0 0 20px rgba(74,222,128,.25)!important}
-/* end referral */
 .uc i{width:8px;height:8px;border-radius:50%}.uc.g i{background:var(--gold);box-shadow:0 0 8px var(--gold)}.uc.v i{background:#a855f7;box-shadow:0 0 8px #a855f7}.uc.x{color:var(--gold);border-color:var(--gold-d);font-family:var(--display)}
 .uc.uphook{font-size:11.5px}
 .uc.uphook.hot{color:#fb923c;border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.12);animation:uphk .9s ease-in-out infinite}
@@ -991,25 +971,23 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
       <button class="tile" data-go="cases"><svg class="ic"><use href="#i-cases"/></svg><div><b data-i="n.cases"></b><em data-i="tile.cases2"></em></div></button>
       <button class="tile" data-go="inv"><svg class="ic"><use href="#i-inv"/></svg><div><b data-i="n.inv"></b><em id="tileInv"></em></div></button>
       <button class="tile" data-go="upgrade"><svg class="ic"><use href="#i-up"/></svg><div><b data-i="n.up"></b><em data-i="tile.up"></em></div></button>
-      <button class="tile" data-go="rocket"><svg class="ic"><use href="#i-rocket"/></svg><div><b data-i="n.rocket"></b><em data-i="tile.rocket"></em></div></button>
+      <button class="tile" data-go="rocket" style="display:none"><svg class="ic"><use href="#i-rocket"/></svg><div><b data-i="n.rocket"></b><em data-i="tile.rocket"></em></div></button>
       <button class="tile" data-go="gifts"><svg class="ic"><use href="#i-coll"/></svg><div><b data-i="n.gifts"></b><em id="tileGifts"></em></div></button>
       <button class="tile" data-go="ach"><svg class="ic"><use href="#i-medal"/></svg><div><b data-i="n.ach"></b><em id="tileAch"></em></div></button>
       <button class="tile" data-go="tasks"><svg class="ic"><use href="#i-check"/></svg><div><b data-i="n.tasks"></b><em id="tileTasks"></em></div></button>
       <button class="tile" data-go="rating"><svg class="ic"><use href="#i-trophy"/></svg><div><b data-i="n.rating"></b><em data-i="tile.rating"></em></div></button>
       <button class="tile" data-go="shop"><svg class="ic"><use href="#i-shop"/></svg><div><b data-i="n.shop"></b><em id="tileShop"></em></div></button>
       <button class="tile" data-go="profile"><svg class="ic"><use href="#i-user"/></svg><div><b data-i="n.profile"></b><em data-i="tile.profile"></em></div></button>
-      <button class="tile ref-tile" data-go="ref"><svg class="ic" style="color:#4ade80;filter:drop-shadow(0 0 8px rgba(74,222,128,.5))"><use href="#i-ref"/></svg><div><b data-i="n.ref"></b><em data-i="tile.ref"></em></div></button>
     </div>
   </section>
 
   <section class="view" id="v-cases">
-    <h2 data-i="cases.h"></h2><p class="sub" id="casesSub"></p>
+    <h2 data-i="cases.h"></h2>
     <div id="popBox"></div>
     <div class="ctools">
       <div class="csearch"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="caseQ" type="search" autocomplete="off" maxlength="30" data-ph="cases.search"></div>
       <div class="chips" id="caseSort" role="group"></div>
     </div>
-    <div class="chips cats" id="caseChips" role="group"></div>
     <div class="chips" id="caseTier" role="group"></div>
     <div class="cgrid" id="caseGrid"></div>
   </section>
@@ -1078,8 +1056,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 
   <section class="view" id="v-shop">
     <div class="seg" data-seg="shop"></div>
-    <h2 data-i="shop.h"></h2><p class="sub" id="shopSub"></p>
-    <p class="note gold" id="payNote"></p>
+    <h2 data-i="shop.h"></h2>
     <div class="chips" id="shopChips"></div>
     <div class="shop" id="shopList"></div>
   </section>
@@ -1110,38 +1087,8 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
     <div id="userBody"></div>
   </section>
 
-  <section class="view" id="v-ref">
-    <h2 data-i="n.ref"></h2>
-    <p class="sub" data-i="ref.sub"></p>
-    <div class="card reflink-card">
-      <div class="ch3" data-i="ref.link"></div>
-      <div class="reflink-row" id="refLinkRow">
-        <code class="reflink-code" id="refLinkCode">—</code>
-        <button class="btn ghost sm" id="refCopyBtn" data-i="ref.copy"></button>
-      </div>
-      <button class="btn gold block" id="refShareBtn" data-i="ref.share"></button>
-    </div>
-    <div class="card" id="refStatsCard">
-      <div class="ref-stats-grid" id="refStatsGrid"></div>
-    </div>
-    <div class="card" id="refMilesCard">
-      <div class="ch3" data-i="ref.milesH"></div>
-      <div id="refMilesList"></div>
-    </div>
-    <div class="card">
-      <div class="ch3" data-i="ref.howH"></div>
-      <ol class="ref-how" id="refHow">
-        <li data-i="ref.how1"></li>
-        <li data-i="ref.how2"></li>
-        <li data-i="ref.how3"></li>
-        <li data-i="ref.how4"></li>
-      </ol>
-    </div>
-    <div id="refFriendsList"></div>
-  </section>
-
   <section class="view" id="v-upgrade">
-    <div class="uphead"><h2 data-i="n.up"></h2><span class="upst" id="upStat"></span></div>
+    <div class="uphead"><h2 data-i="n.up"></h2></div>
     <p class="sub" id="upSub" data-i="up.sub"></p>
     <ol class="upsteps" id="upSteps"></ol>
     <div class="uparena" id="uparena">
@@ -1165,9 +1112,8 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
   </section>
 
   <section class="view" id="v-rocket">
-    <div class="rkhead"><h2>Rocket</h2><span class="onl" id="rkOnl"></span></div>
-    <p class="sub" data-i="rk.sub"></p>
-    <p class="note" id="rkOff" hidden data-i="rk.offline"></p>
+    <div class="rkhead"><h2>Rocket</h2></div>
+    <p class="sub" data-i="rk.desc"></p>
     <div class="rkhist" id="rkHist"></div>
     <div id="rkPity" hidden></div>
     <div class="rk" id="rkBox"><canvas id="rkc"></canvas><div class="rkfx" id="rkFx" aria-hidden="true"></div><div class="rkm dim" id="rkm">×1.00</div><div class="rkp" id="rkp"></div><button class="sndb" type="button"></button></div>
@@ -1180,14 +1126,13 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
       <p class="rkerr" id="rkAmtErr" role="alert" hidden></p>
     </div>
     <div class="card rkauto">
-      <div class="qh"><b data-i="rk.auto"></b><small id="rkAutoInfo"></small></div>
+      <div class="qh"><b data-i="rk.auto"></b></div>
       <div class="betq" id="rkAuto"></div>
       <input class="inp" id="rkAutoIn" inputmode="decimal" autocomplete="off" maxlength="6" data-ph="rk.autoPh">
     </div>
     <button class="btn gold block" id="rkBtn"></button>
     <h2 style="margin-top:20px" data-i="rk.rec"></h2><div class="stats" id="rkStats"></div>
     <h2 style="margin-top:20px" data-i="rk.last"></h2><div id="rkList"></div>
-    <p class="note" data-i="rk.noteTxt"></p>
   </section>
 </div>
 
@@ -1196,7 +1141,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
   <button data-go="cases" data-n="cases"><svg class="ic"><use href="#i-cases"/></svg><span data-i="n.cases"></span></button>
   <button data-go="inv" data-n="inv"><svg class="ic"><use href="#i-inv"/></svg><span data-i="n.inv"></span></button>
   <button data-go="upgrade" data-n="upgrade"><svg class="ic"><use href="#i-up"/></svg><span data-i="n.up"></span></button>
-  <button data-go="rocket" data-n="rocket"><svg class="ic"><use href="#i-rocket"/></svg><span data-i="n.rocket"></span></button>
+  <button data-go="rocket" data-n="rocket" style="display:none"><svg class="ic"><use href="#i-rocket"/></svg><span data-i="n.rocket"></span></button>
   <button data-go="profile" data-n="profile"><svg class="ic"><use href="#i-user"/></svg><span data-i="n.profile"></span></button>
 </div></nav>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -1209,9 +1154,9 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 /* mirgift economy engine v5: спільний для сервера (Node) і клієнта (браузер). Сервер є джерелом істини. */
 (function(r,f){var E=f();if(typeof module==="object"&&module.exports)module.exports=E;else r.Economy=E})(this,function(){
 var RAR=[
- {id:"common",n:"Common",c:"#9aa3b5",w:60,b:10},{id:"uncommon",n:"Uncommon",c:"#4ade80",w:25,b:50},
- {id:"rare",n:"Rare",c:"#38bdf8",w:9,b:180},{id:"epic",n:"Epic",c:"#a855f7",w:4,b:600},
- {id:"legendary",n:"Legendary",c:"#e8c468",w:1.0,b:2000},{id:"mythical",n:"Mythical",c:"#ff4d8d",w:0.06,b:7000}];
+ {id:"common",n:"Common",c:"#9aa3b5",w:70,b:10},{id:"uncommon",n:"Uncommon",c:"#4ade80",w:20,b:50},
+ {id:"rare",n:"Rare",c:"#38bdf8",w:7,b:180},{id:"epic",n:"Epic",c:"#a855f7",w:2,b:600},
+ {id:"legendary",n:"Legendary",c:"#e8c468",w:0.4,b:2000},{id:"mythical",n:"Mythical",c:"#ff4d8d",w:0.06,b:7000}];
 /*TG:BEGIN*/
 /* ===== Єдина база подарунків (каталог Telegram Gifts). Генерується: python3 gen/tg_build.py з gen/tg_catalog.py. НЕ редагуйте вручну. =====
    Рядок: [id, офіційна назва, ціна в Stars, мотив ілюстрації, колір1, колір2, теги кейсів, r|l (звичайний|лімітований), тираж, перевірка A|B] */
@@ -2034,7 +1979,7 @@ function dailyTasks(now){var d=day(now),h=0;for(var i=0;i<d.length;i++)h=(h*31+d
   return[{id:"login",k:"login",g:1,r:0},{id:"rk"+a[0],k:"rk",g:a[0],r:a[1]},{id:b.id,k:b.k,g:b.g,r:b.r}]}
 /* Upgrader. Шанс успіху = вартість вашого предмета / вартість бажаного, без комісій: математичне очікування дорівнює вартості вашого предмета.
    Шанс округлюється вниз до 0.1% (на користь гри, не гравця), максимум 95%. Ціль має коштувати не більше ніж у 100 разів дорожче (мінімальний шанс 1%). */
-function upChance(sv,tv){if(!(sv>0)||!(tv>0))return 0;var p=Math.min(.95,Math.max(.01,sv/tv));return Math.floor(p*1000+1e-9)/1000}
+function upChance(sv,tv){if(!(sv>0)||!(tv>0))return 0;var p=Math.min(.95,Math.max(.01,sv/tv*.90));return Math.floor(p*1000+1e-9)/1000}
 function upOk(sv,tv){return sv>0&&tv>0&&tv<=sv*100}
 /* Rocket: ставка списується при вході в раунд, виплата = ставка × множник (округлення вниз) зараховується при фіксації, повернення — при виході до старту */
 function rkBet(s,now,amt){norm(s,now);amt=Math.floor(+amt);
@@ -2045,7 +1990,7 @@ function rkPay(s,now,amt,m){var pay=Math.floor(amt*m+1e-9);if(pay>0){add(s,now,"
   if(amt>=RKQ){if(m>s.st.rbm)s.st.rbm=m;if(m>=2)s.st.r2++}if(pay>s.st.rm)s.st.rm=pay}return pay}
 function rkRefund(s,now,amt){if(amt>0)add(s,now,"rkref",{bet:amt},amt);return amt}
 /* Rocket: спільна аркадна гра без ставок і виплат. Один раунд на всіх, вибух визначає сервер і приховує до кінця польоту. Шанс долетіти до множника x дорівнює 97% ÷ x. */
-var RKR=.12,RK_RTP=.92,RK_MAX=100;
+var RKR=.12,RK_RTP=.88,RK_MAX=100;
 function rkMult(ms){return Math.floor(Math.exp(RKR*ms/1000)*100)/100}
 function rkT(c){return Math.log(c)/RKR*1000}
 function rkCrash(u){var c=Math.min(RK_MAX,Math.floor(RK_RTP*100/(1-u))/100);return c<1?1:c}
@@ -2053,106 +1998,100 @@ function rkCrash(u){var c=Math.min(RK_MAX,Math.floor(RK_RTP*100/(1-u))/100);retu
 function rkCrashMin(u,minMult){var uMin=Math.max(0,1-RK_RTP/minMult);return rkCrash(uMin+(1-uMin)*u)}
 
 var AV=["🦊","🐼","🐯","🦁","🐸","🐙","🦉","🐺","🦄","🐲","🐧","🦋","🐝","🐢","🦈","🐳","🐱","🐶","🐰","🐻","🦖","🦜","🪐","🌙"];
-var SC=[["frame","Рамки"],["effect","Ефекти профілю"],["theme","Теми"],["nickc","Кольори ніка"],["vip","VIP-статуси"],["badge","Значки"],["title","Титули"],["bg","Фони профілю"],["anav","Анімовані аватари"],["deco","Декор"],["lrow","Рейтинг: ефекти рядка"],["skin","Оформлення інвентарю"],["bundle","Сезонні набори"]];
+var SC=[["frame","Рамки"],["effect","Ефекти профілю"],["theme","Теми"],["nickc","Кольори ніка"],["vip","VIP-статуси"],["badge","Значки"],["title","Титули"],["bg","Фони профілю"],["anav","Анімовані аватари"],["deco","Декор"],["lrow","Рейтинг: ефекти рядка"],["skin","Оформлення інвентарю"]];
 var SHOP=[],SHOPM={};
 function S(c,id,n,d,p,e,o){var x={id:id,cat:c,n:n,d:d,p:p,e:e||"",o:o||{}};SHOP.push(x);SHOPM[id]=x}
-S("frame","fr1","Неонова рамка","Фіолетове сяйво навколо аватара",25,"🔮",{a:"#a855f7",b:"#7c3aed"});
-S("frame","fr2","Золота рамка","Тонка золота обводка аватара",45,"✨",{a:"#e8c468",b:"#b8902f"});
-S("frame","fr3","Райдужне коло","Рамка, що плавно обертається",90,"🌈",{a:"#ff4d8d",b:"#38bdf8",an:"spin"});
-S("frame","fr4","Імперський вінець","Обертова біло-фіолетова рамка",150,"👑",{a:"#fff3c4",b:"#a855f7",an:"spin"});
-S("frame","fr5","Лавова рамка","Гаряча обертова рамка кольору магми",70,"🌋",{a:"#ff4d6d",b:"#ffb36b",an:"spin"});
-S("frame","fr6","Крижана корона","Холодна блакитна рамка",85,"🧊",{a:"#a5f3fc",b:"#38bdf8"});
-S("frame","fr7","Смарагдове кільце","Зелена рамка із золотою ниткою",65,"🟢",{a:"#34d399",b:"#e8c468"});
-S("frame","fr8","Галактична спіраль","Космічна рамка, що обертається",130,"🌌",{a:"#c084fc",b:"#38bdf8",an:"spin"});
-S("frame","fr9","Сяйво Фенікса","Вогняна рамка, що обертається",180,"🔥",{a:"#ffb36b",b:"#ff4d8d",an:"spin"});
-S("effect","ef1","Фіолетова аура","М’яка пульсуюча аура навколо аватара",50,"🟣",{k:"aura",c:"#a855f7"});
-S("effect","ef2","Золоте сяйво","Тепле золоте сяйво навколо аватара",70,"🟡",{k:"aura",c:"#e8c468"});
-S("effect","ef3","Іскри","Іскри, що літають навколо аватара",110,"✨",{k:"sparks",em:"✨"});
-S("effect","ef4","Орбіта","Золота зірка кружляє навколо аватара",180,"🪐",{k:"orbit",em:"⭐"});
-S("effect","ef5","Сніжинки","Сніжинка, що ширяє біля аватара",95,"❄️",{k:"sparks",em:"❄️"});
-S("effect","ef6","Полум’яна іскра","Вогник, що танцює біля аватара",140,"🔥",{k:"sparks",em:"🔥"});
-S("effect","ef7","Серцева аура","Рожева пульсуюча аура",75,"💗",{k:"aura",c:"#ff4d8d"});
-S("effect","ef8","Місячна орбіта","Місяць кружляє навколо аватара",160,"🌙",{k:"orbit",em:"🌙"});
-S("theme","th1","Рубіновий неон","Червоно-помаранчева тема застосунку",120,"🔴",{v:"#ff4d6d",d:"#be123c",g:"#ffb36b",gd:"#c2410c"});
-S("theme","th2","Ізумрудна ніч","Зелена тема із золотом",120,"🟢",{v:"#34d399",d:"#047857",g:"#e8c468",gd:"#b8902f"});
-S("theme","th3","Океанічна глибина","Блакитна тема застосунку",160,"🔵",{v:"#38bdf8",d:"#0369a1",g:"#a5f3fc",gd:"#0e7490"});
-S("theme","th4","Золотий вік","Розкішна тема із золотою палітрою",250,"🏆",{v:"#e8c468",d:"#92400e",g:"#fff3c4",gd:"#b8902f"});
-S("theme","th5","Аметистова ніч","Глибока бузкова тема",140,"🟣",{v:"#c084fc",d:"#7e22ce",g:"#f0abfc",gd:"#a21caf"});
-S("theme","th6","Сакура","Ніжна рожева тема з медовим золотом",150,"🌸",{v:"#f9a8d4",d:"#be185d",g:"#fde68a",gd:"#b45309"});
-S("theme","th7","Полярне сяйво","М’ятна тема з фіолетовим відблиском",180,"🌌",{v:"#5eead4",d:"#0f766e",g:"#a78bfa",gd:"#6d28d9"});
-S("theme","th8","Королівський пурпур","Насичена пурпурна тема з золотом",220,"👑",{v:"#d946ef",d:"#86198f",g:"#fcd34d",gd:"#b45309"});
-S("theme","th9","Чорне золото","Найпреміальніша золота тема",300,"🪙",{v:"#d4af37",d:"#3f2e05",g:"#fff3c4",gd:"#8a6d1c"});
-S("nickc","nc1","Фіолетовий вогонь","Нік із фіолетовим градієнтом",30,"🟣",{g:"#c084fc,#7c3aed,#c084fc"});
-S("nickc","nc2","Чисте золото","Нік із золотим градієнтом",40,"🟡",{g:"#fff3c4,#e8c468,#b8902f,#fff3c4"});
-S("nickc","nc3","Кібер-м’ята","Нік, що переливається м’ятою",60,"🧊",{g:"#5eead4,#38bdf8,#5eead4",an:1});
-S("nickc","nc4","Заграва","Анімований нік кольору заграви",90,"🌅",{g:"#ff4d8d,#ffb36b,#e8c468,#ff4d8d",an:1});
-S("nickc","nc5","Рожевий неон","Анімований рожевий нік",50,"🩷",{g:"#f9a8d4,#ec4899,#f9a8d4",an:1});
-S("nickc","nc6","Кришталь","Анімований крижано-блакитний нік",70,"💠",{g:"#e0f2fe,#7dd3fc,#e0f2fe",an:1});
-S("nickc","nc7","Веселка","Анімований нік усіх кольорів",120,"🌈",{g:"#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7,#ff4d8d",an:1});
-S("vip","vp1","VIP Silver","Срібний статус біля імені",150,"🥈",{c:"#cbd5e1",t:"Silver"});
-S("vip","vp2","VIP Gold","Золотий статус біля імені",300,"🥇",{c:"#e8c468",t:"Gold"});
-S("vip","vp3","VIP Platinum","Платиновий статус біля імені",600,"💠",{c:"#7dd3fc",t:"Platinum"});
-S("vip","vp4","VIP Diamond","Найвищий статус біля імені",1000,"💎",{c:"#f0abfc",t:"Diamond"});
-S("badge","bd1","Значок «Діамант»","Значок біля імені",35,"💎");
-S("badge","bd2","Значок «Корона»","Значок біля імені",35,"👑");
-S("badge","bd3","Значок «Комета»","Значок біля імені",60,"☄️");
-S("badge","bd4","Значок «Фенікс»","Значок біля імені",120,"🔥");
-S("badge","bd5","Значок «Зірка»","Значок біля імені",40,"⭐");
-S("badge","bd6","Значок «Ракета»","Значок біля імені",45,"🚀");
-S("badge","bd7","Значок «Дракон»","Значок біля імені",70,"🐉");
-S("badge","bd8","Значок «Місяць»","Значок біля імені",50,"🌙");
-S("badge","bd9","Значок «Блискавка»","Значок біля імені",55,"⚡");
-S("badge","bd10","Значок «Мирдар»","Рідкісний значок mirgift біля імені",150,"🎁");
-S("title","tt1","Новачок-мрійник","Титул під нікнеймом",30,"🌱",{c:"#4ade80"});
-S("title","tt2","Колекціонер","Титул під нікнеймом",40,"📚",{c:"#38bdf8"});
-S("title","tt3","Мисливець за скарбами","Титул під нікнеймом",50,"🏹",{c:"#e8c468"});
-S("title","tt4","Покоритель кейсів","Титул під нікнеймом",60,"📦",{c:"#c084fc"});
-S("title","tt5","Майстер Upgrade","Титул під нікнеймом",70,"⚡",{c:"#e8c468"});
-S("title","tt6","Пілот Rocket","Титул під нікнеймом",60,"🚀",{c:"#ffb36b"});
-S("title","tt7","Хранитель скарбів","Титул під нікнеймом",90,"🗝️",{c:"#5eead4"});
-S("title","tt8","Золота рука","Титул під нікнеймом",110,"✋",{c:"#fcd34d"});
-S("title","tt9","Легенда mirgift","Титул під нікнеймом",150,"🏆",{c:"#ff4d8d"});
-S("title","tt10","Володар вічності","Найвищий титул під нікнеймом",200,"👁️",{c:"#f0abfc"});
-S("bg","bg1","Північний неон","Фон картки профілю",60,"🌌",{css:"linear-gradient(135deg,#2e1065,#0e7490)"});
-S("bg","bg2","Зоряна ніч","Фон картки профілю",90,"🌠",{css:"radial-gradient(circle at 20% 20%,#6d28d9,transparent 50%),radial-gradient(circle at 80% 70%,#e8c468,transparent 40%),#0b0614"});
-S("bg","bg3","Лавова ріка","Фон картки профілю",90,"🌋",{css:"linear-gradient(160deg,#450a0a,#b91c1c 55%,#f59e0b)"});
-S("bg","bg4","Золоте полотно","Фон картки профілю",140,"🪙",{css:"linear-gradient(135deg,#78350f,#e8c468 50%,#78350f)"});
-S("bg","bg5","Золота пітьма","Фон картки профілю",110,"🖤",{css:"radial-gradient(circle at 50% 0,rgba(232,196,104,.45),transparent 55%),linear-gradient(160deg,#120d00,#000)"});
-S("bg","bg6","Глибина океану","Фон картки профілю",70,"🌊",{css:"linear-gradient(180deg,#0c4a6e,#082f49 60%,#020617)"});
-S("bg","bg7","Сакурова заграва","Фон картки профілю",80,"🌸",{css:"linear-gradient(135deg,#831843,#f472b6 60%,#fde68a)"});
-S("bg","bg8","Кібер-сітка","Фон картки профілю",120,"🔲",{css:"repeating-linear-gradient(0deg,#0b0614 0 11px,rgba(109,40,217,.3) 11px 12px),linear-gradient(135deg,#1e1b4b,#0e7490)"});
-S("anav","an1","Левітуючий лис","Анімований аватар: плавне ширяння",80,"🦊",{an:"float"});
-S("anav","an2","Пульс серця","Анімований аватар: биття серця",100,"💜",{an:"beat"});
-S("anav","an3","Кристал","Анімований аватар: обертання",140,"💎",{an:"spin"});
-S("anav","an4","Глітч-дракон","Анімований аватар із ефектом збою",200,"🐲",{an:"glitch"});
-S("anav","an5","Хитка панда","Анімований аватар: погойдування",90,"🐼",{an:"swing"});
-S("anav","an6","Іскристий єдиноріг","Анімований аватар: стрибки",120,"🦄",{an:"pop"});
-S("anav","an7","Космічний кит","Анімований аватар: плавне ширяння",150,"🐋",{an:"float"});
-S("anav","an8","Вогняний фенікс","Анімований аватар: пульсація",220,"🔥",{an:"beat"});
-S("deco","dc1","Корона над аватаром","Декор над аватаром",55,"👑",{pos:"top"});
-S("deco","dc2","Комета","Декор у правому верхньому куті",70,"☄️",{pos:"tr"});
-S("deco","dc3","Місяць","Декор у лівому верхньому куті",70,"🌙",{pos:"tl"});
-S("deco","dc4","Блискавка","Декор у правому нижньому куті",90,"⚡",{pos:"br"});
-S("deco","dc5","Зірка зверху","Декор над аватаром",60,"⭐",{pos:"top"});
-S("deco","dc6","Серце","Декор у правому верхньому куті",65,"💜",{pos:"tr"});
-S("deco","dc7","Діамант","Декор у лівому верхньому куті",95,"💎",{pos:"tl"});
-S("lrow","lr1","Золотий рядок","Ваш рядок у рейтингу має золоте сяйво",90,"🥇",{k:"gold"});
-S("lrow","lr2","Неоновий рядок","Ваш рядок у рейтингу світиться фіолетовим",80,"🟣",{k:"neon"});
-S("lrow","lr3","Вогняний рядок","Ваш рядок у рейтингу палає",110,"🔥",{k:"fire"});
-S("lrow","lr4","Крижаний рядок","Ваш рядок у рейтингу вкритий інеєм",110,"🧊",{k:"ice"});
-S("lrow","lr5","Аврора","Рядок із переливами північного сяйва",140,"🌌",{k:"aurora"});
-S("lrow","lr6","Королівський рядок","Рядок із золотою смугою, що блищить",200,"👑",{k:"royal"});
-S("skin","sk1","Золоті картки","Золота обводка карток вашого інвентарю",100,"🟡",{k:"gold"});
-S("skin","sk2","Неонові картки","Фіолетовий неон на картках інвентарю",90,"🟣",{k:"neon"});
-S("skin","sk3","Кришталеві картки","Скляний блиск карток інвентарю",120,"💠",{k:"crystal"});
-S("skin","sk4","Темні картки","Мінімалістичні чорні картки інвентарю",70,"⬛",{k:"dark"});
-S("skin","sk5","Голографічні картки","Райдужний відблиск на картках інвентарю",180,"🌈",{k:"holo"});
-/* Сезонні набори дешевші, ніж окремі товари: ціна = 78% від суми, округлено до 10 */
-function B(id,n,e,m){var sum=m.reduce(function(a,i){return a+SHOPM[i].p},0);S("bundle",id,n,m.map(function(i){return SHOPM[i].n}).join(", "),Math.round(sum*.78/10)*10,e,{m:m,sum:sum})}
-B("bn_w","Зимовий набір","⛄",["fr6","ef5","nc6","bd8"]);
-B("bn_sp","Весняний набір","🌷",["fr7","ef7","nc5","dc6"]);
-B("bn_su","Літній набір","☀️",["fr5","ef6","nc4","bg7"]);
-B("bn_au","Осінній набір","🍂",["fr2","ef2","nc2","bg3","dc2"]);
+S("frame","fr1","Неонова рамка","Фіолетове сяйво навколо аватара",15,"🔮",{a:"#a855f7",b:"#7c3aed"});
+S("frame","fr2","Золота рамка","Тонка золота обводка аватара",25,"✨",{a:"#e8c468",b:"#b8902f"});
+S("frame","fr3","Райдужне коло","Рамка, що плавно обертається",45,"🌈",{a:"#ff4d8d",b:"#38bdf8",an:"spin"});
+S("frame","fr4","Імперський вінець","Обертова біло-фіолетова рамка",75,"👑",{a:"#fff3c4",b:"#a855f7",an:"spin"});
+S("frame","fr5","Лавова рамка","Гаряча обертова рамка кольору магми",35,"🌋",{a:"#ff4d6d",b:"#ffb36b",an:"spin"});
+S("frame","fr6","Крижана корона","Холодна блакитна рамка",45,"🧊",{a:"#a5f3fc",b:"#38bdf8"});
+S("frame","fr7","Смарагдове кільце","Зелена рамка із золотою ниткою",35,"🟢",{a:"#34d399",b:"#e8c468"});
+S("frame","fr8","Галактична спіраль","Космічна рамка, що обертається",65,"🌌",{a:"#c084fc",b:"#38bdf8",an:"spin"});
+S("frame","fr9","Сяйво Фенікса","Вогняна рамка, що обертається",90,"🔥",{a:"#ffb36b",b:"#ff4d8d",an:"spin"});
+S("effect","ef1","Фіолетова аура","М’яка пульсуюча аура навколо аватара",25,"🟣",{k:"aura",c:"#a855f7"});
+S("effect","ef2","Золоте сяйво","Тепле золоте сяйво навколо аватара",35,"🟡",{k:"aura",c:"#e8c468"});
+S("effect","ef3","Іскри","Іскри, що літають навколо аватара",55,"✨",{k:"sparks",em:"✨"});
+S("effect","ef4","Орбіта","Золота зірка кружляє навколо аватара",90,"🪐",{k:"orbit",em:"⭐"});
+S("effect","ef5","Сніжинки","Сніжинка, що ширяє біля аватара",50,"❄️",{k:"sparks",em:"❄️"});
+S("effect","ef6","Полум’яна іскра","Вогник, що танцює біля аватара",70,"🔥",{k:"sparks",em:"🔥"});
+S("effect","ef7","Серцева аура","Рожева пульсуюча аура",40,"💗",{k:"aura",c:"#ff4d8d"});
+S("effect","ef8","Місячна орбіта","Місяць кружляє навколо аватара",80,"🌙",{k:"orbit",em:"🌙"});
+S("theme","th1","Рубіновий неон","Червоно-помаранчева тема застосунку",60,"🔴",{v:"#ff4d6d",d:"#be123c",g:"#ffb36b",gd:"#c2410c"});
+S("theme","th2","Ізумрудна ніч","Зелена тема із золотом",60,"🟢",{v:"#34d399",d:"#047857",g:"#e8c468",gd:"#b8902f"});
+S("theme","th3","Океанічна глибина","Блакитна тема застосунку",80,"🔵",{v:"#38bdf8",d:"#0369a1",g:"#a5f3fc",gd:"#0e7490"});
+S("theme","th4","Золотий вік","Розкішна тема із золотою палітрою",125,"🏆",{v:"#e8c468",d:"#92400e",g:"#fff3c4",gd:"#b8902f"});
+S("theme","th5","Аметистова ніч","Глибока бузкова тема",70,"🟣",{v:"#c084fc",d:"#7e22ce",g:"#f0abfc",gd:"#a21caf"});
+S("theme","th6","Сакура","Ніжна рожева тема з медовим золотом",75,"🌸",{v:"#f9a8d4",d:"#be185d",g:"#fde68a",gd:"#b45309"});
+S("theme","th7","Полярне сяйво","М’ятна тема з фіолетовим відблиском",90,"🌌",{v:"#5eead4",d:"#0f766e",g:"#a78bfa",gd:"#6d28d9"});
+S("theme","th8","Королівський пурпур","Насичена пурпурна тема з золотом",110,"👑",{v:"#d946ef",d:"#86198f",g:"#fcd34d",gd:"#b45309"});
+S("theme","th9","Чорне золото","Найпреміальніша золота тема",150,"🪙",{v:"#d4af37",d:"#3f2e05",g:"#fff3c4",gd:"#8a6d1c"});
+S("nickc","nc1","Фіолетовий вогонь","Нік із фіолетовим градієнтом",15,"🟣",{g:"#c084fc,#7c3aed,#c084fc"});
+S("nickc","nc2","Чисте золото","Нік із золотим градієнтом",20,"🟡",{g:"#fff3c4,#e8c468,#b8902f,#fff3c4"});
+S("nickc","nc3","Кібер-м’ята","Нік, що переливається м’ятою",30,"🧊",{g:"#5eead4,#38bdf8,#5eead4",an:1});
+S("nickc","nc4","Заграва","Анімований нік кольору заграви",45,"🌅",{g:"#ff4d8d,#ffb36b,#e8c468,#ff4d8d",an:1});
+S("nickc","nc5","Рожевий неон","Анімований рожевий нік",25,"🩷",{g:"#f9a8d4,#ec4899,#f9a8d4",an:1});
+S("nickc","nc6","Кришталь","Анімований крижано-блакитний нік",35,"💠",{g:"#e0f2fe,#7dd3fc,#e0f2fe",an:1});
+S("nickc","nc7","Веселка","Анімований нік усіх кольорів",60,"🌈",{g:"#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7,#ff4d8d",an:1});
+S("vip","vp1","VIP Silver","Срібний статус біля імені",75,"🥈",{c:"#cbd5e1",t:"Silver"});
+S("vip","vp2","VIP Gold","Золотий статус біля імені",150,"🥇",{c:"#e8c468",t:"Gold"});
+S("vip","vp3","VIP Platinum","Платиновий статус біля імені",300,"💠",{c:"#7dd3fc",t:"Platinum"});
+S("vip","vp4","VIP Diamond","Найвищий статус біля імені",500,"💎",{c:"#f0abfc",t:"Diamond"});
+S("badge","bd1","Значок «Діамант»","Значок біля імені",20,"💎");
+S("badge","bd2","Значок «Корона»","Значок біля імені",20,"👑");
+S("badge","bd3","Значок «Комета»","Значок біля імені",30,"☄️");
+S("badge","bd4","Значок «Фенікс»","Значок біля імені",60,"🔥");
+S("badge","bd5","Значок «Зірка»","Значок біля імені",20,"⭐");
+S("badge","bd6","Значок «Ракета»","Значок біля імені",25,"🚀");
+S("badge","bd7","Значок «Дракон»","Значок біля імені",35,"🐉");
+S("badge","bd8","Значок «Місяць»","Значок біля імені",25,"🌙");
+S("badge","bd9","Значок «Блискавка»","Значок біля імені",30,"⚡");
+S("badge","bd10","Значок «Мирдар»","Рідкісний значок mirgift біля імені",75,"🎁");
+S("title","tt1","Новачок-мрійник","Титул під нікнеймом",15,"🌱",{c:"#4ade80"});
+S("title","tt2","Колекціонер","Титул під нікнеймом",20,"📚",{c:"#38bdf8"});
+S("title","tt3","Мисливець за скарбами","Титул під нікнеймом",25,"🏹",{c:"#e8c468"});
+S("title","tt4","Покоритель кейсів","Титул під нікнеймом",30,"📦",{c:"#c084fc"});
+S("title","tt5","Майстер Upgrade","Титул під нікнеймом",35,"⚡",{c:"#e8c468"});
+S("title","tt6","Пілот Rocket","Титул під нікнеймом",30,"🚀",{c:"#ffb36b"});
+S("title","tt7","Хранитель скарбів","Титул під нікнеймом",45,"🗝️",{c:"#5eead4"});
+S("title","tt8","Золота рука","Титул під нікнеймом",55,"✋",{c:"#fcd34d"});
+S("title","tt9","Легенда mirgift","Титул під нікнеймом",75,"🏆",{c:"#ff4d8d"});
+S("title","tt10","Володар вічності","Найвищий титул під нікнеймом",100,"👁️",{c:"#f0abfc"});
+S("bg","bg1","Північний неон","Фон картки профілю",30,"🌌",{css:"linear-gradient(135deg,#2e1065,#0e7490)"});
+S("bg","bg2","Зоряна ніч","Фон картки профілю",45,"🌠",{css:"radial-gradient(circle at 20% 20%,#6d28d9,transparent 50%),radial-gradient(circle at 80% 70%,#e8c468,transparent 40%),#0b0614"});
+S("bg","bg3","Лавова ріка","Фон картки профілю",45,"🌋",{css:"linear-gradient(160deg,#450a0a,#b91c1c 55%,#f59e0b)"});
+S("bg","bg4","Золоте полотно","Фон картки профілю",70,"🪙",{css:"linear-gradient(135deg,#78350f,#e8c468 50%,#78350f)"});
+S("bg","bg5","Золота пітьма","Фон картки профілю",55,"🖤",{css:"radial-gradient(circle at 50% 0,rgba(232,196,104,.45),transparent 55%),linear-gradient(160deg,#120d00,#000)"});
+S("bg","bg6","Глибина океану","Фон картки профілю",35,"🌊",{css:"linear-gradient(180deg,#0c4a6e,#082f49 60%,#020617)"});
+S("bg","bg7","Сакурова заграва","Фон картки профілю",40,"🌸",{css:"linear-gradient(135deg,#831843,#f472b6 60%,#fde68a)"});
+S("bg","bg8","Кібер-сітка","Фон картки профілю",60,"🔲",{css:"repeating-linear-gradient(0deg,#0b0614 0 11px,rgba(109,40,217,.3) 11px 12px),linear-gradient(135deg,#1e1b4b,#0e7490)"});
+S("anav","an1","Левітуючий лис","Анімований аватар: плавне ширяння",40,"🦊",{an:"float"});
+S("anav","an2","Пульс серця","Анімований аватар: биття серця",50,"💜",{an:"beat"});
+S("anav","an3","Кристал","Анімований аватар: обертання",70,"💎",{an:"spin"});
+S("anav","an4","Глітч-дракон","Анімований аватар із ефектом збою",100,"🐲",{an:"glitch"});
+S("anav","an5","Хитка панда","Анімований аватар: погойдування",45,"🐼",{an:"swing"});
+S("anav","an6","Іскристий єдиноріг","Анімований аватар: стрибки",60,"🦄",{an:"pop"});
+S("anav","an7","Космічний кит","Анімований аватар: плавне ширяння",75,"🐋",{an:"float"});
+S("anav","an8","Вогняний фенікс","Анімований аватар: пульсація",110,"🔥",{an:"beat"});
+S("deco","dc1","Корона над аватаром","Декор над аватаром",30,"👑",{pos:"top"});
+S("deco","dc2","Комета","Декор у правому верхньому куті",35,"☄️",{pos:"tr"});
+S("deco","dc3","Місяць","Декор у лівому верхньому куті",35,"🌙",{pos:"tl"});
+S("deco","dc4","Блискавка","Декор у правому нижньому куті",45,"⚡",{pos:"br"});
+S("deco","dc5","Зірка зверху","Декор над аватаром",30,"⭐",{pos:"top"});
+S("deco","dc6","Серце","Декор у правому верхньому куті",35,"💜",{pos:"tr"});
+S("deco","dc7","Діамант","Декор у лівому верхньому куті",50,"💎",{pos:"tl"});
+S("lrow","lr1","Золотий рядок","Ваш рядок у рейтингу має золоте сяйво",45,"🥇",{k:"gold"});
+S("lrow","lr2","Неоновий рядок","Ваш рядок у рейтингу світиться фіолетовим",40,"🟣",{k:"neon"});
+S("lrow","lr3","Вогняний рядок","Ваш рядок у рейтингу палає",55,"🔥",{k:"fire"});
+S("lrow","lr4","Крижаний рядок","Ваш рядок у рейтингу вкритий інеєм",55,"🧊",{k:"ice"});
+S("lrow","lr5","Аврора","Рядок із переливами північного сяйва",70,"🌌",{k:"aurora"});
+S("lrow","lr6","Королівський рядок","Рядок із золотою смугою, що блищить",100,"👑",{k:"royal"});
+S("skin","sk1","Золоті картки","Золота обводка карток вашого інвентарю",50,"🟡",{k:"gold"});
+S("skin","sk2","Неонові картки","Фіолетовий неон на картках інвентарю",45,"🟣",{k:"neon"});
+S("skin","sk3","Кришталеві картки","Скляний блиск карток інвентарю",60,"💠",{k:"crystal"});
+S("skin","sk4","Темні картки","Мінімалістичні чорні картки інвентарю",35,"⬛",{k:"dark"});
+S("skin","sk5","Голографічні картки","Райдужний відблиск на картках інвентарю",90,"🌈",{k:"holo"});
 var NICK={id:"nick",n:"Зміна ніка",d:"Одна додаткова зміна ніка в mirgift",p:20};
 function expand(id){var x=SHOPM[id];return x&&x.cat==="bundle"?x.o.m.slice():[id]}
 
@@ -2249,6 +2188,7 @@ function norm(s,now,name){
     s.inv.forEach(function(i){if(i.cl){i.cl.c=Math.round(i.cl.c*K);i.cl.x=Math.floor(i.cl.x*K)}});s.cur=2}
   if(s.xp===undefined)s.xp=(s.cases||0)*12+(s.ups||0)*20+(s.rk.runs||0)*2+(s.sold||0)*2;
   if(!s.ac)s.ac={};Object.keys(s.ac).forEach(function(k){if(!ACHM[k])delete s.ac[k]});if(s.tc===undefined)s.tc=0;
+  if(!s.sh)s.sh={};
   if(s.streak.run===undefined){s.streak.run=s.streak.n||0;s.streak.max=s.streak.run}
   return s}
 /* Рівні: вартість переходу L→L+1 = 260·L^1.7·1.085^L XP (округлено до 5). Крива швидко дорожчає (XP за кейси обмежено 400 на добу). Максимум 100. */
@@ -2278,10 +2218,10 @@ function rkApply(s,now,info){
   if(m>0){if(m>s.rk.best)s.rk.best=m;s.rk.pts+=p;if(p>s.rk.bestPts)s.rk.bestPts=p}else{s.rk.crashes++}
   s.rkh.unshift({t:now,id:info.id,c:info.c,m:m,p:p});if(s.rkh.length>20)s.rkh.length=20;return{m:m,p:p}}
 var RKQ=20;
-var SPEND={open:1,mint:1};
+var SPEND={open:1,mint:1,buy:1};
 /* Hook phase: перші HOOK_N відкриттів — запускаємо pick тричі, беремо найкращий результат.
    Це ~3× підвищує шанс рідкісного предмету в початкових сесіях гравця (ефект "beginner's luck"). */
-var HOOK_N=0;
+var HOOK_N=20;
 /* Pity system: після PITY_N поспіль звичайних предметів (ri≤1) гарантує рідкісніший результат. */
 var PITY_N=100;
 /* Rocket pity: якщо останні RK_PITY_N раундів крешились нижче RK_PITY_MAX — наступний буде вищим. */
@@ -2297,7 +2237,7 @@ function run(s,a,rng,now,ctx){
     var dk=day(now);if(s.streak.last===dk)return no("e.daily");
     var cont=s.streak.last===day(now-864e5);
     s.streak.n=cont?s.streak.n%7+1:1;s.streak.run=cont?s.streak.run+1:1;if(s.streak.run>s.streak.max)s.streak.max=s.streak.run;s.streak.last=dk;
-    var r=DAILY[s.streak.n-1];gx(s,10);add(s,now,"daily",{n:s.streak.n},r);return{ok:true,res:{reward:r,n:s.streak.n}}}
+    var r=DAILY[s.streak.n-1],wb=0;if(s.streak.n===7){s.streak.weeks=(s.streak.weeks||0)+1;wb=50}gx(s,10);add(s,now,"daily",{n:s.streak.n,wb:wb||undefined},r+wb);return{ok:true,res:{reward:r,n:s.streak.n,weekBonus:wb}}}
   case"claim":{
     var t=dailyTasks(now).filter(function(x){return x.id===a.id&&x.id!=="login"})[0];
     if(!t)return no("e.task");if(s.cl[t.id])return no("e.claimed");
@@ -2357,11 +2297,19 @@ function run(s,a,rng,now,ctx){
     return no("e.av")}
   case"setlang":{
     if(LANGS.indexOf(a.v)<0)return no("e.lang");s.prof.lang=a.v;return{ok:true,res:{}}}
+  case"buy":{
+    var it3=SHOPM[a.item];if(!it3)return no("e.shopnf");
+    if(s.sh[a.item]||(ctx.owned&&ctx.owned[a.item]))return no("e.already");
+    if(it3.cat==="bundle"&&it3.o&&it3.o.m&&it3.o.m.some(function(m){return s.sh[m]||(ctx.owned&&ctx.owned[m])}))return no("e.bundleown");
+    if(s.bal<it3.p)return no("e.coins","NEED_BAL",{p:it3.p});
+    add(s,now,"buy",{item:a.item},-it3.p);s.sh[a.item]=1;
+    if(it3.cat==="bundle"&&it3.o&&it3.o.m)it3.o.m.forEach(function(m){s.sh[m]=1});
+    gx(s,2,"shop",50);return{ok:true,res:{item:a.item}}}
   case"equip":{
     if(!SC.some(function(x){return x[0]===a.slot&&x[0]!=="bundle"}))return no("e.slot");
     if(!a.item){delete s.prof.eq[a.slot];return{ok:true,res:{}}}
     var it2=SHOPM[a.item];if(!it2||it2.cat!==a.slot)return no("e.shopnf");
-    if(!(ctx.owned&&ctx.owned[a.item]))return no("e.buyfirst");
+    if(!((ctx.owned&&ctx.owned[a.item])||(s.sh&&s.sh[a.item])))return no("e.buyfirst");
     s.prof.eq[a.slot]=a.item;return{ok:true,res:{}}}
   }
   return no("e.unknown");
@@ -2376,14 +2324,7 @@ return{credit:credit,VER:"15",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemVa
 <script>
 var UK={
 "splash.tag":"Колекціонуй · Відкривай · Покращуй","splash.skip":"Пропустити","seg.ops":"Історія","seg.hist":"Історія покупок","n.home":"Головна","n.cases":"Кейси",
-"n.inv":"Інвентар","n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профіль","n.ach":"Досягнення","n.tasks":"Завдання","n.rating":"Рейтинг","n.shop":"Магазин","n.ref":"Друзі",
-"tile.ref":"Запрошуй і заробляй",
-"ref.sub":"Запрошуй друзів — отримуй ⭐ за кожне їхнє відкриття кейсу",
-"ref.link":"Твоє реферальне посилання","ref.copy":"Копіювати","ref.share":"Поділитися в Telegram","ref.copied":"Скопійовано!",
-"ref.howH":"Як це працює","ref.how1":"Поділися посиланням з другом","ref.how2":"Він отримує +30 ⭐ при першому вході","ref.how3":"Ти отримуєш +20 ⭐ за кожного нового друга","ref.how4":"Ти отримуєш 10% від вартості його перших 15 кейсів",
-"ref.milesH":"Мілстоуни (разові бонуси)","ref.m1":"3 друзі","ref.m2":"10 друзів","ref.m3":"25 друзів",
-"ref.statRefs":"Запрошено друзів","ref.statEarned":"Зароблено ⭐","ref.friendsH":"Запрошені гравці","ref.noFriends":"Ти ще нікого не запросив",
-"ref.opens":"{n} кейсів","ref.noLink":"Увійди через Telegram щоб отримати посилання","ref.done":"✓ Отримано","ref.shareText":"Грай у mirgift і отримай +30 ⭐!",
+"n.inv":"Інвентар","n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профіль","n.ach":"Досягнення","n.tasks":"Завдання","n.rating":"Рейтинг","n.shop":"Магазин",
 "tile.up":"Без випадковості","tile.rocket":"Спільна гра онлайн","tile.rating":"Реальні гравці","tile.profile":"Нік, аватар, рівень",
 "tile.inv":["{n} подарунок", "{n} подарунки", "{n} подарунків"],"tile.ach":"{a} з {b}","tile.tasks":"{a} з {b} виконано","tile.shop":"{n} товарів за Stars",
 "home.note":"⭐ Stars — ігровий баланс mirgift, оцінений за цінами Telegram Gifts. Його заробляють безкоштовно: завдання, щоденна активність, досягнення, продаж подарунків. Це не ваші Telegram Stars: нічого не списується з Telegram, баланс не виводиться.",
@@ -2410,7 +2351,7 @@ var UK={
 "tasks.dailySub":"Рівно три завдання на день: вхід, раунди Rocket і дія з кейсами чи інвентарем. Нагороди скромні.","task.login":"Зайти в гру","task.open1":"Відкрити 1 кейс",
 "task.upg1":"Виконати 1 Upgrade предметом вартістю від 30","task.sell1":"Продати 1 подарунок","tasks.claim":"Забрати","tasks.got":"Отримано",
 "tasks.prog":"{a} / {b} · нагорода ⭐ {r}","day":"День {n}","daily.btn":"Забрати +{n} ⭐","daily.done":"Отримано. Повертайтеся завтра","daily.toast":"+⭐ {n}. День {d} поспіль",
-"task.toast":"+⭐ {n} за завдання","rw.task":"Завдання виконано","rw.daily":"Нагорода за активність","rw.ach":"Досягнення","rw.lv":"Новий рівень",
+"task.toast":"+⭐ {n} за завдання","rw.task":"Завдання виконано","rw.daily":"Нагорода за активність","rw.week":"Тижнева нагорода","rw.ach":"Досягнення","rw.lv":"Новий рівень",
 "ach.sub":"Отримано: {a} з {b}. Усі досягнення складні й разові, нагороди скінченні (разом до {tot} ⭐ Stars). Прогрес рахує сервер.","ach.toast":"+⭐ {n}: «{a}»",
 "ach.claim":"Забрати","ach.got":"Отримано","lv.up":"Новий рівень: {n}!","rate.xp":"Рівень і XP",
 "rate.coins":"Найкращі гравці за балансом ⭐. Торкніться гравця, щоб відкрити профіль.",
@@ -2426,7 +2367,7 @@ var UK={
 "shop.buyB":"Купити набір","shop.own":"Набір придбано","shop.part":"Частину товарів набору вже придбано","shop.eq":"Вибрати","shop.uneq":"Зняти","shop.stars":"⭐ {n} Stars",
 "shop.sep":"Окремо ці товари коштують ⭐ {n}, набір — вигідніше.","buy.h":"Підтвердіть покупку",
 "buy.text":"Вартість: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Оплата лише через офіційні Telegram Stars. ⭐ Stars не використовуються, товар косметичний.",
-"buy.pay":"Оплатити ⭐ {p}","hist.h":"Історія покупок","hist.sub":"Тут показано лише платежі Telegram Stars, підтверджені сервером.",
+"buy.pay":"Оплатити ⭐ {p}","buy.bal":"Купити за ⭐ {p}","buy.balOk":"Придбано!","buy.need":"Не вистачає ⭐ {n}","hist.h":"Історія покупок","hist.sub":"Тут показано лише платежі Telegram Stars, підтверджені сервером.",
 "hist.empty":"Покупок ще немає. Тут з’являться лише підтверджені платежі Telegram Stars.","hist.paid":"Оплачено","shop.nickItem":"Зміна ніка",
 "stars.noServer":"Покупки за Stars доступні лише з підключеним сервером. Нічого не списано","stars.noTg":"Оплата Stars доступна лише всередині Telegram",
 "stars.paid":"Платіж отримано. Підтверджуємо покупку…","stars.cancel":"Оплату скасовано","stars.failed":"Не вдалося оплатити","stars.pending":"Платіж обробляється",
@@ -2455,6 +2396,7 @@ var UK={
 "up.pickHint":"Оберіть свій предмет з інвентарю, а потім бажаний — шанс з’явиться тут.","up.go":"Запустити колесо · {p}%","up.again":"Закрити","up.stat":"Спроб: {n} · успіхів: {k}",
 "up.running":"Колесо крутиться…",
 "rk.sub":"Одна спільна ракета для всіх гравців. Зробіть ставку ⭐ Stars, приєднайтеся під час відліку й натисніть «Забрати» до вибуху: виплата = ставка × множник.",
+"rk.desc":"Офлайн-версія: правила для всіх гравців однакові.",
 "rk.cash":"Забрати ×{m} · ⭐ {w}","rk.rec":"Ваші рекорди","rk.best":"Рекорд множника","rk.bestPts":"Найкращий раунд, очок","rk.pts":"Усього очок","rk.runs":"Польотів / вибухів",
 "rk.last":"Ваші останні раунди","rk.emptyHist":"Польотів ще не було.",
 "rk.noteTxt":"Усі гравці бачать один і той самий раунд: сервер визначає старт, множник і вибух. Ставка списується при вході в раунд. Якщо вийти до старту, ставка повертається. Після старту приєднатися не можна. Момент вибуху приховано до кінця польоту; максимум — ×250, і долетіти туди дуже рідко. Виплата ставка × множник (округлення вниз) зараховується одразу після фіксації. Якщо ракета вибухнула раніше, ставка згорає.",
@@ -2533,14 +2475,7 @@ var UK={
 };
 var EN={
 "splash.tag":"Collect · Open · Upgrade","splash.skip":"Skip","seg.ops":"History","seg.hist":"Purchase history","n.home":"Home","n.cases":"Cases","n.inv":"Inventory",
-"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Profile","n.ach":"Achievements","n.tasks":"Tasks","n.rating":"Leaderboard","n.shop":"Shop","n.ref":"Friends","tile.up":"No randomness",
-"tile.ref":"Invite & earn",
-"ref.sub":"Invite friends — earn ⭐ for every case they open",
-"ref.link":"Your referral link","ref.copy":"Copy","ref.share":"Share on Telegram","ref.copied":"Copied!",
-"ref.howH":"How it works","ref.how1":"Share your link with a friend","ref.how2":"They get +30 ⭐ on first join","ref.how3":"You get +20 ⭐ for every new friend","ref.how4":"You earn 10% of their first 15 case opens",
-"ref.milesH":"Milestones (one-time bonuses)","ref.m1":"3 friends","ref.m2":"10 friends","ref.m3":"25 friends",
-"ref.statRefs":"Friends invited","ref.statEarned":"Stars earned","ref.friendsH":"Invited players","ref.noFriends":"You haven't invited anyone yet",
-"ref.opens":"{n} cases","ref.noLink":"Open via Telegram to get your link","ref.done":"✓ Received","ref.shareText":"Play mirgift and get +30 ⭐!",
+"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Profile","n.ach":"Achievements","n.tasks":"Tasks","n.rating":"Leaderboard","n.shop":"Shop","tile.up":"No randomness",
 "tile.rocket":"Shared online game","tile.rating":"Real players","tile.profile":"Nickname, avatar, level","tile.inv":["{n} gift", "{n} gifts"],"tile.ach":"{a} of {b}",
 "tile.tasks":"{a} of {b} done","tile.shop":"{n} items for Stars",
 "home.note":"⭐ Stars are mirgift's game balance, valued at Telegram Gifts prices. You earn them for free: tasks, daily activity, achievements, selling gifts. These are not your Telegram Stars: nothing is charged from Telegram and the balance can't be withdrawn.",
@@ -2565,7 +2500,7 @@ var EN={
 "tasks.dailySub":"Exactly three tasks a day: log in, Rocket rounds and one case or inventory action. Rewards are modest.","task.login":"Log in to the game",
 "task.open1":"Open 1 case","task.upg1":"Do 1 Upgrade with an item worth 30 or more","task.sell1":"Sell 1 gift","tasks.claim":"Claim","tasks.got":"Claimed",
 "tasks.prog":"{a} / {b} · reward ⭐ {r}","day":"Day {n}","daily.btn":"Claim +{n} ⭐","daily.done":"Claimed. Come back tomorrow","daily.toast":"+⭐ {n}. Day {d} in a row",
-"task.toast":"+⭐ {n} for the task","rw.task":"Task complete","rw.daily":"Activity reward","rw.ach":"Achievement","rw.lv":"New level",
+"task.toast":"+⭐ {n} for the task","rw.task":"Task complete","rw.daily":"Activity reward","rw.week":"Weekly reward","rw.ach":"Achievement","rw.lv":"New level",
 "ach.sub":"Earned: {a} of {b}. Every achievement is hard and one-time; rewards are finite (up to {tot} ⭐ Stars in total). The server tracks progress.","ach.toast":"+⭐ {n}: “{a}”",
 "ach.claim":"Claim","ach.got":"Claimed","lv.up":"New level: {n}!","rate.xp":"Level and XP","rate.coins":"Top players by ⭐ balance. Tap a player to open their profile.",
 "rate.xps":"Top players by experience (XP) and level. Tap a player to open their profile.",
@@ -2580,7 +2515,7 @@ var EN={
 "shop.own":"Set purchased","shop.part":"Some items of this set are already purchased","shop.eq":"Equip","shop.uneq":"Remove","shop.stars":"⭐ {n} Stars",
 "shop.sep":"Bought separately these items cost ⭐ {n}, the set is a better deal.","buy.h":"Confirm purchase",
 "buy.text":"Price: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Payment only through official Telegram Stars. ⭐ Stars are not used, the item is cosmetic.",
-"buy.pay":"Pay ⭐ {p}","hist.h":"Purchase history","hist.sub":"Only Telegram Stars payments confirmed by the server are shown here.",
+"buy.pay":"Pay ⭐ {p}","buy.bal":"Buy for ⭐ {p}","buy.balOk":"Purchased!","buy.need":"Need ⭐ {n} more","hist.h":"Purchase history","hist.sub":"Only Telegram Stars payments confirmed by the server are shown here.",
 "hist.empty":"No purchases yet. Only confirmed Telegram Stars payments will appear here.","hist.paid":"Paid","shop.nickItem":"Nickname change",
 "stars.noServer":"Stars purchases are available only with a connected server. Nothing was charged","stars.noTg":"Stars payment is available only inside Telegram",
 "stars.paid":"Payment received. Confirming the purchase…","stars.cancel":"Payment cancelled","stars.failed":"Payment failed","stars.pending":"Payment is being processed",
@@ -2608,6 +2543,7 @@ var EN={
 "up.pickHint":"Pick an item from your inventory, then the one you want — the chance will appear here.","up.go":"Spin the wheel · {p}%","up.again":"Close",
 "up.stat":"Spins: {n} · wins: {k}","up.running":"Spinning…",
 "rk.sub":"One shared rocket for all players. Place a ⭐ Stars bet, join during the countdown and press Cash out before it blows: payout = bet × multiplier.",
+"rk.desc":"Offline version: the rules are the same for all players.",
 "rk.cash":"Cash out ×{m} · ⭐ {w}","rk.rec":"Your records","rk.best":"Best multiplier","rk.bestPts":"Best round, points","rk.pts":"Total points","rk.runs":"Flights / explosions",
 "rk.last":"Your recent rounds","rk.emptyHist":"No flights yet.",
 "rk.noteTxt":"All players see the same round: the server decides the start, the multiplier and the crash. The bet is taken when you join. Leave before the start and it is refunded. You cannot join after the start. The crash moment is hidden until the end of the flight; the maximum is ×250 and reaching it is very rare. The payout, bet × multiplier (rounded down), is credited right after you lock in. If the rocket crashes first, the bet is lost.",
@@ -2682,14 +2618,7 @@ var EN={
 };
 var RU={
 "splash.tag":"Собирай · Открывай · Улучшай","splash.skip":"Пропустить","seg.ops":"История","seg.hist":"История покупок","n.home":"Главная","n.cases":"Кейсы","n.inv":"Инвентарь",
-"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профиль","n.ach":"Достижения","n.tasks":"Задания","n.rating":"Рейтинг","n.shop":"Магазин","n.ref":"Друзья","tile.up":"Без случайности",
-"tile.ref":"Приглашай и зарабатывай",
-"ref.sub":"Приглашай друзей — получай ⭐ за каждый их кейс",
-"ref.link":"Твоя реферальная ссылка","ref.copy":"Копировать","ref.share":"Поделиться в Telegram","ref.copied":"Скопировано!",
-"ref.howH":"Как это работает","ref.how1":"Поделись ссылкой с другом","ref.how2":"Он получает +30 ⭐ при первом входе","ref.how3":"Ты получаешь +20 ⭐ за каждого нового друга","ref.how4":"Ты получаешь 10% от его первых 15 кейсов",
-"ref.milesH":"Милстоуны (разовые бонусы)","ref.m1":"3 друга","ref.m2":"10 друзей","ref.m3":"25 друзей",
-"ref.statRefs":"Приглашено друзей","ref.statEarned":"Заработано ⭐","ref.friendsH":"Приглашённые игроки","ref.noFriends":"Ты ещё никого не пригласил",
-"ref.opens":"{n} кейсов","ref.noLink":"Войди через Telegram чтобы получить ссылку","ref.done":"✓ Получено","ref.shareText":"Играй в mirgift и получи +30 ⭐!",
+"n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профиль","n.ach":"Достижения","n.tasks":"Задания","n.rating":"Рейтинг","n.shop":"Магазин","tile.up":"Без случайности",
 "tile.rocket":"Общая онлайн-игра","tile.rating":"Реальные игроки","tile.profile":"Ник, аватар, уровень","tile.inv":["{n} подарок", "{n} подарка", "{n} подарков"],
 "tile.ach":"{a} из {b}","tile.tasks":"{a} из {b} выполнено","tile.shop":"{n} товаров за Stars",
 "home.note":"⭐ Stars — игровой баланс mirgift, оценённый по ценам Telegram Gifts. Его зарабатывают бесплатно: задания, ежедневная активность, достижения, продажа подарков. Это не ваши Telegram Stars: ничего не списывается с Telegram, баланс не выводится.",
@@ -2716,7 +2645,7 @@ var RU={
 "tasks.dailySub":"Ровно три задания в день: вход, раунды Rocket и действие с кейсами или инвентарём. Награды скромные.","task.login":"Зайти в игру","task.open1":"Открыть 1 кейс",
 "task.upg1":"Выполнить 1 Upgrade предметом стоимостью от 30","task.sell1":"Продать 1 подарок","tasks.claim":"Забрать","tasks.got":"Получено",
 "tasks.prog":"{a} / {b} · награда ⭐ {r}","day":"День {n}","daily.btn":"Забрать +{n} ⭐","daily.done":"Получено. Возвращайтесь завтра","daily.toast":"+⭐ {n}. День {d} подряд",
-"task.toast":"+⭐ {n} за задание","rw.task":"Задание выполнено","rw.daily":"Награда за активность","rw.ach":"Достижение","rw.lv":"Новый уровень",
+"task.toast":"+⭐ {n} за задание","rw.task":"Задание выполнено","rw.daily":"Награда за активность","rw.week":"Еженедельная награда","rw.ach":"Достижение","rw.lv":"Новый уровень",
 "ach.sub":"Получено: {a} из {b}. Все достижения сложные и разовые, награды конечны (всего до {tot} ⭐ Stars). Прогресс считает сервер.","ach.toast":"+⭐ {n}: «{a}»",
 "ach.claim":"Забрать","ach.got":"Получено","lv.up":"Новый уровень: {n}!","rate.xp":"Уровень и XP",
 "rate.coins":"Лучшие игроки по балансу ⭐. Коснитесь игрока, чтобы открыть профиль.","rate.xps":"Лучшие игроки по опыту (XP) и уровню. Нажмите на игрока, чтобы открыть профиль.",
@@ -2731,7 +2660,7 @@ var RU={
 "shop.buyB":"Купить набор","shop.own":"Набор куплен","shop.part":"Часть товаров набора уже куплена","shop.eq":"Выбрать","shop.uneq":"Снять","shop.stars":"⭐ {n} Stars",
 "shop.sep":"По отдельности эти товары стоят ⭐ {n}, набор выгоднее.","buy.h":"Подтвердите покупку",
 "buy.text":"Стоимость: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Оплата только через официальные Telegram Stars. ⭐ Stars не используются, товар косметический.",
-"buy.pay":"Оплатить ⭐ {p}","hist.h":"История покупок","hist.sub":"Здесь показаны только платежи Telegram Stars, подтверждённые сервером.",
+"buy.pay":"Оплатить ⭐ {p}","buy.bal":"Купить за ⭐ {p}","buy.balOk":"Куплено!","buy.need":"Не хватает ⭐ {n}","hist.h":"История покупок","hist.sub":"Здесь показаны только платежи Telegram Stars, подтверждённые сервером.",
 "hist.empty":"Покупок пока нет. Здесь появятся только подтверждённые платежи Telegram Stars.","hist.paid":"Оплачено","shop.nickItem":"Смена ника",
 "stars.noServer":"Покупки за Stars доступны только с подключённым сервером. Ничего не списано","stars.noTg":"Оплата Stars доступна только внутри Telegram",
 "stars.paid":"Платёж получен. Подтверждаем покупку…","stars.cancel":"Оплата отменена","stars.failed":"Не удалось оплатить","stars.pending":"Платёж обрабатывается",
@@ -2761,6 +2690,7 @@ var RU={
 "up.pickHint":"Выберите предмет из инвентаря, затем желаемый — шанс появится здесь.","up.go":"Запустить колесо · {p}%","up.again":"Закрыть","up.stat":"Попыток: {n} · успехов: {k}",
 "up.running":"Колесо крутится…",
 "rk.sub":"Одна общая ракета для всех игроков. Сделайте ставку ⭐ Stars, присоединитесь во время отсчёта и нажмите «Забрать» до взрыва: выплата = ставка × множитель.",
+"rk.desc":"Офлайн-версия: правила для всех игроков одинаковые.",
 "rk.cash":"Забрать ×{m} · ⭐ {w}","rk.rec":"Ваши рекорды","rk.best":"Рекорд множителя","rk.bestPts":"Лучший раунд, очков","rk.pts":"Всего очков","rk.runs":"Полётов / взрывов",
 "rk.last":"Ваши последние раунды","rk.emptyHist":"Полётов ещё не было.",
 "rk.noteTxt":"Все игроки видят один и тот же раунд: сервер определяет старт, множитель и взрыв. Ставка списывается при входе в раунд. Если выйти до старта, ставка возвращается. После старта присоединиться нельзя. Момент взрыва скрыт до конца полёта; максимум — ×250, и долететь туда очень редко. Выплата ставка × множитель (округление вниз) зачисляется сразу после фиксации. Если ракета взорвалась раньше, ставка сгорает.",
@@ -2844,7 +2774,6 @@ var RU={
 var CONFIG={apiBase:""};
 /* Адреса власного сервера для сторінки на статичному хостингу (GitHub Pages): задається в index.html рядком window.MIRGIFT_API="https://ваш-сервер". Лише так, не через адресу сторінки: інакше чуже посилання могло б підмінити сервер. */
 if(!CONFIG.apiBase&&typeof window.MIRGIFT_API==="string"&&/^(https:\/\/[\w.-]+|http:\/\/(localhost|127\.0\.0\.1))(:\d+)?\/?$/.test(window.MIRGIFT_API.trim()))CONFIG.apiBase=window.MIRGIFT_API.trim().replace(/\/$/,"");
-CONFIG.botname=typeof window.MIRGIFT_BOT==="string"?window.MIRGIFT_BOT.trim().replace(/^@/,""):""; /* window.MIRGIFT_BOT="botusername" — ім'я бота без @ для реферальних посилань */
 
 var E=window.Economy,$=function(i){return document.getElementById(i)};
 var G=null,remote=!!CONFIG.apiBase;
@@ -2959,11 +2888,10 @@ function lvRn(l){var k=lvRk(l);return k===0?t("lvr.0"):k===1?t("lvr.1"):k===2?t(
 function pcard(p){var bg=item((p.eq||{}).bg),xb=E.xpBounds({xp:p.xp||0}),pc=Math.min(100,Math.max(0,((p.xp||0)-xb.from)/(xb.to-xb.from)*100));
   return '<div class="pcard"'+(bg?' style="background:'+bg.o.css+'"':'')+'>'+avatar(p,76)+'<div class="pinfo" style="flex:1;min-width:0"><h2 class="pname">'+nickHTML(p)+badges(p)+'</h2>'+titleHTML(p)+'<div class="sub" style="margin:0"><span class="lvrk r'+lvRk(p.level)+'">'+lvRn(p.level)+'</span> '+t("lv.long",{n:p.level})+' · '+t("prof.since",{d:new Date(p.joined).toLocaleDateString(LC[lang])})+'</div><div class="xpbar sm"><i style="width:'+pc.toFixed(1)+'%"></i></div><div class="xpl" style="margin:4px 0 0">'+t("xp.x",{a:fmt(p.xp||0),b:fmt(xb.to)})+'</div></div></div>'}
 function stat(v,l){return '<div class="stat"><b>'+v+'</b><small>'+l+'</small></div>'}
-function pstats(p,mine){var rk=p.rk||{};
+function pstats(p,mine){
   return (mine?stat(fmt(G.bal),t("st.coins")):"")+stat(fmt(p.xp||0),t("st.xp"))+stat(p.gifts,t("st.gifts"))+stat(fmt(p.val),t("st.value"))+stat(p.cases,t("st.cases"))+
     stat((p.ach||0)+" / "+E.ACH.length,t("st.ach"))+(mine?stat(collN()+" / "+E.GIFTS.length,t("st.coll")):"")+
-    stat(p.sold,t("st.sold"))+stat(p.ups||0,t("st.ups"))+
-    stat("×"+(rk.best||1).toFixed(2),t("st.rkbest"))+stat(fmt(rk.pts||0),t("st.rkpts"))+stat(rk.runs||0,t("st.rkruns"))}
+    stat(p.sold,t("st.sold"))+stat(p.ups||0,t("st.ups"))}
 function meView(){var p=E.pubView(G);p.ph=G.photo||MYPH;return p}
 function applyTheme(){var th=item((G.prof.eq||{}).theme),r=document.documentElement.style;
   if(th){r.setProperty("--violet",th.o.v);r.setProperty("--violet-d",th.o.d);r.setProperty("--gold",th.o.g);r.setProperty("--gold-d",th.o.gd)}
@@ -2991,7 +2919,7 @@ var Api={
   },
   act:function(a){
     if(remote)return net(CONFIG.apiBase+"/api/action",{method:"POST",headers:H(),body:JSON.stringify(a)}).then(function(r){if(r&&r.state){r.state=srvFix(r.state);resFix(r.res)}return r});
-    var r=E.act(G,a,Math.random,Date.now(),{credits:0,owned:{},photo:MYPH});if(r.ok)saveLocal();
+    var r=E.act(G,a,Math.random,Date.now(),{credits:0,owned:G.sh||{},photo:MYPH});if(r.ok)saveLocal();
     return Promise.resolve({ok:r.ok,err:r.err,code:r.code,p:r.p,res:r.res,state:G});
   },
   board:function(type){
@@ -3030,7 +2958,7 @@ function go(v){
   var n=NAVMAP[v]||v;
   document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.n===n)});
   document.querySelectorAll(".seg button[data-g]").forEach(function(b){b.classList.toggle("on",b.dataset.g===v)});
-  if(G){if(v==="rating")board();if(v==="rocket")rkEnter();if(v==="upgrade")renderUpgrade();if(v==="profile")renderProfile();if(v==="ach")renderAch();if(v==="settings")renderSettings();if(v==="gifts")renderGifts();if(v==="ref")enterRef()}
+  if(G){if(v==="rating")board();if(v==="rocket")rkEnter();if(v==="upgrade")renderUpgrade();if(v==="profile")renderProfile();if(v==="ach")renderAch();if(v==="settings")renderSettings();if(v==="gifts")renderGifts()}
   window.scrollTo(0,0);
 }
 document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
@@ -3060,12 +2988,12 @@ function renderTasks(){
   }).join("");
   $("tileTasks").textContent=t("tile.tasks",{a:done,b:3});
   $("taskSub").textContent=t("tasks.sub3");
-  $("days").innerHTML=E.DAILY.map(function(r,i){var d=i+1,c=d<pos||(d===pos&&!canD)?"ok":(d===pos&&canD?"now":"");return '<div class="dy '+c+'">'+t("day",{n:d})+'<b>'+r+'</b></div>'}).join("");
+  $("days").innerHTML=E.DAILY.map(function(r,i){var d=i+1,isWk=i===6,tot=isWk?r+50:r,c=d<pos||(d===pos&&!canD)?"ok":(d===pos&&canD?"now":"");return '<div class="dy '+(c+(isWk?" wk":""))+'">'+t("day",{n:d})+'<b>'+tot+'</b></div>'}).join("");
 }
 $("taskList").addEventListener("click",function(e){var b=e.target.closest("[data-claim]");if(!b)return;var id=b.dataset.claim;
   if(id==="login"){daily();return}
   act({type:"claim",id:id}).then(function(r){if(r)rewardPop("✅",t("rw.task"),r.reward,t("task."+id))})});
-function daily(){act({type:"daily"}).then(function(r){if(r)rewardPop("📅",t("rw.daily"),r.reward,t("day",{n:r.n}))})}
+function daily(){act({type:"daily"}).then(function(r){if(r){rewardPop("📅",t("rw.daily"),r.reward,t("day",{n:r.n}));if(r.weekBonus)setTimeout(function(){rewardPop("🗓️",t("rw.week"),r.weekBonus,"7/7 ✅")},reduce?700:1200)}})}
 $("bonus").onclick=function(){if(G.streak.last===E.day(Date.now())){toast(t("home.bonusWait"));return}daily()};
 
 /* ===== Мови ===== */
@@ -4359,12 +4287,9 @@ function buildCaseChips(){
   var srv=remote&&Object.keys(popInfo().opens).length>0;if(csort==="pop"&&!srv)csort="asc";
   var so=[["asc","cs.asc"],["desc","cs.desc"]];if(srv)so.unshift(["pop","cs.pop"]);
   $("caseSort").innerHTML=so.map(function(x){return '<button data-s="'+x[0]+'" class="'+(x[0]===csort?"on":"")+'" aria-pressed="'+(x[0]===csort)+'">'+t(x[1])+'</button>'}).join("");
-  var cats=Object.keys(E.TAGS);
-  $("caseChips").innerHTML='<button data-f="all" class="'+(cf==="all"?"on":"")+'">'+t("f.all")+'</button>'+cats.map(function(k){return '<button data-f="'+k+'" class="'+(cf===k?"on":"")+'">'+E.tagname(k,lang)+'</button>'}).join("");
   $("caseTier").innerHTML=[["all","f.allP"],["t0","f.t0"],["t1","f.t1"],["t2","f.t2"],["t3","f.t3"]].map(function(x){return '<button data-tr="'+x[0]+'" class="'+(x[0]===ct?"on":"")+'">'+t(x[1])+'</button>'}).join("");
   $("caseQ").value=cq;
 }
-$("caseChips").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;cf=b.dataset.f;buildCaseChips();renderCases()};
 $("caseTier").onclick=function(e){var b=e.target.closest("[data-tr]");if(!b)return;ct=b.dataset.tr;buildCaseChips();renderCases()};
 $("caseSort").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;csort=b.dataset.s;buildCaseChips();renderCases()};
 $("caseQ").oninput=function(){cq=this.value.trim().toLowerCase();renderCases()};
@@ -4384,7 +4309,6 @@ function caseList(){
   return l}
 var chipSrv=false;
 function renderCases(){
-  $("casesSub").textContent=t("cases.sub",{p:Math.min.apply(null,E.CASES.map(function(c){return c.price}))});
   var pi=popInfo(),top=remote?pi.top:[],srv=remote&&Object.keys(pi.opens).length>0;
   if(srv!==chipSrv){chipSrv=srv;buildCaseChips()}
   $("popBox").innerHTML=top.length?'<div class="pophead"><h2><svg class="ic"><use href="#i-fire"/></svg>'+t("pop.h")+'</h2></div><div class="popstrip">'+top.map(function(id){return caseCard(E.CASE[id])}).join("")+'</div>':"";
@@ -4521,8 +4445,9 @@ function renderInv(){
   var items=G.inv.filter(function(i){return invOk(i,invF)&&(!q||gn(E.GIFT[i.g]).toLowerCase().indexOf(q)>=0)}).sort(invSorter());
   Object.keys(sel).forEach(function(u){if(!G.inv.some(function(i){return i.u==u}))delete sel[u]});
   $("invSum").textContent=G.inv.length?t("inv.sum",{n:t("tile.inv",{n:G.inv.length}),v:fmt(invValue())}):"";
+  var _sk=(G.prof.eq||{}).skin,_skk=_sk&&E.SHOPM[_sk]&&E.SHOPM[_sk].o?E.SHOPM[_sk].o.k:"";
   $("invGrid").innerHTML=items.length?items.map(function(it){var g=E.GIFT[it.g];
-    return '<button class="gc r'+g.ri+(sel[it.u]?" sel":"")+(it.cl?" coll":"")+'" data-u="'+it.u+'"'+(it.cl?' style="'+collStyle(it)+'"':'')+'><span class="gi" data-info="'+it.u+'" role="button" aria-label="'+t("inv.details")+'">i</span>'+(it.cl?'<span class="cln">#'+fmt(it.cl.n)+'</span>':'')+itemArt(it)+'<b>'+esc(gn(g))+'</b><small>'+(it.cl?t("cl.tag"):rn(g.ri))+' · ⭐ '+fmt(itemV(it))+'</small></button>'}).join("")
+    return '<button class="gc r'+g.ri+(sel[it.u]?" sel":"")+(it.cl?" coll":"")+(_skk?" sk-"+_skk:"")+'" data-u="'+it.u+'"'+(it.cl?' style="'+collStyle(it)+'"':'')+'><span class="gi" data-info="'+it.u+'" role="button" aria-label="'+t("inv.details")+'">i</span>'+(it.cl?'<span class="cln">#'+fmt(it.cl.n)+'</span>':'')+itemArt(it)+'<b>'+esc(gn(g))+'</b><small>'+(it.cl?t("cl.tag"):rn(g.ri))+' · ⭐ '+fmt(itemV(it))+'</small></button>'}).join("")
     :'<div class="empty" style="grid-column:1/-1">'+t(G.inv.length?"gc.none":"inv.empty")+'</div>';
   $("selChips").innerHTML=E.RAR.map(function(r,i){return '<button data-rar="'+i+'" style="color:'+r.c+'">'+t("inv.selAll",{r:rn(i)})+'</button>'}).join("")+'<button data-rar="-1">'+t("inv.cancel")+'</button>';
   var ids=Object.keys(sel),sum=ids.reduce(function(a,u){var it=G.inv.filter(function(i){return i.u==u})[0];return a+sellV(it)},0);
@@ -4690,8 +4615,6 @@ function giftView(id){
     '<div class="kv"><span>'+t("gv.stars")+'</span><b>⭐ '+fmt(g.st)+'</b></div>'+
     '<div class="kv"><span>'+t("gv.rar")+'</span><b style="color:'+E.RAR[g.ri].c+'">'+rn(g.ri)+'</b></div>'+
     '<div class="kv"><span>'+t("gv.kind")+'</span><b>'+gKind(g)+'</b></div>'+
-    '<div class="kv"><span>'+t("gv.sup")+'</span><b>'+(g.sup?fmt(g.sup):t("gv.na"))+'</b></div>'+
-    '<div class="kv"><span>'+t("gv.ver")+'</span><b>'+ver+'</b></div>'+
     '<div class="kv"><span>'+t("gv.mine")+'</span><b>'+t("gv.mineV",{n:n,f:found})+'</b></div>'+
     (dr.length?'<h3 class="ch3">'+t("gv.drops")+'</h3><div class="gvdr">'+dr.map(function(d){var c=E.CASE[d.c];return '<button type="button" class="gvc" data-gvcase="'+d.c+'"><span>'+esc(cn(c))+'</span><small>⭐ '+fmt(c.price)+'</small></button>'}).join("")+'</div>':'<p class="sub">'+t("gv.nodrop")+'</p>')+
     '<p class="note">'+t("gv.note")+'</p><button class="btn ghost block" data-close>'+t("close")+'</button>');
@@ -4758,7 +4681,7 @@ function drawWheel(now){
   var cx=C/2,cy=C/2,Rb=S0/2-4,Rs=Rb-S0*.088,r0=Rs*.4,seg=TAU/PEGS,col=wheel.glow,pulse=.5+.5*Math.sin(now/520),run=!!wheel.anim,ch=wheel.ch,rimW=S0*.034,T=Math.max(5,S0*.03),fx=wheel.fx;
   /* ambient glow */
   var GR=Rb*1.22,g0=wx.createRadialGradient(cx,cy,Rb*.7,cx,cy,GR);g0.addColorStop(0,"rgba(0,0,0,0)");g0.addColorStop(.72,"rgba(0,0,0,0)");g0.addColorStop(1,col);
-  wx.globalAlpha=.2+.16*pulse+(run?.12:0)+wheel.sv*.26+wheel.tense*.3;wx.fillStyle=g0;wx.beginPath();wx.arc(cx,cy,GR,0,TAU);wx.fill();wx.globalAlpha=1;
+  wx.globalAlpha=.28+.22*pulse+(run?.12:0)+wheel.sv*.26+wheel.tense*.3;wx.fillStyle=g0;wx.beginPath();wx.arc(cx,cy,GR,0,TAU);wx.fill();wx.globalAlpha=1;
   /* промені й ударні хвилі (рідкісний результат) */
   if(fx){var el=(now-fx.t0)/1000,fa=Math.max(0,1-el/fx.dur);
     if(fa>0){wx.save();wx.translate(cx,cy);wx.globalCompositeOperation="lighter";wx.rotate(el*.45);
@@ -4779,9 +4702,10 @@ function drawWheel(now){
   wx.lineWidth=rimW;wx.strokeStyle=rim;wx.beginPath();wx.arc(cx,cy,Rb-rimW/2,0,TAU);wx.stroke();
   wx.lineWidth=1.3;wx.strokeStyle="rgba(255,255,255,.55)";wx.beginPath();wx.arc(cx,cy,Rb-.5,0,TAU);wx.stroke();
   /* світловий борт: лампочки біжать по колу швидше разом із колесом, борт світиться кольором цілі */
-  (function(){var NB=36,sv=wheel.sv,ch2=now/(190-sv*120)*(run?1:.35),rr=Rb-rimW/2;wx.save();wx.globalCompositeOperation="lighter";
-    if(sv>.03||wheel.tense>.02){wx.lineWidth=rimW*.55;wx.strokeStyle=col;wx.globalAlpha=Math.min(.85,.12+sv*.55+wheel.tense*.4);wx.shadowColor=col;wx.shadowBlur=8+22*sv;wx.beginPath();wx.arc(cx,cy,rr,0,TAU);wx.stroke();wx.shadowBlur=0}
-    for(var b2=0;b2<NB;b2++){var ba=b2/NB*TAU-Math.PI/2,lv=.5+.5*Math.cos(b2*.55-ch2*2.4),al=(run?.22:.1)+lv*(run?.55:.22)+sv*.15;wx.globalAlpha=Math.min(1,al);wx.fillStyle=lv>.7?"#fff3c4":col;wx.beginPath();wx.arc(cx+Math.cos(ba)*rr,cy+Math.sin(ba)*rr,Math.max(1.4,S0*.0065)*(.8+lv*.5),0,TAU);wx.fill()}
+  (function(){var NB=36,sv=wheel.sv,ch2=now/(190-sv*120)*(run?1:.65),rr=Rb-rimW/2;wx.save();wx.globalCompositeOperation="lighter";
+    var bgl=(sv>.03||wheel.tense>.02)?Math.min(.85,.12+sv*.55+wheel.tense*.4):.1+.08*pulse;
+    wx.lineWidth=rimW*.55;wx.strokeStyle=col;wx.globalAlpha=bgl;wx.shadowColor=col;wx.shadowBlur=(sv>.03||wheel.tense>.02)?8+22*sv:6;wx.beginPath();wx.arc(cx,cy,rr,0,TAU);wx.stroke();wx.shadowBlur=0;
+    for(var b2=0;b2<NB;b2++){var ba=b2/NB*TAU-Math.PI/2,lv=.5+.5*Math.cos(b2*.55-ch2*2.4),al=(run?.22:.14)+lv*(run?.55:.32)+sv*.15;wx.globalAlpha=Math.min(1,al);wx.fillStyle=lv>.7?"#fff3c4":col;wx.beginPath();wx.arc(cx+Math.cos(ba)*rr,cy+Math.sin(ba)*rr,Math.max(1.4,S0*.0065)*(.8+lv*.5),0,TAU);wx.fill()}
     wx.restore()})();
   wx.strokeStyle="rgba(0,0,0,.65)";wx.beginPath();wx.arc(cx,cy,Rb-rimW,0,TAU);wx.stroke();
   /* технічна шкала */
@@ -4915,7 +4839,7 @@ function wheelLoop(ts){
       var ph=p<.3?"up.ph1":p<.7?"up.ph2":"up.ph3";if(a.ph!==ph){a.ph=ph;$("wheelS").textContent=t(ph)}
       if(fin){var cb=a.done;wheel.anim=null;wheel.tense=0;wheel.sv=0;wheel.vel=0;wheel.rot=wrap(a.to);cb&&cb()}}
     else{
-      wheel.sv*=.9;if(!upBusy){if(wheel.ch&&wheel.ch.hl){}else wheel.rot+=dt*.16}}
+      wheel.sv*=.9;if(!upBusy){if(wheel.ch&&wheel.ch.hl){}else wheel.rot+=dt*.55}}
     /* вказівник — пружина: кожен кілочок б'є по ньому, на швидкості він майже не встигає повертатися */
     var h=dt/2;for(var sb=0;sb<2;sb++){wheel.pv+=(-380*wheel.pk-22*wheel.pv)*h;wheel.pk+=wheel.pv*h;
       if(wheel.pk<-.12){wheel.pk=-.12;wheel.pv=Math.max(0,wheel.pv)}if(wheel.pk>1.25){wheel.pk=1.25;wheel.pv=Math.min(0,wheel.pv)}}
@@ -4975,8 +4899,8 @@ function renderUpgrade(){
   function okq(g){return(upRar<0||g.ri===upRar)&&(!upQ||gn(g).toLowerCase().indexOf(upQ)>=0)}
   if(upTab==="inv"){
     var inv=G.inv.filter(function(x){return !x.cl&&okq(E.GIFT[x.g])});
-    if(so==="n")inv.sort(function(a,b){return b.u-a.u});else inv.sort(function(a,b){return cmp[so](E.GIFT[a.g],E.GIFT[b.g])||a.u-b.u});
-    html=G.inv.length?(inv.map(function(x){return upCard(E.GIFT[x.g],'data-up="'+x.u+'"',x.u===upSrc)}).join("")||'<div class="empty" style="grid-column:1/-1">'+t("up.emptyNone")+'</div>'):'<div class="empty" style="grid-column:1/-1">'+t("up.emptyInv")+'<br><button class="btn gold sm" data-go="cases" style="margin-top:12px">'+t("up.toCases")+'</button></div>';
+    if(so==="n")inv.sort(function(a,b){return b.u-a.u});else inv.sort(function(a,b){var ga=E.GIFT[a.g],gb=E.GIFT[b.g];return ga&&gb?cmp[so](ga,gb)||a.u-b.u:0});
+    html=G.inv.length?(inv.map(function(x){var g=E.GIFT[x.g];return g?upCard(g,'data-up="'+x.u+'"',x.u===upSrc):''}).join("")||'<div class="empty" style="grid-column:1/-1">'+t("up.emptyNone")+'</div>'):'<div class="empty" style="grid-column:1/-1">'+t("up.emptyInv")+'<br><button class="btn gold sm" data-go="cases" style="margin-top:12px">'+t("up.toCases")+'</button></div>';
   }else if(!sg){html='<div class="empty" style="grid-column:1/-1">'+t("up.emptyPick")+'</div>'}
   else{
     var list=E.GIFTS.filter(function(g){return g.id!==sg.id&&E.upOk(sg.v,g.v)&&okq(g)&&(upMul<0?g.v<sg.v:g.v>=sg.v&&g.v>=sg.v*upMul)}).sort(cmp[so]);
@@ -5216,12 +5140,12 @@ function rkBoom(sn){
 }
 function rkConnect(){
   if(rk.want)return;rk.want=true;rk.live=false;rk.snap=null;rk.offs=[];rk.myRes=null;
-  if(!remote){rkLoc.start();return}
+  if(!remote){rkLoc.start();rkLoc.emit();return}
   rkOpen(0);
 }
 function rkStop(){
   rk.want=false;rk.live=false;clearTimeout(rk.rt);clearInterval(rk.poll);rk.poll=null;if(rk.ctl){try{rk.ctl.abort()}catch(e){}rk.ctl=null}
-  if(!remote)rkLoc.stop();rk.snap=null;Snd.engineOff();
+  rk.snap=null;Snd.engineOff();
 }
 function rkSync(){
   net(CONFIG.apiBase+"/api/rocket/state",{headers:H()}).then(function(d){
@@ -5252,7 +5176,11 @@ function rkPoll(){
     if(d.my&&d.my.in&&rk.my.id!==d.snap.id)rk.my={in:true,m:d.my.m||0,auto:d.my.auto||0,amt:d.my.amt||0,id:d.snap.id};rkOnSnap(d.snap)}).catch(function(){})};
   f();rk.poll=setInterval(f,700);
 }
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&rk.want&&remote&&!rk.poll){try{rk.ctl&&rk.ctl.abort()}catch(e){}rkOpen(0)}});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){if(!remote&&G)saveLocal()}
+  else{if(remote&&G&&!rk.want)Api.load().then(function(s){G=s;render(true)}).catch(function(){});if(rk.want&&remote&&!rk.poll){try{rk.ctl&&rk.ctl.abort()}catch(e){}rkOpen(0)}}
+});
+window.addEventListener("pagehide",function(){if(!remote&&G)saveLocal()});
 
 /* --- Дії гравця: приєднатися, вийти, забрати --- */
 function rkDirect(path,body){
@@ -5289,7 +5217,8 @@ function rkCash(){
 $("rkBtn").onclick=function(){var ph=rkPh();if(ph==="wait")rk.my.in?rkLeave():rkJoin();else if(ph==="fly")rkCash()};
 
 /* --- Локальний цикл (офлайн-версія без сервера): та сама логіка, що на сервері, але один гравець --- */
-var rkLoc={id:0,tm:null,iv:null,ph:"idle",startAt:0,t0:0,c:1,crashAt:0,me:null,hist:[],
+var rkLoc={id:0,tm:null,iv:null,ph:"idle",startAt:0,t0:0,c:1,crashAt:0,me:null,
+  hist:(function(){try{return JSON.parse(localStorage.getItem("mirgift:rklh")||"[]")}catch(e){return[]}}()),
   emit:function(){if(!rk.want)return;var L=rkLoc;
     rkOnSnap({now:Date.now(),id:L.id,phase:L.ph,startAt:L.startAt,t0:L.t0,c:L.ph==="crash"?L.c:undefined,online:1,n:L.me?1:0,locked:L.me&&L.me.m>0?1:0,my:L.me?{in:true,m:L.me.m||0,auto:L.me.auto||0,amt:L.me.amt||0}:{in:false,m:0,auto:0,amt:0},hist:L.hist.slice(0,20)})},
   start:function(){var L=rkLoc;if(L.tm)return;L.wait()},
@@ -5300,7 +5229,9 @@ var rkLoc={id:0,tm:null,iv:null,ph:"idle",startAt:0,t0:0,c:1,crashAt:0,me:null,h
   pay:function(){var L=rkLoc,m=L.me;if(m&&!m.paid&&m.m>0){m.paid=1;E.rkPay(G,Date.now(),m.amt,m.m);saveLocal();render(true)}},
   crash:function(){var L=rkLoc;clearInterval(L.iv);L.ph="crash";var now=Date.now();
     if(L.me){if(!L.me.m&&L.me.auto&&L.me.auto<=L.c)L.me.m=L.me.auto;L.pay();E.rkApply(G,now,{id:L.id,c:L.c,m:L.me.m||0,amt:L.me.amt||0});saveLocal()}
-    L.hist.unshift({id:L.id,c:L.c,n:L.me?1:0,w:L.me&&L.me.m?1:0});if(L.hist.length>30)L.hist.length=30;L.emit();clearTimeout(L.tm);L.tm=setTimeout(L.wait,4500)},
+    L.hist.unshift({id:L.id,c:L.c,n:L.me?1:0,w:L.me&&L.me.m?1:0});if(L.hist.length>30)L.hist.length=30;
+    try{localStorage.setItem("mirgift:rklh",JSON.stringify(L.hist.slice(0,30)))}catch(e){}
+    L.emit();clearTimeout(L.tm);L.tm=setTimeout(L.wait,4500)},
   act:function(path,b){var L=rkLoc;
     if(path==="join"){if(L.ph!=="wait"||Date.now()>=L.startAt)return{ok:false,err:"e.rkclosed"};var a=b&&+b.auto||0;if(a&&!(a>=1.01&&a<=E.RK_MAX))return{ok:false,err:"e.rkauto"};if(L.me)return{ok:false,err:"e.rkin"};var br=E.rkBet(G,Date.now(),b&&b.amt);if(!br.ok)return br;saveLocal();
       L.me={m:0,auto:a,amt:br.amt,paid:0};L.emit();return{ok:true,auto:a,amt:br.amt}}
@@ -5344,7 +5275,6 @@ function rkAutoRender(){
   var ph=rkPh(),lock=rk.my.in||ph!=="wait";
   $("rkAuto").innerHTML='<button class="chip'+(!rk.autoSet?" on":"")+'" data-au="0"'+(lock?" disabled":"")+'>'+t("rk.autoOff")+'</button>'+[1.5,2,3,5,10].map(function(v){return '<button class="chip'+(rk.autoSet===v?" on":"")+'" data-au="'+v+'"'+(lock?" disabled":"")+'>×'+v+'</button>'}).join("");
   $("rkAutoIn").value=rk.autoSet?String(rk.autoSet):"";$("rkAutoIn").disabled=lock;
-  $("rkAutoInfo").textContent=rk.my.in&&rk.my.auto?t("rk.autoSet",{m:rk.my.auto.toFixed(2)}):t("rk.autoHint");
 }
 $("rkAuto").onclick=function(e){var b=e.target.closest("[data-au]");if(!b||b.disabled)return;rk.autoSet=+b.dataset.au;rkAutoRender()};
 $("rkAutoIn").oninput=function(){var v=parseFloat(String(this.value).replace(",","."));rk.autoSet=isFinite(v)&&v>=1.01&&v<=E.RK_MAX?Math.round(v*100)/100:0;
@@ -5363,15 +5293,13 @@ function rkPlayers(){
 }
 function rkRender(){
   if(!G)return;var sn=rk.snap;
-  $("rkOnl").innerHTML=(rk.live&&sn?'<i class="dot"></i>'+t("rk.online",{n:sn.online||1}):'<i class="dot off"></i>'+t("rk.conn"));
-  $("rkOff").hidden=remote;
   rkBtnRender();rkAmtRender();rkAutoRender();rkHistChips();rkPlayers();rkMine();
 }
 function rkStats(){var r=G.rk;$("rkStats").innerHTML=stat("×"+r.best.toFixed(2),t("rk.best"))+stat(fmt(r.bestPts||0),t("rk.bestPts"))+stat(fmt(r.pts),t("rk.pts"))+stat(r.runs+" / "+r.crashes,t("rk.runs"))}
 function rkMine(){
   var h=G.rkh||[];
   $("rkList").innerHTML=h.length?h.map(function(x){var w=x.m>0;
-    return '<div class="row"><div class="av">'+(w?"🏆":"💥")+'</div><div class="nm">'+t("rk.round",{n:x.id})+'<small>'+t("rk.rowc",{c:x.c.toFixed(2)})+' · '+dt(x.t)+'</small></div><div class="sc'+(w?"":" neg")+'">'+(w?"×"+x.m.toFixed(2)+" · "+t("rk.ptsn",{n:x.p}):t("rk.missed"))+'</div></div>'}).join(""):'<div class="empty">'+t("rk.emptyHist")+'</div>';
+    return '<div class="row"><div class="av">'+(w?"🏆":"💥")+'</div><div class="nm">'+t("rk.round",{n:x.id})+'<small>'+t("rk.rowc",{c:x.c.toFixed(2)})+' · '+dt(x.t)+'</small></div><div class="sc'+(w?"":" neg")+'">'+(w?"×"+x.m.toFixed(2):t("rk.missed"))+'</div></div>'}).join(""):'<div class="empty">'+t("rk.emptyHist")+'</div>';
 }
 function rkEnter(){rkSize();rkConnect();rkRender();rk.prevBest=G.rk.best}
 
@@ -5927,7 +5855,7 @@ function renderSettings(){
 
 /* ===== Магазин за Telegram Stars ===== */
 var shopCat="all";
-function owned(){return(G&&G.shop&&G.shop.owned)||{}}
+function owned(){var o=G&&G.shop&&G.shop.owned||{};return G&&G.sh?Object.assign({},G.sh,o):o}
 function payReady(){return !!(remote&&tg&&tg.openInvoice)}
 function buildShopChips(){$("shopChips").innerHTML='<button data-c="all" class="'+(shopCat==="all"?"on":"")+'">'+t("shop.all")+'</button>'+E.SC.map(function(c){return '<button data-c="'+c[0]+'" class="'+(shopCat===c[0]?"on":"")+'">'+t("sc."+c[0])+'</button>'}).join("")}
 $("shopChips").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;shopCat=b.dataset.c;buildShopChips();renderShop()};
@@ -5941,13 +5869,11 @@ function preview(it){
   if(c==="bg")return '<div class="pv" style="background:'+it.o.css+'"></div>';
   if(c==="theme")return '<div class="pv" style="background:linear-gradient(135deg,'+it.o.v+','+it.o.d+' 55%,'+it.o.g+')"></div>';
   if(c==="lrow")return '<div class="pv"><div class="row lr-'+it.o.k+' rowp">1 · '+esc(nk)+'</div></div>';
-  if(c==="skin"){return '<div class="pv" data-skp="'+it.o.k+'" style="gap:6px"><div class="gc r4 sk-'+it.o.k+'" style="width:54px;padding:6px 2px;font-size:11px;'+(it.o.k==="gold"?"border-color:#e8c468":it.o.k==="neon"?"border-color:#a855f7;box-shadow:0 0 14px #a855f7":it.o.k==="holo"?"border-color:#ff4d8d":it.o.k==="dark"?"background:#050308;border-color:#2a2238":"border-color:rgba(255,255,255,.5)")+'">🎁</div></div>'}
+  if(c==="skin"){var k=it.o.k,cs="width:46px;height:56px;font-size:16px;padding:4px 2px;border-radius:12px;border-width:2px;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-style:solid";var ex=k==="gold"?"border-color:#e8c468;box-shadow:0 0 10px rgba(232,196,104,.5)":k==="neon"?"border-color:#a855f7;box-shadow:0 0 12px rgba(168,85,247,.6)":k==="crystal"?"border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.07)":k==="dark"?"background:#06030e;border-color:#1e1530":"border-color:transparent;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,linear-gradient(135deg,#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7) border-box";var cd='<div style="'+cs+';'+ex+'">🎁</div>';return '<div class="pv">'+cd+'</div>'}
   if(c==="bundle")return '<div class="pv emo">'+it.o.m.map(function(m){return item(m).e}).join("")+'</div>';
   return '<div class="pv">'+it.e+'</div>'}
 function bundleState(i){var ow=owned(),n=i.o.m.filter(function(m){return ow[m]}).length;return{all:n===i.o.m.length,part:n>0&&n<i.o.m.length}}
 function renderShop(){
-  $("shopSub").textContent=t("shop.sub",{n:E.SHOP.length,c:E.SC.length});
-  $("payNote").textContent=payReady()?t("shop.pay"):(remote?t("shop.payTg"):t("shop.payOff"));
   var ow=owned(),eq=G.prof.eq||{};
   $("shopList").innerHTML=E.SHOP.filter(function(i){return shopCat==="all"||i.cat===shopCat}).map(function(i){
     var btn,has,on=false,pr='<div class="pr">'+t("shop.stars",{n:i.p})+(i.cat==="bundle"?'<s>⭐ '+i.o.sum+'</s>':'')+'</div>';
@@ -5961,8 +5887,11 @@ $("shopList").addEventListener("click",function(e){
   if(q){var it=item(q.dataset.eq),on=(G.prof.eq||{})[it.cat]===it.id;act({type:"equip",slot:it.cat,item:on?"":it.id})}
 });
 function buyConfirm(id){
-  var it=item(id);
-  modal('<h3>'+t("buy.h")+'</h3>'+preview(it).replace("pv","pv big2")+'<h3 style="font-size:15px">'+esc(sn(it))+'</h3><p>'+esc(sd(it))+(it.cat==="bundle"?'<br>'+t("shop.sep",{n:it.o.sum}):'')+'<br>'+t("buy.text",{p:it.p})+'</p><button class="btn gold block" data-do="buyok" data-id="'+id+'">'+t("buy.pay",{p:it.p})+'</button><button class="btn ghost block" data-close>'+t("cancel")+'</button>');
+  var it=item(id),canPay=payReady(),canBal=G.bal>=it.p;
+  var balBtn='<button class="btn '+(canBal?"gold":"ghost")+' block" data-do="buybal" data-id="'+id+'">'+(canBal?t("buy.bal",{p:it.p}):t("buy.need",{n:fmt(it.p-G.bal)}))+'</button>';
+  modal('<h3>'+t("buy.h")+'</h3>'+preview(it).replace("pv","pv big2")+'<h3 style="font-size:15px">'+esc(sn(it))+'</h3><p>'+esc(sd(it))+(it.cat==="bundle"?'<br>'+t("shop.sep",{n:it.o.sum}):'')+'</p>'+
+  (canPay?'<button class="btn gold block" data-do="buyok" data-id="'+id+'">'+t("buy.pay",{p:it.p})+'</button>':'')+
+  balBtn+'<button class="btn ghost block" data-close>'+t("cancel")+'</button>');
 }
 function stars(id,after,onPaid){
   if(!remote){toast(t("stars.noServer"));return}
@@ -6012,6 +5941,7 @@ $("sheet").addEventListener("click",function(e){
     case"nickgo":nickGo();break;
     case"nickpay":closeModal();stars("nick",function(){act({type:"setnick",nick:pendingNick}).then(function(r){r&&toast(t("nick.ok",{n:r.nick}))})});break;
     case"buyok":closeModal();stars(d.dataset.id);break;
+    case"buybal":{var _bid=d.dataset.id;closeModal();act({type:"buy",item:_bid}).then(function(r){if(r){var _it=item(_bid);if(_it&&_it.cat!=="bundle")act({type:"equip",slot:_it.cat,item:_bid});renderShop();toast(t("buy.balOk"));haptic("ok")}});break}
   }
 });
 document.addEventListener("click",function(e){var d=e.target.closest("#profBody [data-do]");if(d){if(d.dataset.do==="nick")nickModal();if(d.dataset.do==="avatar")avatarModal()}});
@@ -6028,59 +5958,6 @@ function buildStatic(){
 
   $("reset").textContent=t("set.reset");
 }
-/* ===== Реферальна система ===== */
-var refData=null,refSent=false;
-var REF_MILES_CLIENT=[[3,100,"ref.m1"],[10,500,"ref.m2"],[25,1500,"ref.m3"]];
-function getRefLink(){
-  var bn=(refData&&refData.botName)||CONFIG.botname;
-  var pub=(refData&&refData.pub)||(G&&G.pub)||"";
-  if(!bn||!pub)return"";
-  return"https://t.me/"+bn+"?startapp=ref_"+pub;
-}
-function enterRef(){
-  applyI18n();
-  if(!remote){$("refLinkCode").textContent=t("ref.noLink");return}
-  var early=getRefLink();if(early)$("refLinkCode").textContent=early;
-  net(CONFIG.apiBase+"/api/referral",{headers:H()}).then(function(d){
-    if(!d||!d.ok)return;refData=d;renderRef();
-  }).catch(function(){});
-}
-function renderRef(){
-  if(!refData)return;
-  var link=refData.link||getRefLink()||"";
-  $("refLinkCode").textContent=link||t("ref.noLink");
-  var cnt=refData.count||0,earned=(refData.kickEarned||0)+(refData.mileEarned||0);
-  $("refStatsGrid").innerHTML='<div class="ref-stat"><b>'+cnt+'</b><span>'+t("ref.statRefs")+'</span></div>'+
-    '<div class="ref-stat"><b>'+fmt(earned)+'</b><span>'+t("ref.statEarned")+'</span></div>';
-  $("refMilesList").innerHTML=REF_MILES_CLIENT.map(function(m,i){
-    var done=cnt>=m[0],near=!done&&cnt>=m[0]-1;
-    var ico=done?"✅":near?"🔥":"🎯";
-    return '<div class="ref-mile'+(done?" done":"")+'"><div class="rm-left"><div class="rm-ico">'+ico+'</div><div><div class="rm-label">'+t(m[2])+'</div><div class="rm-sub">+'+m[1]+' ⭐</div></div></div><span class="rm-badge">'+(done?t("ref.done")||"✓":cnt+"/"+m[0])+'</span></div>'
-  }).join("");
-  var refs=refData.refs||[],fl=$("refFriendsList");
-  if(!refs.length){fl.innerHTML='<p class="sub" style="text-align:center;margin-top:12px">'+t("ref.noFriends")+'</p>';return}
-  fl.innerHTML='<h3 class="ch3" style="margin-top:20px">'+t("ref.friendsH")+'</h3><div class="card">'+
-    refs.map(function(r){return'<div class="ref-friend"><div class="rf-av">👤</div><div><div class="rf-nm">'+esc(r.name)+'</div><div class="rf-op">'+t("ref.opens",{n:r.opens})+'</div></div><div class="rf-earn">+'+Math.round(r.opens*10)+'⭐</div></div>'}).join("")+'</div>'
-}
-function refSendCode(pub){
-  if(refSent||!remote||!pub)return;refSent=true;
-  net(CONFIG.apiBase+"/api/referral/set",{method:"POST",headers:H(),body:JSON.stringify({ref:pub})}).catch(function(){refSent=false});
-}
-/* Copy & Share buttons */
-document.addEventListener("click",function(e){
-  if(e.target.id==="refCopyBtn"||e.target.closest("#refCopyBtn")){
-    var link=(refData&&refData.link)||getRefLink()||$("refLinkCode").textContent;
-    if(link&&link!=="—"&&navigator.clipboard){navigator.clipboard.writeText(link).then(function(){toast(t("ref.copied"));haptic("ok")}).catch(function(){})}
-    else if(link){try{var ta=document.createElement("textarea");ta.value=link;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast(t("ref.copied"));haptic("ok")}catch(ee){}}
-  }
-  if(e.target.id==="refShareBtn"||e.target.closest("#refShareBtn")){
-    var link2=(refData&&refData.link)||getRefLink()||"";
-    if(!link2)return;
-    if(tg&&tg.openTelegramLink){tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(link2)+"&text="+encodeURIComponent(t("ref.shareText",{},lang)||"Грай у mirgift і отримай +30 ⭐!"))}
-    else if(navigator.share){navigator.share({url:link2}).catch(function(){})}
-    else if(tg&&tg.openLink){tg.openLink("https://t.me/share/url?url="+encodeURIComponent(link2))}
-  }
-});
 applyI18n();buildStatic();
 splash();
 Api.load().then(function(s){
@@ -6088,9 +5965,6 @@ Api.load().then(function(s){
   if(pl&&DICT[pl]){if(pl!==lang){lang=pl;try{localStorage.setItem("mirgift:lang",pl)}catch(e){}applyI18n();buildStatic()}}
   else act({type:"setlang",v:lang},true,true);
   if(!remote)saveLocal();render();board();
-  /* автоматична реєстрація за реф-посиланням */
-  var sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;
-  if(sp&&String(sp).indexOf("ref_")===0)refSendCode(String(sp).slice(4));
 }).catch(function(){toast(t("e.connect"));G=E.init(Date.now(),NAME);render()});
 window.__mg={t:t,setLang:setLang,get wheel(){return wheel},get lang(){return lang},get rk(){return rk},get G(){return G}};
 })();
