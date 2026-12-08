@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
@@ -1209,9 +1209,9 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 /* mirgift economy engine v5: спільний для сервера (Node) і клієнта (браузер). Сервер є джерелом істини. */
 (function(r,f){var E=f();if(typeof module==="object"&&module.exports)module.exports=E;else r.Economy=E})(this,function(){
 var RAR=[
- {id:"common",n:"Common",c:"#9aa3b5",w:50,b:10},{id:"uncommon",n:"Uncommon",c:"#4ade80",w:28,b:50},
- {id:"rare",n:"Rare",c:"#38bdf8",w:14,b:180},{id:"epic",n:"Epic",c:"#a855f7",w:5,b:600},
- {id:"legendary",n:"Legendary",c:"#e8c468",w:1.8,b:2000},{id:"mythical",n:"Mythical",c:"#ff4d8d",w:.5,b:7000}];
+ {id:"common",n:"Common",c:"#9aa3b5",w:60,b:10},{id:"uncommon",n:"Uncommon",c:"#4ade80",w:25,b:50},
+ {id:"rare",n:"Rare",c:"#38bdf8",w:9,b:180},{id:"epic",n:"Epic",c:"#a855f7",w:4,b:600},
+ {id:"legendary",n:"Legendary",c:"#e8c468",w:1.0,b:2000},{id:"mythical",n:"Mythical",c:"#ff4d8d",w:0.06,b:7000}];
 /*TG:BEGIN*/
 /* ===== Єдина база подарунків (каталог Telegram Gifts). Генерується: python3 gen/tg_build.py з gen/tg_catalog.py. НЕ редагуйте вручну. =====
    Рядок: [id, офіційна назва, ціна в Stars, мотив ілюстрації, колір1, колір2, теги кейсів, r|l (звичайний|лімітований), тираж, перевірка A|B] */
@@ -1351,6 +1351,8 @@ var CBG=[["midnight",120,.9,"#1e1b4b","#4f46e5"],["plum",120,.9,"#3b0764","#a21c
 var CSY=[["star",100,.92],["heart",100,.92],["moon",100,.92],["bolt",100,.92],["flower",100,.92],["note",100,.92],["paw",100,.92],["crown",120,1.1],["diamond",120,1.1],["clover",60,1.5]];
 function mintCost(g){return Math.max(5,Math.round(g.v*.3))}
 function itemValue(it){var g=GIFT[it.g];return g?g.v+(it.cl&&it.cl.x>0?it.cl.x:0):0}
+var SELL_RATE=.85;
+function sellValue(it){var g=GIFT[it.g];if(!g)return 0;var v=g.v+(it.cl&&it.cl.x>0?it.cl.x:0);return Math.max(1,Math.round(v*SELL_RATE))}
 function wpick(L,rng){var r=rng()*1000,acc=0;for(var i=0;i<L.length;i++){acc+=L[i][1];if(r<acc)return i}return L.length-1}
 
 /* 20 колекцій: назва кейса | тематика | емодзі | відтінок | кількість предметів за рідкістю | 15 предметів */
@@ -1931,7 +1933,7 @@ C("lux",12,10500,285,"🎁",["Мирдар Ультра","Найвищий рі�
 L10N.en.col=L10N.en.col.concat(L3.en);L10N.ru.col=L10N.ru.col.concat(L3.ru);
 
 
-var RTP=.85;
+var RTP=.60;
 function nice(x){var s=x<100?1:x<200?2:x<500?10:x<2000?25:x<5000?50:100;return Math.max(s,Math.round(x/s)*s)}
 var LANGS=["uk","en","ru"];
 var RUK=["Звичайний","Незвичайний","Рідкісний","Епічний","Легендарний","Міфічний"];
@@ -1975,12 +1977,13 @@ function caseThemes(name,tag){for(var i=0;i<TRULE.length;i++)if(TRULE[i][0].test
    Ціни до 2 600 ⭐ не змінюються; 2 600…10 500 лінійно переходять у 2 600…4 800 — найкращий приз кожного кейса ≥ ~2,5× ціни. */
 /* Перехід Game Coins → ⭐ (v14): 1 ⭐ = 1,2 старої монети. Таблиці цін кейсів лишились у старих одиницях і діляться на CUR. */
 var CUR=1.2;
+var PRICE_MULT=1.5;
 function capT(p){return p<=2600?p:2600+(p-2600)*2200/7900}
 var CASES=[],CASE={},SEEN={};
 COL.concat(COL2,COL3).forEach(function(c,ci){
   var n12=COL.length+COL2.length,m3=ci>=n12?M3[ci-n12]:null;
   var pref=ci<COL.length?"k"+(ci+1):ci<n12?"n"+(ci-COL.length+1):"m"+(ci-n12+1);
-  var tag=m3?m3.tag:(TAGOF[c[0]]||"fun"),thm=caseThemes(c[0],tag),cnt=c[4].slice(),want=capT(m3?m3.price:(TARGET[c[0]]||200))/CUR*RTP,r0;
+  var tag=m3?m3.tag:(TAGOF[c[0]]||"fun"),thm=caseThemes(c[0],tag),cnt=c[4].slice(),want=capT((m3?m3.price:(TARGET[c[0]]||200))*PRICE_MULT)/CUR*RTP,r0;
   /* Якщо в каталозі менше подарунків певної рідкості, зайві місця переходять на нижчу рідкість */
   for(r0=5;r0>0;r0--)if(cnt[r0]>CR[r0].length){cnt[r0-1]+=cnt[r0]-CR[r0].length;cnt[r0]=CR[r0].length}
   /* sh>0 — заміна одного подарунка в класі з найбільшим запасом, щоб набори кейсів не повторювались */
@@ -2042,7 +2045,7 @@ function rkPay(s,now,amt,m){var pay=Math.floor(amt*m+1e-9);if(pay>0){add(s,now,"
   if(amt>=RKQ){if(m>s.st.rbm)s.st.rbm=m;if(m>=2)s.st.r2++}if(pay>s.st.rm)s.st.rm=pay}return pay}
 function rkRefund(s,now,amt){if(amt>0)add(s,now,"rkref",{bet:amt},amt);return amt}
 /* Rocket: спільна аркадна гра без ставок і виплат. Один раунд на всіх, вибух визначає сервер і приховує до кінця польоту. Шанс долетіти до множника x дорівнює 97% ÷ x. */
-var RKR=.12,RK_RTP=.97,RK_MAX=250;
+var RKR=.12,RK_RTP=.92,RK_MAX=100;
 function rkMult(ms){return Math.floor(Math.exp(RKR*ms/1000)*100)/100}
 function rkT(c){return Math.log(c)/RKR*1000}
 function rkCrash(u){var c=Math.min(RK_MAX,Math.floor(RK_RTP*100/(1-u))/100);return c<1?1:c}
@@ -2278,11 +2281,11 @@ var RKQ=20;
 var SPEND={open:1,mint:1};
 /* Hook phase: перші HOOK_N відкриттів — запускаємо pick тричі, беремо найкращий результат.
    Це ~3× підвищує шанс рідкісного предмету в початкових сесіях гравця (ефект "beginner's luck"). */
-var HOOK_N=20;
+var HOOK_N=0;
 /* Pity system: після PITY_N поспіль звичайних предметів (ri≤1) гарантує рідкісніший результат. */
-var PITY_N=5;
+var PITY_N=100;
 /* Rocket pity: якщо останні RK_PITY_N раундів крешились нижче RK_PITY_MAX — наступний буде вищим. */
-var RK_PITY_N=3,RK_PITY_MAX=1.5;
+var RK_PITY_N=6,RK_PITY_MAX=1.2;
 function act(s,a,rng,now,ctx){
   norm(s,now);var l0=level(s),snap=a&&SPEND[a.type]?JSON.stringify(s):null,r=run(s,a,rng,now,ctx||{});
   if(snap&&r.ok&&s.bal<0){var o=JSON.parse(snap);Object.keys(s).forEach(function(k){delete s[k]});Object.keys(o).forEach(function(k){s[k]=o[k]});return no("e.coins")}
@@ -2308,13 +2311,13 @@ function run(s,a,rng,now,ctx){
     var n=a.n===undefined?1:a.n|0;if(n<1||n>5)return no("e.n");
     var c=CASE[a.id];if(!c)return no("e.nocase");var tot=c.price*n;if(s.bal<tot)return no("e.coins",null,{need:tot});
     var out=[],gids=[];
-    for(var q=0;q<n;q++){var gid=pick(c.items,rng);if(s.cases+q<HOOK_N){var _ha=pick(c.items,rng),_hb=pick(c.items,rng);if(GIFT[_ha].v>GIFT[gid].v)gid=_ha;if(GIFT[_hb].v>GIFT[gid].v)gid=_hb}else if(s.st.cmn>=PITY_N){var _pa=pick(c.items,rng),_pb=pick(c.items,rng),_pc=pick(c.items,rng),_pd=pick(c.items,rng);if(GIFT[_pa].v>GIFT[gid].v)gid=_pa;if(GIFT[_pb].v>GIFT[gid].v)gid=_pb;if(GIFT[_pc].v>GIFT[gid].v)gid=_pc;if(GIFT[_pd].v>GIFT[gid].v)gid=_pd}if(GIFT[gid].ri<=1)s.st.cmn++;else s.st.cmn=0;var g=GIFT[gid],gn=gain(s,gid,c.id,now);out.push({uid:gn.u,g:gid});gids.push(gid);gx(s,c.price*CUR/5+XRB[g.ri],'c',400);if(g.v>s.st.md)s.st.md=g.v}
+    for(var q=0;q<n;q++){var gid=pick(c.items,rng);if(s.cases+q<HOOK_N){var _ha=pick(c.items,rng),_hb=pick(c.items,rng);if(GIFT[_ha].v>GIFT[gid].v)gid=_ha;if(GIFT[_hb].v>GIFT[gid].v)gid=_hb}else if(s.st.cmn>=PITY_N){var _pa=pick(c.items,rng);if(GIFT[_pa].v>GIFT[gid].v)gid=_pa}if(GIFT[gid].ri<=1)s.st.cmn++;else s.st.cmn=0;var g=GIFT[gid],gn=gain(s,gid,c.id,now);out.push({uid:gn.u,g:gid});gids.push(gid);gx(s,c.price*CUR/5+XRB[g.ri],'c',400);if(g.v>s.st.md)s.st.md=g.v}
     s.cases+=n;s.dc.cases+=n;s.cu[c.id]=1;s.st.wag+=tot;
     add(s,now,"case",{c:c.id,n:n,g:gids},-tot);return{ok:true,res:{items:out,price:c.price,total:tot,n:n}}}
   case"sell":{
     var ids=Array.isArray(a.uids)?a.uids.slice(0,500):[],seen={},sum=0,take=[];
     for(var i=0;i<ids.length;i++){var u2=ids[i]|0;if(seen[u2])return no("e.dup");seen[u2]=1;
-      var it=s.inv.filter(function(q){return q.u===u2})[0];if(!it||!GIFT[it.g])return no("e.noitem");sum+=itemValue(it);take.push(u2)}
+      var it=s.inv.filter(function(q){return q.u===u2})[0];if(!it||!GIFT[it.g])return no("e.noitem");sum+=sellValue(it);take.push(u2)}
     if(!take.length)return no("e.none");
     s.inv=s.inv.filter(function(q){return!seen[q.u]});s.sold+=take.length;s.dc.sells+=take.length;
     add(s,now,"sell",{n:take.length},sum);return{ok:true,res:{sum:sum,n:take.length}}}
@@ -2363,7 +2366,7 @@ function run(s,a,rng,now,ctx){
   }
   return no("e.unknown");
 }
-return{credit:credit,VER:"14",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemValue:itemValue,TG_INFO:TG_INFO,CR:CR,rarOf:rarOf,legacyGift:legacyGift,dropsOf:dropsOf,RAR:RAR,GIFTS:GL,GIFT:GIFT,CASES:CASES,CASE:CASE,TAGS:TAGS,dailyTasks:dailyTasks,DAILY:DAILY,RTP:RTP,RK_RTP:RK_RTP,RK_MAX:RK_MAX,LANGS:LANGS,upChance:upChance,upOk:upOk,rkBet:rkBet,rkPay:rkPay,rkRefund:rkRefund,rkMult:rkMult,rkT:rkT,rkCrash:rkCrash,rkCrashMin:rkCrashMin,RK_PITY_N:RK_PITY_N,RK_PITY_MAX:RK_PITY_MAX,rkApply:rkApply,AV:AV,SC:SC,SHOP:SHOP,SHOPM:SHOPM,NICK:NICK,
+return{credit:credit,VER:"15",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemValue:itemValue,sellValue:sellValue,SELL_RATE:SELL_RATE,TG_INFO:TG_INFO,CR:CR,rarOf:rarOf,legacyGift:legacyGift,dropsOf:dropsOf,RAR:RAR,GIFTS:GL,GIFT:GIFT,CASES:CASES,CASE:CASE,TAGS:TAGS,dailyTasks:dailyTasks,DAILY:DAILY,RTP:RTP,RK_RTP:RK_RTP,RK_MAX:RK_MAX,LANGS:LANGS,upChance:upChance,upOk:upOk,rkBet:rkBet,rkPay:rkPay,rkRefund:rkRefund,rkMult:rkMult,rkT:rkT,rkCrash:rkCrash,rkCrashMin:rkCrashMin,RK_PITY_N:RK_PITY_N,RK_PITY_MAX:RK_PITY_MAX,rkApply:rkApply,AV:AV,SC:SC,SHOP:SHOP,SHOPM:SHOPM,NICK:NICK,
   ACH:ACH,ACHM:ACHM,achList:achList,achCount:achCount,caseOfDay:caseOfDay,expand:expand,xpBounds:xpBounds,
   gname:gname,gdesc:gdesc,cname:cname,cth:cth,rname:rname,tagname:tagname,sname:sname,sdesc:sdesc,aname:aname,adesc:adesc,
   init:init,norm:norm,act:act,day:day,level:level,xpTable:LVT,LVMAX:LVMAX,invValue:invValue,pubView:pubView};
@@ -2841,6 +2844,7 @@ var RU={
 var CONFIG={apiBase:""};
 /* Адреса власного сервера для сторінки на статичному хостингу (GitHub Pages): задається в index.html рядком window.MIRGIFT_API="https://ваш-сервер". Лише так, не через адресу сторінки: інакше чуже посилання могло б підмінити сервер. */
 if(!CONFIG.apiBase&&typeof window.MIRGIFT_API==="string"&&/^(https:\/\/[\w.-]+|http:\/\/(localhost|127\.0\.0\.1))(:\d+)?\/?$/.test(window.MIRGIFT_API.trim()))CONFIG.apiBase=window.MIRGIFT_API.trim().replace(/\/$/,"");
+CONFIG.botname=typeof window.MIRGIFT_BOT==="string"?window.MIRGIFT_BOT.trim().replace(/^@/,""):""; /* window.MIRGIFT_BOT="botusername" — ім'я бота без @ для реферальних посилань */
 
 var E=window.Economy,$=function(i){return document.getElementById(i)};
 var G=null,remote=!!CONFIG.apiBase;
@@ -2926,6 +2930,7 @@ function collN(){return Object.keys(gotSet()).length}
 function finKey(it){var f=it&&it.cl?E.CFIN[it.cl.f][0]:"";return f==="orig"?"":f}
 function itemArt(it){return giftArt(E.GIFT[it.g],finKey(it))}
 function itemV(it){return E.itemValue(it)}
+function sellV(it){return E.sellValue?E.sellValue(it):Math.max(1,Math.round(E.itemValue(it)*.3))}
 var SYMS={star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/>',heart:'<path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.4 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/>',
   moon:'<path d="M15 2a10 10 0 1 0 7 17A8 8 0 0 1 15 2z"/>',bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',flower:'<circle cx="12" cy="6" r="4"/><circle cx="18" cy="11" r="4"/><circle cx="15.5" cy="18" r="4"/><circle cx="8.5" cy="18" r="4"/><circle cx="6" cy="11" r="4"/>',
   note:'<path d="M9 18a3 3 0 1 1-2-2.8V4l12-2v13a3 3 0 1 1-2-2.8V5.3L9 6.7z"/>',paw:'<ellipse cx="12" cy="16" rx="5" ry="4.5"/><circle cx="5" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><circle cx="9" cy="4.6" r="2.4"/><circle cx="15" cy="4.6" r="2.4"/>',
@@ -4493,12 +4498,12 @@ function multiOpen(c,res,done){
   setTimeout(done,last+(reduce?500:1500));
 }
 function revealMulti(c,res){
-  var its=res.items.map(function(x){return{x:x,g:E.GIFT[x.g]}}),val=its.reduce(function(a,i){return a+i.g.v},0);
+  var its=res.items.map(function(x){return{x:x,g:E.GIFT[x.g]}}),val=its.reduce(function(a,i){return a+i.g.v},0),sellVal=Math.round(val*(E.SELL_RATE||.3));
   var best=its.slice().sort(function(a,b){return b.g.v-a.g.v})[0].g,diff=val-res.total,aff=G.bal>=c.price*res.n;lastUids=res.items.map(function(x){return x.uid});
   modal('<h3>'+t("ms.h",{n:"×"+res.n})+'</h3><div class="msgrid">'+its.map(function(i,ix){return '<button type="button" class="ms r'+i.g.ri+'" style="--i:'+ix+'" data-gv="'+i.g.id+'">'+giftArt(i.g)+'<b>'+esc(gn(i.g))+'</b><small>⭐ '+fmt(i.g.v)+'</small>'+'</button>'}).join("")+'</div>'+
     '<div class="kv"><span>'+t("ms.spent")+'</span><b>⭐ '+fmt(res.total)+'</b></div><div class="kv"><span>'+t("ms.value")+'</span><b>⭐ '+fmt(val)+'</b></div>'+
     '<div class="kv tot"><span>'+t("ms.diff")+'</span><b style="color:'+(diff>=0?"var(--gold)":"var(--bad)")+'">'+(diff>0?"+":"")+fmt(diff)+' ⭐</b></div><div class="kv"><span>'+t("ms.best")+'</span><b class="r'+best.ri+'" style="color:var(--rc)">'+esc(gn(best))+'</b></div>'+
-    '<button class="btn gold block" data-sellall>'+t("res.sellAll",{v:fmt(val)})+'</button>'+(aff?'<button class="btn block" data-again>'+t("res.againN",{n:res.n})+'</button>':'')+'<button class="btn ghost block" data-close>'+t("res.keep")+'</button>');
+    '<button class="btn gold block" data-sellall>'+t("res.sellAll",{v:fmt(sellVal)})+'</button>'+(aff?'<button class="btn block" data-again>'+t("res.againN",{n:res.n})+'</button>':'')+'<button class="btn ghost block" data-close>'+t("res.keep")+'</button>');
 }
 
 /* ===== Інвентар і продаж ===== */
@@ -4520,7 +4525,7 @@ function renderInv(){
     return '<button class="gc r'+g.ri+(sel[it.u]?" sel":"")+(it.cl?" coll":"")+'" data-u="'+it.u+'"'+(it.cl?' style="'+collStyle(it)+'"':'')+'><span class="gi" data-info="'+it.u+'" role="button" aria-label="'+t("inv.details")+'">i</span>'+(it.cl?'<span class="cln">#'+fmt(it.cl.n)+'</span>':'')+itemArt(it)+'<b>'+esc(gn(g))+'</b><small>'+(it.cl?t("cl.tag"):rn(g.ri))+' · ⭐ '+fmt(itemV(it))+'</small></button>'}).join("")
     :'<div class="empty" style="grid-column:1/-1">'+t(G.inv.length?"gc.none":"inv.empty")+'</div>';
   $("selChips").innerHTML=E.RAR.map(function(r,i){return '<button data-rar="'+i+'" style="color:'+r.c+'">'+t("inv.selAll",{r:rn(i)})+'</button>'}).join("")+'<button data-rar="-1">'+t("inv.cancel")+'</button>';
-  var ids=Object.keys(sel),sum=ids.reduce(function(a,u){var it=G.inv.filter(function(i){return i.u==u})[0];return a+itemV(it)},0);
+  var ids=Object.keys(sel),sum=ids.reduce(function(a,u){var it=G.inv.filter(function(i){return i.u==u})[0];return a+sellV(it)},0);
   $("selInfo").textContent=ids.length?t("inv.sel",{n:ids.length,v:fmt(sum)}):t("inv.hint");
   $("sellBtn").disabled=!ids.length;
 }
@@ -4532,7 +4537,7 @@ $("invSort").onchange=function(){invS=this.value;renderInv()};$("invQ").oninput=
 function confirmSell(uids){
   var items=uids.map(function(u){return G.inv.filter(function(i){return i.u===u})[0]}).filter(Boolean);
   if(!items.length)return;pendingSell=items.map(function(i){return i.u});
-  var sum=items.reduce(function(a,i){return a+itemV(i)},0),one=items.length===1?E.GIFT[items[0].g]:null;
+  var sum=items.reduce(function(a,i){return a+sellV(i)},0),one=items.length===1?E.GIFT[items[0].g]:null;
   modal((one?'<div class="r'+one.ri+'"><div class="big">'+giftArt(one)+'</div></div><h3>'+t("sell.one",{n:esc(gn(one))})+'</h3>':'<h3>'+t("sell.many",{n:items.length})+'</h3>')+
     '<p>'+t("sell.text",{v:fmt(sum)})+'</p><button class="btn gold block" data-do="oksell">'+t("sell.ok")+'</button><button class="btn ghost block" data-close>'+t("cancel")+'</button>');
 }
@@ -4555,7 +4560,7 @@ function itemModal(u){
   modal(itemHead(it,"im3")+(it.cl?clRows(it):'<div class="kv"><span>'+t("im.value")+'</span><b>⭐ '+fmt(g.v)+'</b></div>')+
         '<div class="kv"><span>'+t("im.origin")+'</span><b>'+origin+'</b></div><div class="kv"><span>'+t("im.date")+'</span><b>'+dt(it.t)+'</b></div>'+
     (it.cl?'':'<button class="btn block mintb" data-do="mint" data-u="'+u+'">💎 '+t("mint.btn",{c:fmt(E.mintCost(g))})+'</button>')+
-    '<button class="btn gold block" data-sellone="'+u+'">'+t("res.sell",{v:fmt(itemV(it))})+'</button>'+(it.cl?'':'<button class="btn block" data-do="toup" data-u="'+u+'">'+t("im.toUp")+'</button>')+
+    '<button class="btn gold block" data-sellone="'+u+'">'+t("res.sell",{v:fmt(sellV(it))})+'</button>'+(it.cl?'':'<button class="btn block" data-do="toup" data-u="'+u+'">'+t("im.toUp")+'</button>')+
     '<button class="btn ghost block" data-gv="'+g.id+'">'+t("gv.open")+'</button><button class="btn ghost block" data-close>'+t("close")+'</button>');
   if(it.cl)put3d("im3",g,{appear:false,fit:1.32,fin:finKey(it)});
 }
@@ -6026,16 +6031,23 @@ function buildStatic(){
 /* ===== Реферальна система ===== */
 var refData=null,refSent=false;
 var REF_MILES_CLIENT=[[3,100,"ref.m1"],[10,500,"ref.m2"],[25,1500,"ref.m3"]];
+function getRefLink(){
+  var bn=(refData&&refData.botName)||CONFIG.botname;
+  var pub=(refData&&refData.pub)||(G&&G.pub)||"";
+  if(!bn||!pub)return"";
+  return"https://t.me/"+bn+"?startapp=ref_"+pub;
+}
 function enterRef(){
   applyI18n();
   if(!remote){$("refLinkCode").textContent=t("ref.noLink");return}
+  var early=getRefLink();if(early)$("refLinkCode").textContent=early;
   net(CONFIG.apiBase+"/api/referral",{headers:H()}).then(function(d){
     if(!d||!d.ok)return;refData=d;renderRef();
   }).catch(function(){});
 }
 function renderRef(){
   if(!refData)return;
-  var link=refData.link||"";
+  var link=refData.link||getRefLink()||"";
   $("refLinkCode").textContent=link||t("ref.noLink");
   var cnt=refData.count||0,earned=(refData.kickEarned||0)+(refData.mileEarned||0);
   $("refStatsGrid").innerHTML='<div class="ref-stat"><b>'+cnt+'</b><span>'+t("ref.statRefs")+'</span></div>'+
@@ -6057,12 +6069,12 @@ function refSendCode(pub){
 /* Copy & Share buttons */
 document.addEventListener("click",function(e){
   if(e.target.id==="refCopyBtn"||e.target.closest("#refCopyBtn")){
-    var link=(refData&&refData.link)||$("refLinkCode").textContent;
+    var link=(refData&&refData.link)||getRefLink()||$("refLinkCode").textContent;
     if(link&&link!=="—"&&navigator.clipboard){navigator.clipboard.writeText(link).then(function(){toast(t("ref.copied"));haptic("ok")}).catch(function(){})}
     else if(link){try{var ta=document.createElement("textarea");ta.value=link;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast(t("ref.copied"));haptic("ok")}catch(ee){}}
   }
   if(e.target.id==="refShareBtn"||e.target.closest("#refShareBtn")){
-    var link2=(refData&&refData.link)||"";
+    var link2=(refData&&refData.link)||getRefLink()||"";
     if(!link2)return;
     if(tg&&tg.openTelegramLink){tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(link2)+"&text="+encodeURIComponent(t("ref.shareText",{},lang)||"Грай у mirgift і отримай +30 ⭐!"))}
     else if(navigator.share){navigator.share({url:link2}).catch(function(){})}
