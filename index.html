@@ -94,7 +94,7 @@ h2{font-family:var(--display);font-weight:500;font-size:18px;margin:4px 0 4px}
 .row .sc.neg{color:var(--muted)}.row .nm small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .shop,.cgrid,.igrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.igrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.item{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.item{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
 .item.own{border-color:var(--gold-d)}.item.eq{border-color:var(--violet);box-shadow:0 0 18px rgba(168,85,247,.35)}
 .item .pv{height:70px;display:grid;place-items:center;font-size:34px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
 .item b{font-family:var(--display);font-weight:500;font-size:13px;line-height:1.3}.item small{color:var(--muted);font-size:12px;line-height:1.35;flex:1}
@@ -324,6 +324,11 @@ html[data-sk=neon] .gc{border-color:var(--violet);box-shadow:0 0 18px -2px rgba(
 html[data-sk=crystal] .gc{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(125,211,252,.06));backdrop-filter:blur(2px);border-color:rgba(255,255,255,.35)}
 html[data-sk=dark] .gc{background:#050308;border-color:#2a2238}
 html[data-sk=holo] .gc{border-color:transparent;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,conic-gradient(from 0deg,#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7,#ff4d8d) border-box;border:2px solid transparent}
+.gc.sk-gold{border-color:var(--gold);box-shadow:0 0 14px -3px rgba(232,196,104,.6)}
+.gc.sk-neon{border-color:var(--violet);box-shadow:0 0 18px -2px rgba(168,85,247,.8)}
+.gc.sk-crystal{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(125,211,252,.06));backdrop-filter:blur(2px);border-color:rgba(255,255,255,.35)}
+.gc.sk-dark{background:#050308;border-color:#2a2238}
+.gc.sk-holo{border-color:transparent;background:linear-gradient(var(--panel2),var(--panel2)) padding-box,conic-gradient(from 0deg,#ff4d8d,#e8c468,#4ade80,#38bdf8,#a855f7,#ff4d8d) border-box;border-width:2px}
 .pv .rowp{width:100%;padding:8px 10px;font-size:12px;border-radius:10px}
 .pv.mini{font-size:12px;flex-direction:column;gap:4px;padding:6px}.pv.emo{font-size:26px;letter-spacing:2px}
 .item .pr s{color:var(--muted);font-size:11px;margin-left:6px}
@@ -922,9 +927,129 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 .srvold{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);color:#fecaca;font-size:12.5px;line-height:1.4}
 .tpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}button.pill#hBal{font:inherit;color:inherit;cursor:pointer}
 
+.sale-badge{position:absolute;top:4px;right:4px;background:linear-gradient(135deg,#ff4d6d,#ff8c42);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:6px;letter-spacing:.4px;z-index:2}
+.item.on-sale{outline:1px solid rgba(255,77,109,.35);outline-offset:-1px}
+.pr-orig{color:var(--muted);text-decoration:line-through;font-size:12px;margin-right:4px}
+.pr-sale{color:#ff4d6d;font-weight:700}
+.sale-btn{background:linear-gradient(135deg,#ff4d6d,#ff8c42)!important;border-color:transparent!important}
+#shopSaleTimer{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+/* ══════════════════════════════════════════
+   ❄️  ЗИМОВЕ ОНОВЛЕННЯ 2026  ❄️
+   Всі стилі під html[data-ev="winter"]
+   — видаліть атрибут щоб повернути стару тему
+   ══════════════════════════════════════════ */
+html[data-ev="winter"]{
+  --void:#030b18;--panel:#071a2e;--panel2:#0d2440;--line:#1a3d5c;
+  --violet:#60c8ff;--violet-d:#0e6fa8;--gold:#f0e6b2;--gold-d:#c9a227;
+  --text:#e8f4ff;--muted:#7ba8c8;--bad:#ff6b8a;
+}
+html[data-ev="winter"] body{
+  background-image:radial-gradient(110% 55% at 50% -8%,rgba(96,200,255,.2),transparent 60%),radial-gradient(55% 35% at 100% 100%,rgba(240,230,178,.05),transparent 70%);
+}
+html[data-ev="winter"] body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 72% 24% at 22% 10%,rgba(96,200,255,.13),transparent),radial-gradient(ellipse 56% 18% at 78% 7%,rgba(80,230,170,.08),transparent);
+  animation:winaurora 10s ease-in-out infinite alternate;
+}
+@keyframes winaurora{0%{opacity:.5;transform:scaleX(1) skewY(0deg)}100%{opacity:1;transform:scaleX(1.04) skewY(.4deg)}}
+@keyframes wintextshine{0%{background-position:0%}100%{background-position:200%}}
+html[data-ev="winter"] header{
+  background:linear-gradient(180deg,rgba(3,11,24,.98),rgba(7,26,46,.95));
+  border-bottom:1px solid rgba(96,200,255,.12);
+  box-shadow:0 2px 24px rgba(0,0,0,.55);
+}
+html[data-ev="winter"] .logo i{color:#60c8ff!important;text-shadow:0 0 12px rgba(96,200,255,.75)}
+html[data-ev="winter"] .hero{
+  background:linear-gradient(165deg,rgba(5,20,55,.87),rgba(3,11,30,.96));
+  border-color:rgba(96,200,255,.22)!important;
+  box-shadow:0 2px 36px rgba(96,200,255,.08),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html[data-ev="winter"] .xpbar i{background:linear-gradient(90deg,#0e6fa8,#60c8ff,#a5f3fc)!important}
+html[data-ev="winter"] .bal{
+  background:linear-gradient(90deg,#a5f3fc,#f0e6b2,#a5f3fc)!important;
+  -webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;background-clip:text!important;
+  background-size:200%!important;animation:wintextshine 5s linear infinite!important;
+}
+html[data-ev="winter"] .btn.gold{
+  background:linear-gradient(135deg,#0e6fa8,#60c8ff)!important;
+  box-shadow:0 4px 20px rgba(96,200,255,.38)!important;
+}
+html[data-ev="winter"] .btn.gold:hover{
+  background:linear-gradient(135deg,#1580be,#80d8ff)!important;
+  box-shadow:0 6px 26px rgba(96,200,255,.52)!important;
+}
+html[data-ev="winter"] .card{box-shadow:0 2px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)}
+html[data-ev="winter"] .tile::after{background:radial-gradient(90% 70% at 100% 0,rgba(96,200,255,.15),transparent 65%)!important}
+html[data-ev="winter"] .tile:hover{box-shadow:0 8px 30px -4px rgba(96,200,255,.3)!important;border-color:rgba(96,200,255,.38)!important}
+html[data-ev="winter"] .gc{box-shadow:0 4px 22px rgba(96,200,255,.13)}
+html[data-ev="winter"] .seg button.on{
+  background:linear-gradient(135deg,rgba(96,200,255,.2),rgba(14,111,168,.28))!important;
+  border-color:rgba(96,200,255,.4)!important;color:#a5f3fc!important;
+}
+html[data-ev="winter"] .pill{background:rgba(96,200,255,.1);border-color:rgba(96,200,255,.2)}
+html[data-ev="winter"] .item.own{border-color:rgba(96,200,255,.5)!important}
+html[data-ev="winter"] .item.eq{border-color:#60c8ff!important;box-shadow:0 0 18px rgba(96,200,255,.35)!important}
+@keyframes snowfall{
+  0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:.9}
+  85%{opacity:.55}
+  100%{transform:translateY(calc(100vh + 30px)) translateX(var(--sx,0px)) rotate(540deg);opacity:0}
+}
+.snowflake{
+  position:fixed;top:0;color:rgba(220,240,255,.88);font-size:var(--ss,14px);
+  pointer-events:none;z-index:9998;will-change:transform;
+  animation:snowfall var(--sd,8s) var(--sl,0s) linear infinite;
+  user-select:none;line-height:1;text-shadow:0 0 4px rgba(160,220,255,.5);
+}
+#winterBanner{
+  display:none;margin:0 0 16px;padding:16px 18px 14px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(3,20,55,.92),rgba(5,15,45,.96));
+  border:1px solid rgba(96,200,255,.28);
+  box-shadow:0 0 44px -14px rgba(96,200,255,.4),0 2px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);
+  position:relative;overflow:hidden;
+}
+html[data-ev="winter"] #winterBanner{display:block}
+#winterBanner::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(96,200,255,.05),transparent);
+  background-size:200% 100%;animation:winshimmer 4s ease-in-out infinite;
+}
+@keyframes winshimmer{0%,100%{background-position:200% 0}50%{background-position:-200% 0}}
+.wb-title{
+  font-family:var(--display);font-size:15px;font-weight:700;line-height:1.3;
+  background:linear-gradient(90deg,#a5f3fc,#f0e6b2,#60c8ff,#a5f3fc);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:wintextshine 4s linear infinite;
+}
+.wb-sub{font-size:12px;color:rgba(200,230,255,.65);margin-top:3px;line-height:1.4}
+.wb-countdown{
+  display:inline-flex;align-items:center;margin-top:10px;
+  padding:5px 12px;border-radius:10px;
+  background:rgba(96,200,255,.1);border:1px solid rgba(96,200,255,.2);
+  font-family:var(--display);font-size:12px;color:#a5f3fc;font-weight:600;letter-spacing:.03em;
+}
+.wb-close{
+  position:absolute;top:10px;right:12px;background:none;border:none;
+  color:rgba(200,230,255,.35);font-size:22px;cursor:pointer;padding:0 4px;line-height:1;
+  transition:color .15s;
+}
+.wb-close:hover{color:#a5f3fc}
+.wb-deco{position:absolute;right:14px;bottom:8px;font-size:28px;opacity:.16;letter-spacing:-5px;pointer-events:none}
+.winter-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0 2px}
+.winter-toggle{
+  padding:8px 18px;border-radius:12px;border:1.5px solid rgba(96,200,255,.35);
+  background:rgba(96,200,255,.08);color:#a5f3fc;
+  font:600 13px var(--body);cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.winter-toggle:hover{background:rgba(96,200,255,.18);border-color:rgba(96,200,255,.65);box-shadow:0 0 18px rgba(96,200,255,.22)}
+.winter-toggle.w-off{background:transparent;border-color:var(--line);color:var(--muted)}
+.winter-toggle.w-off:hover{border-color:rgba(96,200,255,.35);color:#a5f3fc}
 </style>
 </head>
 <body>
+<div id="snowCnt" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-cases" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
@@ -959,6 +1084,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
       <button class="btn gold" id="bonus"></button>
     </div>
     <div id="cod"></div>
+    <div id="winterBanner" hidden><button class="wb-close" id="wbClose" aria-label="close">×</button><div class="wb-title">❄️ Зимове оновлення · 2026 🎄</div><div class="wb-sub">Крижана ера mirgift — розкіш і магія зими</div><div class="wb-countdown" id="nyCountdown">🎆 до Нового Року: —</div><div class="wb-deco">❄❅❆</div></div>
     <div class="grid">
       <button class="tile" data-go="cases"><svg class="ic"><use href="#i-cases"/></svg><div><b data-i="n.cases"></b><em data-i="tile.cases2"></em></div></button>
       <button class="tile" data-go="inv"><svg class="ic"><use href="#i-inv"/></svg><div><b data-i="n.inv"></b><em id="tileInv"></em></div></button>
@@ -1048,8 +1174,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
 
   <section class="view" id="v-shop">
     <div class="seg" data-seg="shop"></div>
-    <h2 data-i="shop.h"></h2><p class="sub" id="shopSub"></p>
-    <p class="note gold" id="payNote"></p>
+    <h2 data-i="shop.h"></h2><p class="sub" id="shopSub"><span id="shopSaleTimer"></span></p>
     <div class="chips" id="shopChips"></div>
     <div class="shop" id="shopList"></div>
   </section>
@@ -1068,6 +1193,7 @@ button.ms{font:inherit;color:inherit;cursor:pointer}
     <h2 data-i="set.h"></h2><p class="sub" data-i="set.sub"></p>
     <div class="card"><h3 class="ch3" data-i="set.lang"></h3><p class="sub" data-i="set.langSub"></p><div class="langcards" id="setLang"></div></div>
     <div class="card"><h3 class="ch3" data-i="set.acc"></h3><div id="setAcc"></div></div>
+    <div class="card"><h3 class="ch3">❄️ Зимове оновлення 2026</h3><p class="sub" id="winterCardSub">Вмикай крижаний режим з живим снігом та нічним небом.</p><div class="winter-row"><span id="winterCardLabel" style="font-size:13px;color:var(--muted)">Вимкнено</span><button class="winter-toggle w-off" id="winterToggle" onclick="toggleWinter()">❄️ Увімкнути</button></div></div>
     <div class="card"><h3 class="ch3" data-i="set.g3"></h3><p class="sub" data-i="set.g3Sub"></p><button class="btn ghost block" id="g3Set" type="button"></button></div>
     <div class="card"><h3 class="ch3" data-i="set.snd"></h3><p class="sub" data-i="set.sndSub"></p><button class="btn ghost block" id="sndSet"></button></div>
     <div class="card"><h3 class="ch3" data-i="set.intro"></h3><p class="sub" data-i="set.introSub"></p><button class="btn ghost block" id="replayIntro" data-i="set.replay"></button></div>
@@ -1416,6 +1542,7 @@ en:{
   dc1:["Crown above the avatar","Decor above the avatar"],dc2:["Comet","Decor in the top-right corner"],dc3:["Moon","Decor in the top-left corner"],dc4:["Lightning","Decor in the bottom-right corner"],dc5:["Star on top","Decor above the avatar"],dc6:["Heart","Decor in the top-right corner"],dc7:["Diamond","Decor in the top-left corner"],
   lr1:["Golden Row","Your leaderboard row has a golden glow"],lr2:["Neon Row","Your leaderboard row glows violet"],lr3:["Fire Row","Your leaderboard row blazes"],lr4:["Ice Row","Your leaderboard row is covered in frost"],lr5:["Aurora","A row with a northern-lights shimmer"],lr6:["Royal Row","A row with a shining golden stripe"],
   sk1:["Golden Cards","Golden outline on your inventory cards"],sk2:["Neon Cards","Violet neon on your inventory cards"],sk3:["Crystal Cards","Glassy shine on your inventory cards"],sk4:["Dark Cards","Minimalist black inventory cards"],sk5:["Holographic Cards","Rainbow shimmer on your inventory cards"],
+  fr_w1:["Ice Throne","Premium frame of Arctic ice"],ef_w1:["Snow Aura","Icy shimmer around the avatar"],th_w1:["Ice Kingdom","Luxurious winter app theme"],bd_w1:["Snowflake Badge","Rare winter badge next to the name"],tt_w1:["Ice Lord","Luxury winter title under your nickname"],nc_w1:["Ice Shimmer","Animated nickname in ice and silver colors"],bg_w1:["Arctic Night","Profile card: icy starry night background"],
   bn_w:["Winter Set",""],bn_sp:["Spring Set",""],bn_su:["Summer Set",""],bn_au:["Autumn Set",""]},
 
 },
@@ -1484,6 +1611,7 @@ ru:{
   dc1:["Корона над аватаром","Декор над аватаром"],dc2:["Комета","Декор в правом верхнем углу"],dc3:["Луна","Декор в левом верхнем углу"],dc4:["Молния","Декор в правом нижнем углу"],dc5:["Звезда сверху","Декор над аватаром"],dc6:["Сердце","Декор в правом верхнем углу"],dc7:["Бриллиант","Декор в левом верхнем углу"],
   lr1:["Золотая строка","Ваша строка в рейтинге с золотым сиянием"],lr2:["Неоновая строка","Ваша строка в рейтинге светится фиолетовым"],lr3:["Огненная строка","Ваша строка в рейтинге пылает"],lr4:["Ледяная строка","Ваша строка в рейтинге покрыта инеем"],lr5:["Аврора","Строка с переливами северного сияния"],lr6:["Королевская строка","Строка с золотой полосой, что блестит"],
   sk1:["Золотые карточки","Золотая обводка карточек инвентаря"],sk2:["Неоновые карточки","Фиолетовый неон на карточках инвентаря"],sk3:["Хрустальные карточки","Стеклянный блеск карточек инвентаря"],sk4:["Тёмные карточки","Минималистичные чёрные карточки инвентаря"],sk5:["Голографические карточки","Радужный отблеск на карточках инвентаря"],
+  fr_w1:["Ледяной трон","Премиальная рамка арктического льда"],ef_w1:["Снежная аура","Ледяное мерцание вокруг аватара"],th_w1:["Ледяное королевство","Роскошная зимняя тема приложения"],bd_w1:["Значок «Снежинка»","Редкий зимний значок рядом с именем"],tt_w1:["Ледяной Лорд","Роскошный зимний титул под никнеймом"],nc_w1:["Ледяной блеск","Анимированный ник цвета льда и серебра"],bg_w1:["Арктическая ночь","Фон карточки: ледяная звёздная ночь"],
   bn_w:["Зимний набор",""],bn_sp:["Весенний набор",""],bn_su:["Летний набор",""],bn_au:["Осенний набор",""]},
 
 }};
@@ -1975,8 +2103,8 @@ function dailyTasks(now){var d=day(now),h=0;for(var i=0;i<d.length;i++)h=(h*31+d
   return[{id:"login",k:"login",g:1,r:0},{id:"rk"+a[0],k:"rk",g:a[0],r:a[1]},{id:b.id,k:b.k,g:b.g,r:b.r}]}
 /* Upgrader. Шанс успіху = вартість вашого предмета / вартість бажаного, без комісій: математичне очікування дорівнює вартості вашого предмета.
    Шанс округлюється вниз до 0.1% (на користь гри, не гравця), максимум 95%. Ціль має коштувати не більше ніж у 100 разів дорожче (мінімальний шанс 1%). */
-function upChance(sv,tv){if(!(sv>0)||!(tv>0))return 0;var p=Math.min(.95,Math.max(.01,sv/tv));return Math.floor(p*1000+1e-9)/1000}
-function upOk(sv,tv){return sv>0&&tv>0&&tv<=sv*100}
+function upChance(sv,tv){if(!(sv>0)||!(tv>0))return 0;var p=Math.min(.95,Math.max(.02,sv/tv));return Math.floor(p*1000+1e-9)/1000}
+function upOk(sv,tv){return sv>0&&tv>0&&tv<=sv*50}
 /* Rocket: ставка списується при вході в раунд, виплата = ставка × множник (округлення вниз) зараховується при фіксації, повернення — при виході до старту */
 function rkBet(s,now,amt){norm(s,now);amt=Math.floor(+amt);
   if(s.bal<1)return{ok:false,err:"e.rkamt0",p:{b:s.bal}};if(!isFinite(amt)||amt<1)return{ok:false,err:"e.rkamt",p:{b:s.bal}};
@@ -1994,7 +2122,12 @@ function rkCrash(u){var c=Math.min(RK_MAX,Math.floor(RK_RTP*100/(1-u))/100);retu
 function rkCrashMin(u,minMult){var uMin=Math.max(0,1-RK_RTP/minMult);return rkCrash(uMin+(1-uMin)*u)}
 
 var AV=["🦊","🐼","🐯","🦁","🐸","🐙","🦉","🐺","🦄","🐲","🐧","🦋","🐝","🐢","🦈","🐳","🐱","🐶","🐰","🐻","🦖","🦜","🪐","🌙"];
-var SC=[["frame","Рамки"],["effect","Ефекти профілю"],["theme","Теми"],["nickc","Кольори ніка"],["vip","VIP-статуси"],["badge","Значки"],["title","Титули"],["bg","Фони профілю"],["anav","Анімовані аватари"],["deco","Декор"],["lrow","Рейтинг: ефекти рядка"],["skin","Оформлення інвентарю"],["bundle","Сезонні набори"]];
+var NICK_BAN_CYR=/хуй|хує|хуї|пизд|їба[нтл]|єба[нтл]|йоба|бляд|блят|\bсука\b|сучк|підор|пидор|педик|мудак|залуп|шлюх/i;
+var NICK_BAN_LAT=/fuck|sh[i1]t|cunt|b[i1]tch|ass(hole)?|\bd[i1]ck\b|n[i1]gga|n[i1]gger|faggot/i;
+function nickToCyr(n){return n.toLowerCase().replace(/1|!/g,'и').replace(/0/g,'о').replace(/3/g,'е').replace(/@|4/g,'а').replace(/6/g,'б').replace(/\$|5/g,'с').replace(/x/g,'х').replace(/y/g,'у').replace(/a/g,'а').replace(/e/g,'е').replace(/o/g,'о').replace(/c/g,'с').replace(/p/g,'р').replace(/i/g,'і')}
+function nickToLat(n){return n.toLowerCase().replace(/1|!/g,'i').replace(/0/g,'o').replace(/3/g,'e').replace(/@|4/g,'a').replace(/6/g,'b').replace(/\$|5/g,'s').replace(/х/g,'x').replace(/у/g,'u').replace(/а/g,'a').replace(/е/g,'e').replace(/о/g,'o').replace(/с/g,'s').replace(/р/g,'r').replace(/і/g,'i')}
+function nickBanned(n){var c=nickToCyr(n),l=nickToLat(n);return NICK_BAN_CYR.test(n)||NICK_BAN_CYR.test(c)||NICK_BAN_LAT.test(n)||NICK_BAN_LAT.test(l)||NICK_BAN_LAT.test(nickToLat(c))}
+var SC=[["frame","Рамки"],["effect","Ефекти профілю"],["theme","Теми"],["nickc","Кольори ніка"],["vip","VIP-статуси"],["badge","Значки"],["title","Титули"],["bg","Фони профілю"],["anav","Анімовані аватари"],["deco","Декор"],["lrow","Рейтинг: ефекти рядка"],["skin","Оформлення інвентарю"]];
 var SHOP=[],SHOPM={};
 function S(c,id,n,d,p,e,o){var x={id:id,cat:c,n:n,d:d,p:p,e:e||"",o:o||{}};SHOP.push(x);SHOPM[id]=x}
 S("frame","fr1","Неонова рамка","Фіолетове сяйво навколо аватара",25,"🔮",{a:"#a855f7",b:"#7c3aed"});
@@ -2002,30 +2135,30 @@ S("frame","fr2","Золота рамка","Тонка золота обводк�
 S("frame","fr3","Райдужне коло","Рамка, що плавно обертається",90,"🌈",{a:"#ff4d8d",b:"#38bdf8",an:"spin"});
 S("frame","fr4","Імперський вінець","Обертова біло-фіолетова рамка",150,"👑",{a:"#fff3c4",b:"#a855f7",an:"spin"});
 S("frame","fr5","Лавова рамка","Гаряча обертова рамка кольору магми",70,"🌋",{a:"#ff4d6d",b:"#ffb36b",an:"spin"});
-S("frame","fr6","Крижана корона","Холодна блакитна рамка",85,"🧊",{a:"#a5f3fc",b:"#38bdf8"});
+S("frame","fr6","Крижана корона","Холодна блакитна рамка",90,"🧊",{a:"#a5f3fc",b:"#38bdf8"});
 S("frame","fr7","Смарагдове кільце","Зелена рамка із золотою ниткою",65,"🟢",{a:"#34d399",b:"#e8c468"});
-S("frame","fr8","Галактична спіраль","Космічна рамка, що обертається",130,"🌌",{a:"#c084fc",b:"#38bdf8",an:"spin"});
-S("frame","fr9","Сяйво Фенікса","Вогняна рамка, що обертається",180,"🔥",{a:"#ffb36b",b:"#ff4d8d",an:"spin"});
+S("frame","fr8","Галактична спіраль","Космічна рамка, що обертається",125,"🌌",{a:"#c084fc",b:"#38bdf8",an:"spin"});
+S("frame","fr9","Сяйво Фенікса","Вогняна рамка, що обертається",185,"🔥",{a:"#ffb36b",b:"#ff4d8d",an:"spin"});
 S("effect","ef1","Фіолетова аура","М’яка пульсуюча аура навколо аватара",50,"🟣",{k:"aura",c:"#a855f7"});
 S("effect","ef2","Золоте сяйво","Тепле золоте сяйво навколо аватара",70,"🟡",{k:"aura",c:"#e8c468"});
-S("effect","ef3","Іскри","Іскри, що літають навколо аватара",110,"✨",{k:"sparks",em:"✨"});
-S("effect","ef4","Орбіта","Золота зірка кружляє навколо аватара",180,"🪐",{k:"orbit",em:"⭐"});
+S("effect","ef3","Іскри","Іскри, що літають навколо аватара",115,"✨",{k:"sparks",em:"✨"});
+S("effect","ef4","Орбіта","Золота зірка кружляє навколо аватара",185,"🪐",{k:"orbit",em:"⭐"});
 S("effect","ef5","Сніжинки","Сніжинка, що ширяє біля аватара",95,"❄️",{k:"sparks",em:"❄️"});
 S("effect","ef6","Полум’яна іскра","Вогник, що танцює біля аватара",140,"🔥",{k:"sparks",em:"🔥"});
 S("effect","ef7","Серцева аура","Рожева пульсуюча аура",75,"💗",{k:"aura",c:"#ff4d8d"});
-S("effect","ef8","Місячна орбіта","Місяць кружляє навколо аватара",160,"🌙",{k:"orbit",em:"🌙"});
+S("effect","ef8","Місячна орбіта","Місяць кружляє навколо аватара",165,"🌙",{k:"orbit",em:"🌙"});
 S("theme","th1","Рубіновий неон","Червоно-помаранчева тема застосунку",120,"🔴",{v:"#ff4d6d",d:"#be123c",g:"#ffb36b",gd:"#c2410c"});
 S("theme","th2","Ізумрудна ніч","Зелена тема із золотом",120,"🟢",{v:"#34d399",d:"#047857",g:"#e8c468",gd:"#b8902f"});
-S("theme","th3","Океанічна глибина","Блакитна тема застосунку",160,"🔵",{v:"#38bdf8",d:"#0369a1",g:"#a5f3fc",gd:"#0e7490"});
+S("theme","th3","Океанічна глибина","Блакитна тема застосунку",165,"🔵",{v:"#38bdf8",d:"#0369a1",g:"#a5f3fc",gd:"#0e7490"});
 S("theme","th4","Золотий вік","Розкішна тема із золотою палітрою",250,"🏆",{v:"#e8c468",d:"#92400e",g:"#fff3c4",gd:"#b8902f"});
 S("theme","th5","Аметистова ніч","Глибока бузкова тема",140,"🟣",{v:"#c084fc",d:"#7e22ce",g:"#f0abfc",gd:"#a21caf"});
 S("theme","th6","Сакура","Ніжна рожева тема з медовим золотом",150,"🌸",{v:"#f9a8d4",d:"#be185d",g:"#fde68a",gd:"#b45309"});
-S("theme","th7","Полярне сяйво","М’ятна тема з фіолетовим відблиском",180,"🌌",{v:"#5eead4",d:"#0f766e",g:"#a78bfa",gd:"#6d28d9"});
+S("theme","th7","Полярне сяйво","М’ятна тема з фіолетовим відблиском",185,"🌌",{v:"#5eead4",d:"#0f766e",g:"#a78bfa",gd:"#6d28d9"});
 S("theme","th8","Королівський пурпур","Насичена пурпурна тема з золотом",220,"👑",{v:"#d946ef",d:"#86198f",g:"#fcd34d",gd:"#b45309"});
 S("theme","th9","Чорне золото","Найпреміальніша золота тема",300,"🪙",{v:"#d4af37",d:"#3f2e05",g:"#fff3c4",gd:"#8a6d1c"});
 S("nickc","nc1","Фіолетовий вогонь","Нік із фіолетовим градієнтом",30,"🟣",{g:"#c084fc,#7c3aed,#c084fc"});
 S("nickc","nc2","Чисте золото","Нік із золотим градієнтом",40,"🟡",{g:"#fff3c4,#e8c468,#b8902f,#fff3c4"});
-S("nickc","nc3","Кібер-м’ята","Нік, що переливається м’ятою",60,"🧊",{g:"#5eead4,#38bdf8,#5eead4",an:1});
+S("nickc","nc3","Кібер-м’ята","Нік, що переливається м’ятою",65,"🧊",{g:"#5eead4,#38bdf8,#5eead4",an:1});
 S("nickc","nc4","Заграва","Анімований нік кольору заграви",90,"🌅",{g:"#ff4d8d,#ffb36b,#e8c468,#ff4d8d",an:1});
 S("nickc","nc5","Рожевий неон","Анімований рожевий нік",50,"🩷",{g:"#f9a8d4,#ec4899,#f9a8d4",an:1});
 S("nickc","nc6","Кришталь","Анімований крижано-блакитний нік",70,"💠",{g:"#e0f2fe,#7dd3fc,#e0f2fe",an:1});
@@ -2034,9 +2167,9 @@ S("vip","vp1","VIP Silver","Срібний статус біля імені",150
 S("vip","vp2","VIP Gold","Золотий статус біля імені",300,"🥇",{c:"#e8c468",t:"Gold"});
 S("vip","vp3","VIP Platinum","Платиновий статус біля імені",600,"💠",{c:"#7dd3fc",t:"Platinum"});
 S("vip","vp4","VIP Diamond","Найвищий статус біля імені",1000,"💎",{c:"#f0abfc",t:"Diamond"});
-S("badge","bd1","Значок «Діамант»","Значок біля імені",35,"💎");
-S("badge","bd2","Значок «Корона»","Значок біля імені",35,"👑");
-S("badge","bd3","Значок «Комета»","Значок біля імені",60,"☄️");
+S("badge","bd1","Значок «Діамант»","Значок біля імені",40,"💎");
+S("badge","bd2","Значок «Корона»","Значок біля імені",40,"👑");
+S("badge","bd3","Значок «Комета»","Значок біля імені",65,"☄️");
 S("badge","bd4","Значок «Фенікс»","Значок біля імені",120,"🔥");
 S("badge","bd5","Значок «Зірка»","Значок біля імені",40,"⭐");
 S("badge","bd6","Значок «Ракета»","Значок біля імені",45,"🚀");
@@ -2047,18 +2180,18 @@ S("badge","bd10","Значок «Мирдар»","Рідкісний значо�
 S("title","tt1","Новачок-мрійник","Титул під нікнеймом",30,"🌱",{c:"#4ade80"});
 S("title","tt2","Колекціонер","Титул під нікнеймом",40,"📚",{c:"#38bdf8"});
 S("title","tt3","Мисливець за скарбами","Титул під нікнеймом",50,"🏹",{c:"#e8c468"});
-S("title","tt4","Покоритель кейсів","Титул під нікнеймом",60,"📦",{c:"#c084fc"});
+S("title","tt4","Покоритель кейсів","Титул під нікнеймом",65,"📦",{c:"#c084fc"});
 S("title","tt5","Майстер Upgrade","Титул під нікнеймом",70,"⚡",{c:"#e8c468"});
-S("title","tt6","Пілот Rocket","Титул під нікнеймом",60,"🚀",{c:"#ffb36b"});
+S("title","tt6","Пілот Rocket","Титул під нікнеймом",65,"🚀",{c:"#ffb36b"});
 S("title","tt7","Хранитель скарбів","Титул під нікнеймом",90,"🗝️",{c:"#5eead4"});
-S("title","tt8","Золота рука","Титул під нікнеймом",110,"✋",{c:"#fcd34d"});
+S("title","tt8","Золота рука","Титул під нікнеймом",115,"✋",{c:"#fcd34d"});
 S("title","tt9","Легенда mirgift","Титул під нікнеймом",150,"🏆",{c:"#ff4d8d"});
 S("title","tt10","Володар вічності","Найвищий титул під нікнеймом",200,"👁️",{c:"#f0abfc"});
-S("bg","bg1","Північний неон","Фон картки профілю",60,"🌌",{css:"linear-gradient(135deg,#2e1065,#0e7490)"});
+S("bg","bg1","Північний неон","Фон картки профілю",65,"🌌",{css:"linear-gradient(135deg,#2e1065,#0e7490)"});
 S("bg","bg2","Зоряна ніч","Фон картки профілю",90,"🌠",{css:"radial-gradient(circle at 20% 20%,#6d28d9,transparent 50%),radial-gradient(circle at 80% 70%,#e8c468,transparent 40%),#0b0614"});
 S("bg","bg3","Лавова ріка","Фон картки профілю",90,"🌋",{css:"linear-gradient(160deg,#450a0a,#b91c1c 55%,#f59e0b)"});
 S("bg","bg4","Золоте полотно","Фон картки профілю",140,"🪙",{css:"linear-gradient(135deg,#78350f,#e8c468 50%,#78350f)"});
-S("bg","bg5","Золота пітьма","Фон картки профілю",110,"🖤",{css:"radial-gradient(circle at 50% 0,rgba(232,196,104,.45),transparent 55%),linear-gradient(160deg,#120d00,#000)"});
+S("bg","bg5","Золота пітьма","Фон картки профілю",115,"🖤",{css:"radial-gradient(circle at 50% 0,rgba(232,196,104,.45),transparent 55%),linear-gradient(160deg,#120d00,#000)"});
 S("bg","bg6","Глибина океану","Фон картки профілю",70,"🌊",{css:"linear-gradient(180deg,#0c4a6e,#082f49 60%,#020617)"});
 S("bg","bg7","Сакурова заграва","Фон картки профілю",80,"🌸",{css:"linear-gradient(135deg,#831843,#f472b6 60%,#fde68a)"});
 S("bg","bg8","Кібер-сітка","Фон картки профілю",120,"🔲",{css:"repeating-linear-gradient(0deg,#0b0614 0 11px,rgba(109,40,217,.3) 11px 12px),linear-gradient(135deg,#1e1b4b,#0e7490)"});
@@ -2074,27 +2207,29 @@ S("deco","dc1","Корона над аватаром","Декор над ава�
 S("deco","dc2","Комета","Декор у правому верхньому куті",70,"☄️",{pos:"tr"});
 S("deco","dc3","Місяць","Декор у лівому верхньому куті",70,"🌙",{pos:"tl"});
 S("deco","dc4","Блискавка","Декор у правому нижньому куті",90,"⚡",{pos:"br"});
-S("deco","dc5","Зірка зверху","Декор над аватаром",60,"⭐",{pos:"top"});
+S("deco","dc5","Зірка зверху","Декор над аватаром",65,"⭐",{pos:"top"});
 S("deco","dc6","Серце","Декор у правому верхньому куті",65,"💜",{pos:"tr"});
 S("deco","dc7","Діамант","Декор у лівому верхньому куті",95,"💎",{pos:"tl"});
 S("lrow","lr1","Золотий рядок","Ваш рядок у рейтингу має золоте сяйво",90,"🥇",{k:"gold"});
 S("lrow","lr2","Неоновий рядок","Ваш рядок у рейтингу світиться фіолетовим",80,"🟣",{k:"neon"});
-S("lrow","lr3","Вогняний рядок","Ваш рядок у рейтингу палає",110,"🔥",{k:"fire"});
-S("lrow","lr4","Крижаний рядок","Ваш рядок у рейтингу вкритий інеєм",110,"🧊",{k:"ice"});
+S("lrow","lr3","Вогняний рядок","Ваш рядок у рейтингу палає",115,"🔥",{k:"fire"});
+S("lrow","lr4","Крижаний рядок","Ваш рядок у рейтингу вкритий інеєм",115,"🧊",{k:"ice"});
 S("lrow","lr5","Аврора","Рядок із переливами північного сяйва",140,"🌌",{k:"aurora"});
 S("lrow","lr6","Королівський рядок","Рядок із золотою смугою, що блищить",200,"👑",{k:"royal"});
 S("skin","sk1","Золоті картки","Золота обводка карток вашого інвентарю",100,"🟡",{k:"gold"});
 S("skin","sk2","Неонові картки","Фіолетовий неон на картках інвентарю",90,"🟣",{k:"neon"});
 S("skin","sk3","Кришталеві картки","Скляний блиск карток інвентарю",120,"💠",{k:"crystal"});
 S("skin","sk4","Темні картки","Мінімалістичні чорні картки інвентарю",70,"⬛",{k:"dark"});
-S("skin","sk5","Голографічні картки","Райдужний відблиск на картках інвентарю",180,"🌈",{k:"holo"});
-/* Сезонні набори дешевші, ніж окремі товари: ціна = 78% від суми, округлено до 10 */
-function B(id,n,e,m){var sum=m.reduce(function(a,i){return a+SHOPM[i].p},0);S("bundle",id,n,m.map(function(i){return SHOPM[i].n}).join(", "),Math.round(sum*.78/10)*10,e,{m:m,sum:sum})}
-B("bn_w","Зимовий набір","⛄",["fr6","ef5","nc6","bd8"]);
-B("bn_sp","Весняний набір","🌷",["fr7","ef7","nc5","dc6"]);
-B("bn_su","Літній набір","☀️",["fr5","ef6","nc4","bg7"]);
-B("bn_au","Осінній набір","🍂",["fr2","ef2","nc2","bg3","dc2"]);
-var NICK={id:"nick",n:"Зміна ніка",d:"Одна додаткова зміна ніка в mirgift",p:20};
+S("skin","sk5","Голографічні картки","Райдужний відблиск на картках інвентарю",185,"🌈",{k:"holo"});
+/* ❄️ Зимова колекція 2026 */
+S("frame","fr_w1","Крижаний трон","Преміальна рамка арктичного льоду",195,"🏔️",{a:"#a5f3fc",b:"#1d4ed8",an:"spin"});
+S("effect","ef_w1","Снігова аура","Крижисте мерехтіння навколо аватара",110,"❄️",{k:"aura",c:"#a5f3fc"});
+S("theme","th_w1","Крижане королівство","Розкішна зимова тема застосунку",220,"❄️",{v:"#60c8ff",d:"#0e6fa8",g:"#f0e6b2",gd:"#c9a227"});
+S("badge","bd_w1","Значок «Сніжинка»","Рідкісний зимовий значок біля імені",70,"❄️");
+S("title","tt_w1","Льодовий Лорд","Люксовий зимовий титул під нікнеймом",85,"🏔️",{c:"#a5f3fc"});
+S("nickc","nc_w1","Крижаний блиск","Анімований нік кольору льоду та срібла",80,"❄️",{g:"#a5f3fc,#f0e6b2,#60c8ff,#a5f3fc",an:1});
+S("bg","bg_w1","Арктична ніч","Фон картки: льодова зоряна ніч",95,"🌌",{css:"radial-gradient(circle at 30% 20%,rgba(96,200,255,.35),transparent 50%),linear-gradient(180deg,#030b18,#071a2e)"});
+var NICK={id:"nick",n:"Зміна ніка",d:"Одна додаткова зміна ніка в mirgift",p:25};
 function expand(id){var x=SHOPM[id];return x&&x.cat==="bundle"?x.o.m.slice():[id]}
 
 /* ===== Переклади назв: uk — базова мова, en/ru — з L10N ===== */
@@ -2177,7 +2312,7 @@ function init(now,name){return norm({cur:2,bal:420,inv:[],hist:[],cases:0,best:0
 function norm(s,now,name){
   var d=day(now);if(s.day!==d){s.day=d;s.dc={login:1,cases:0,rk:0,ups:0,sells:0};s.cl={};if(!s.st)s.st={};s.st.days=(s.st.days||0)+1}
   if(!s.st)s.st={days:1};['wag','md','un','ul','uv','um','s5','s5m','rbm','rq','r2','rm','days','cmn'].forEach(function(k){if(!s.st[k])s.st[k]=0});
-  if(!s.prof)s.prof={nick:name||"",av:{t:"emoji",v:"🦊"},joined:now,nc:0,paid:0,eq:{}};
+  if(!s.prof)s.prof={nick:name||"",joined:now,nc:0,paid:0,eq:{}};
   if(!s.prof.nick&&name)s.prof.nick=name;
   if(!s.rk)s.rk={best:1,pts:0,runs:0,crashes:0,bestPts:0,v:2};if(s.rk.bestPts===undefined)s.rk.bestPts=0;delete s._rk;
   if(!s.rkh)s.rkh=[];
@@ -2191,6 +2326,7 @@ function norm(s,now,name){
   if(s.xp===undefined)s.xp=(s.cases||0)*12+(s.ups||0)*20+(s.rk.runs||0)*2+(s.sold||0)*2;
   if(!s.ac)s.ac={};Object.keys(s.ac).forEach(function(k){if(!ACHM[k])delete s.ac[k]});if(s.tc===undefined)s.tc=0;
   if(s.streak.run===undefined){s.streak.run=s.streak.n||0;s.streak.max=s.streak.run}
+  if(!s.sh)s.sh={};
   return s}
 /* Рівні: вартість переходу L→L+1 = 260·L^1.7·1.085^L XP (округлено до 5). Крива швидко дорожчає (XP за кейси обмежено 400 на добу). Максимум 100. */
 var LVMAX=100,LVT=[0];(function(){for(var L=1;L<LVMAX;L++)LVT.push(LVT[L-1]+Math.round(260*Math.pow(L,1.7)*Math.pow(1.085,L)/5)*5)})();
@@ -2268,16 +2404,17 @@ function run(s,a,rng,now,ctx){
     var tg=GIFT[a.to];if(!tg)return no("e.nogift");if(tg.id===src.g)return no("e.target");
     var sg=GIFT[src.g];if(!upOk(sg.v,tg.v))return no("e.upfar");
     var p=upChance(sg.v,tg.v),_uc=s.st.upcons||0;
-    /* казино-алгоритм: hook → drain → pity → drain */
-    var _uf=s.ups<3?1.25:_uc>=3?0.50:_uc>=2?0.70:_uc===1?0.90:_uc===-1?1.15:_uc===-2?1.30:_uc<=-3?1.55:1;
-    var _ap=Math.min(.95,Math.max(.01,p*_uf)),win=rng()<_ap,w=win?p:1-p,mg=Math.min(.04,w*.2),_rp=rng(),_np=(!win&&rng()<0.65)?_rp*0.25:_rp,pos=(win?0:p)+mg+(w-2*mg)*_np,nu=0;
+    /* PRD: кожна поразка +50% від базового шансу; перемога скидає; перші 3 апгрейди +20% */
+    var _lstr=_uc<0?-_uc:0,_wstr=_uc>0?_uc:0;
+    var _ap=Math.min(.97,p*(1+_lstr*.5));if(_wstr>=5)_ap=Math.min(.97,_ap+.05);if(s.ups<3)_ap=Math.min(.97,_ap*1.2);
+    var win=rng()<_ap,w=win?p:1-p,mg=Math.min(.04,w*.2),_rp=rng(),_np=(!win&&rng()<.25)?_rp*.4:_rp,pos=(win?0:p)+mg+(w-2*mg)*_np,nu=0;
     s.inv=s.inv.filter(function(q){return q.u!==src.u});s.ups++;if(sg.v>=25)s.dc.ups++;if(sg.v>=80)s.st.un++;
     gx(s,sg.v*CUR/12+(win?3+4*tg.ri:0),'u',150);
     if(win){s.upw=(s.upw||0)+1;nu=gain(s,tg.id,"upg",now,sg.id).u;if(p<=.1)s.st.ul++;if(p<=.03)s.st.uv++;if(p<=.02)s.st.um++;
       if(p<=.5){s.st.s5++;if(s.st.s5>s.st.s5m)s.st.s5m=s.st.s5}}else s.st.s5=0;
     s.st.upcons=win?((_uc>0?_uc:0)+1):((_uc<0?_uc:0)-1);
     add(s,now,"upgrade",{f:sg.id,t:tg.id,w:win?1:0},0);
-    var _hook=s.ups<=3?"first":_uf>1.1?"hot":_uf<0.75?"drain":"norm";
+    var _hook=s.ups<=3?"first":_lstr>=2?"hot":_wstr>=5?"drain":"norm";
     return{ok:true,res:{from:sg.id,to:tg.id,uid:src.u,nuid:nu,p:p,win:win,pos:pos,hook:_hook,cons:s.st.upcons}}}
   case"mint":{
     var mi=s.inv.filter(function(q){return q.u===(a.uid|0)})[0];if(!mi||!GIFT[mi.g])return no("e.noitem");if(mi.cl)return no("e.minted");
@@ -2289,6 +2426,7 @@ function run(s,a,rng,now,ctx){
   case"setnick":{
     var nn=String(a.nick==null?"":a.nick).trim().replace(/\s+/g," ");
     if(!/^[\p{L}\p{N}_.\- ]{3,20}$/u.test(nn))return no("e.nickfmt");
+    if(nickBanned(nn))return no("e.nickban");
     if(nn===s.prof.nick)return no("e.nicksame");
     if(s.prof.nc>=1){if((ctx.credits||0)-(s.prof.paid||0)<=0)return no("e.nickpay","NEED_PAY",{p:NICK.p});s.prof.paid=(s.prof.paid||0)+1}
     s.prof.nick=nn;s.prof.nc++;return{ok:true,res:{nick:nn,free:s.prof.nc===1}}}
@@ -2298,19 +2436,35 @@ function run(s,a,rng,now,ctx){
     return no("e.av")}
   case"setlang":{
     if(LANGS.indexOf(a.v)<0)return no("e.lang");s.prof.lang=a.v;return{ok:true,res:{}}}
+  case"shopbuy":{var bi=SHOPM[a.id];if(!bi)return no("e.shopnf");var allOw=Object.assign({},(ctx.owned||{}),(s.sh||{}));if(allOw[a.id])return no("e.owned");if(s.bal<bi.p)return no("e.coins",null,{need:bi.p});if(!s.sh)s.sh={};s.sh[a.id]=1;add(s,now,"shopbuy",{id:a.id},-bi.p);return{ok:true,res:{id:a.id}}}
   case"equip":{
-    if(!SC.some(function(x){return x[0]===a.slot&&x[0]!=="bundle"}))return no("e.slot");
+    if(!SC.some(function(x){return x[0]===a.slot}))return no("e.slot");
     if(!a.item){delete s.prof.eq[a.slot];return{ok:true,res:{}}}
     var it2=SHOPM[a.item];if(!it2||it2.cat!==a.slot)return no("e.shopnf");
-    if(!(ctx.owned&&ctx.owned[a.item]))return no("e.buyfirst");
+    var allOw2=Object.assign({},(ctx.owned||{}),(s.sh||{}));if(!allOw2[a.item])return no("e.buyfirst");
     s.prof.eq[a.slot]=a.item;return{ok:true,res:{}}}
   }
   return no("e.unknown");
 }
+function shopSale(now){
+  var d=Math.floor((+now-7*3600000)/86400000);
+  var seed=d*1013904223|0;
+  function r(){seed=(seed*1664525+1013904223)|0;return(seed>>>1)/2147483647}
+  var pool=SHOP.filter(function(x){return x.p>=40});
+  var cnt=4+(r()>.6?1:0)+(r()>.8?1:0);
+  var out={},seen={};
+  for(var i=0;i<pool.length*5&&Object.keys(out).length<cnt;i++){
+    var idx=Math.floor(r()*pool.length),it=pool[idx];
+    if(!it||seen[it.id])continue;seen[it.id]=1;
+    var pct=25+Math.round(r()*15);
+    out[it.id]={orig:Math.ceil(it.p*(1+pct/100)/5)*5,pct:pct}
+  }
+  return out
+}
 return{credit:credit,VER:"15",CFIN:CFIN,CBG:CBG,CSY:CSY,mintCost:mintCost,itemValue:itemValue,sellValue:sellValue,SELL_RATE:SELL_RATE,TG_INFO:TG_INFO,CR:CR,rarOf:rarOf,legacyGift:legacyGift,dropsOf:dropsOf,RAR:RAR,GIFTS:GL,GIFT:GIFT,CASES:CASES,CASE:CASE,TAGS:TAGS,dailyTasks:dailyTasks,DAILY:DAILY,RTP:RTP,RK_RTP:RK_RTP,RK_MAX:RK_MAX,LANGS:LANGS,upChance:upChance,upOk:upOk,rkBet:rkBet,rkPay:rkPay,rkRefund:rkRefund,rkMult:rkMult,rkT:rkT,rkCrash:rkCrash,rkCrashMin:rkCrashMin,RK_PITY_N:RK_PITY_N,RK_PITY_MAX:RK_PITY_MAX,rkApply:rkApply,AV:AV,SC:SC,SHOP:SHOP,SHOPM:SHOPM,NICK:NICK,
   ACH:ACH,ACHM:ACHM,achList:achList,achCount:achCount,caseOfDay:caseOfDay,expand:expand,xpBounds:xpBounds,
   gname:gname,gdesc:gdesc,cname:cname,cth:cth,rname:rname,tagname:tagname,sname:sname,sdesc:sdesc,aname:aname,adesc:adesc,
-  init:init,norm:norm,act:act,day:day,level:level,xpTable:LVT,LVMAX:LVMAX,invValue:invValue,pubView:pubView};
+  init:init,norm:norm,act:act,day:day,level:level,xpTable:LVT,LVMAX:LVMAX,invValue:invValue,pubView:pubView,nickBanned:nickBanned,shopSale:shopSale};
 });
 
 </script>
@@ -2319,7 +2473,7 @@ var UK={
 "splash.tag":"Колекціонуй · Відкривай · Покращуй","splash.skip":"Пропустити","seg.ops":"Історія","seg.hist":"Історія покупок","n.home":"Головна","n.cases":"Кейси",
 "n.inv":"Інвентар","n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профіль","n.ach":"Досягнення","n.tasks":"Завдання","n.rating":"Рейтинг","n.shop":"Магазин",
 "tile.up":"Без випадковості","tile.rocket":"Спільна гра онлайн","tile.rating":"Реальні гравці","tile.profile":"Нік, аватар, рівень",
-"tile.inv":["{n} подарунок", "{n} подарунки", "{n} подарунків"],"tile.ach":"{a} з {b}","tile.tasks":"{a} з {b} виконано","tile.shop":"{n} товарів за Stars",
+"tile.inv":["{n} подарунок", "{n} подарунки", "{n} подарунків"],"tile.ach":"{a} з {b}","tile.tasks":"{a} з {b} виконано","tile.shop":"{n} предметів",
 "home.note":"⭐ Stars — ігровий баланс mirgift, оцінений за цінами Telegram Gifts. Його заробляють безкоштовно: завдання, щоденна активність, досягнення, продаж подарунків. Це не ваші Telegram Stars: нічого не списується з Telegram, баланс не виводиться.",
 "mode.off":"Офлайн-режим: ⭐ Stars, інвентар і профіль зберігаються лише в цьому браузері. Щоб зберігати їх на сервері й показувати реальний рейтинг, вкажіть CONFIG.apiBase (див. README).",
 "home.bonus":"Забрати нагороду за активність","home.bonusDone":"Нагороду за сьогодні отримано","home.bonusWait":"Нагороду за сьогодні вже отримано. Повертайтеся завтра",
@@ -2351,7 +2505,7 @@ var UK={
 "rate.xps":"Найкращі гравці за досвідом (XP) і рівнем. Торкніться гравця, щоб відкрити профіль.",
 "rate.off":"Офлайн-режим: тут лише ви. Рейтинг із реальними гравцями доступний із сервером.","rate.empty":"Таблиця поки порожня.","rate.fail":"Не вдалося завантажити рейтинг.",
 "rate.lv":"Рівень {n}","rate.xpu":"{n} XP","shop.h":"Магазин оформлень",
-"shop.sub":"{n} цифрових товарів у {c} категоріях: рамки, анімовані аватари, теми, ефекти, кольори ніка, значки, титули, фони, ефекти рядка в рейтингу, оформлення інвентарю та сезонні набори. Усе косметичне й не впливає на ігри, кейси та ⭐.",
+"shop.sub":"{n} косметичних предметів у {c} категоріях: рамки, теми, ефекти, кольори ніка, значки, титули, фони, аватари, декор, рейтинг та інвентар. Купівля за ігровий баланс ⭐.","shop.saleTimer":"🔥 Знижки оновляться через {h}год {m}хв",
 "shop.pay":"Оплата відбувається лише через офіційні Telegram Stars. Покупка з’являється після підтвердження платежу сервером.",
 "shop.payTg":"Оплата Stars доступна лише всередині Telegram.",
 "shop.payOff":"Офлайн-режим: покупки за Stars доступні лише з підключеним сервером і всередині Telegram. Нічого не списується й не видається.","shop.all":"Усі","sc.frame":"Рамки",
@@ -2359,8 +2513,8 @@ var UK={
 "sc.anav":"Анімовані аватари","sc.deco":"Декор","sc.lrow":"Рейтинг: ефекти рядка","sc.skin":"Оформлення інвентарю","sc.bundle":"Сезонні набори","shop.buy":"Купити",
 "shop.buyB":"Купити набір","shop.own":"Набір придбано","shop.part":"Частину товарів набору вже придбано","shop.eq":"Вибрати","shop.uneq":"Зняти","shop.stars":"⭐ {n} Stars",
 "shop.sep":"Окремо ці товари коштують ⭐ {n}, набір — вигідніше.","buy.h":"Підтвердіть покупку",
-"buy.text":"Вартість: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Оплата лише через офіційні Telegram Stars. ⭐ Stars не використовуються, товар косметичний.",
-"buy.pay":"Оплатити ⭐ {p}","hist.h":"Історія покупок","hist.sub":"Тут показано лише платежі Telegram Stars, підтверджені сервером.",
+"buy.text":"Вартість: <b style=\"color:var(--gold)\">⭐ {p}</b>. Ваш баланс: ⭐ {b}. Товар косметичний.",
+"buy.pay":"Купити за ⭐ {p}","buy.nobal":"Не вистачає ⭐ {n}","shop.bought":"{n} додано","hist.h":"Історія покупок","hist.sub":"Покупки в магазині оформлень за ⭐.",
 "hist.empty":"Покупок ще немає. Тут з’являться лише підтверджені платежі Telegram Stars.","hist.paid":"Оплачено","shop.nickItem":"Зміна ніка",
 "stars.noServer":"Покупки за Stars доступні лише з підключеним сервером. Нічого не списано","stars.noTg":"Оплата Stars доступна лише всередині Telegram",
 "stars.paid":"Платіж отримано. Підтверджуємо покупку…","stars.cancel":"Оплату скасовано","stars.failed":"Не вдалося оплатити","stars.pending":"Платіж обробляється",
@@ -2371,7 +2525,7 @@ var UK={
 "st.rkruns":"Запусків Rocket","av.h":"Оберіть аватар","av.sub":"Аватар бачать інші гравці в рейтингу й у вашому публічному профілі.","av.tg":"Використати фото Telegram",
 "av.ok":"Аватар оновлено","nick.h":"Змінити нік","nick.free":"Перша зміна ніка безкоштовна.","nick.credit":"У вас є оплачена зміна ніка.",
 "nick.paid":"Кожна наступна зміна ніка коштує {p} ⭐ Telegram Stars. Оплата лише через офіційні Telegram Stars; перед оплатою буде підтвердження.","nick.cur":"Поточний нік",
-"nick.rule":"3–20 символів: літери, цифри, пробіл, _ . -","nick.save":"Зберегти","nick.next":"Далі","nick.bad":"Нік: 3–20 символів (літери, цифри, пробіл, _ . -)",
+"nick.rule":"3–20 символів: літери, цифри, _ . - · без нецензурної лексики","nick.save":"Зберегти","nick.next":"Далі","nick.bad":"Нік: 3–20 символів (літери, цифри, пробіл, _ . -)",
 "nick.same":"Це вже ваш нік","nick.ok":"Нік змінено на «{n}»","nick.payH":"Підтвердіть оплату",
 "nick.payT":"Новий нік: <b style=\"color:var(--gold)\">{n}</b><br>Вартість: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b><br>Оплата відбувається лише через офіційні Telegram Stars. ⭐ Stars не використовуються.",
 "set.h":"Налаштування","set.sub":"Мова, обліковий запис і правила гри.","set.lang":"Мова",
@@ -2396,7 +2550,7 @@ var UK={
 "e.claimed":"Нагороду вже отримано","e.taskwait":"Завдання ще не виконано","e.ach":"Досягнення не знайдено","e.achwait":"Досягнення ще не виконано",
 "e.n":"Можна відкрити від 1 до 5 кейсів за раз","e.nocase":"Кейс не знайдено","e.dup":"Подарунок вибрано двічі","e.noitem":"Подарунок не знайдено в інвентарі",
 "e.none":"Нічого не вибрано","e.nogift":"Подарунок не знайдено","e.target":"Ціль має бути дорожчою за обраний подарунок",
-"e.nickfmt":"Нік: 3–20 символів (літери, цифри, пробіл, _ . -)","e.nicksame":"Це вже ваш нік","e.nickpay":"Наступна зміна ніка платна","e.av":"Недоступний аватар",
+"e.nickfmt":"Нік: 3–20 символів (літери, цифри, пробіл, _ . -)","e.nicksame":"Це вже ваш нік","e.nickban":"Нік порушує правила — оберіть інший","e.nicktaken":"Цей нік вже зайнятий","e.nickpay":"Наступна зміна ніка платна","e.av":"Недоступний аватар",
 "e.photo":"Фото Telegram недоступне","e.lang":"Невідома мова","e.slot":"Невідома категорія","e.shopnf":"Товар не знайдено","e.buyfirst":"Спочатку придбайте цей товар",
 "e.unknown":"Невідома дія","e.auth":"Потрібна авторизація Telegram","e.rate":"Забагато запитів, спробуйте за мить","e.noplayer":"Гравця не знайдено",
 "e.nopay":"Оплату Stars не налаштовано на сервері","e.owned":"Цей товар уже придбано","e.bundleown":"У цьому наборі вже є товари, які ви придбали",
@@ -2416,7 +2570,7 @@ var UK={
 "case.inside":"Що всередині","tasks.sub3":"Оновлюються щодня о 00:00 за UTC. Прогрес зберігається на сервері, кожну нагороду можна забрати лише раз.",
 "tasks.streak":"Нагорода за вхід","task.rk2":"Зіграти 2 раунди Rocket зі ставкою від 5","task.rk3":"Зіграти 3 раунди Rocket зі ставкою від 5",
 "task.rk5":"Зіграти 5 раундів Rocket зі ставкою від 5","task.open2":"Відкрити 2 кейси","ago.now":"щойно","ago.m":"{n} хв тому","ago.h":"{n} год тому","dh.h":"Історія випадінь",
-"dh.recent":"Нещодавні рідкісні (Epic і вище)","dh.f_all":"Усі","dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.noneF":"Немає випадінь цієї рідкості",
+"dh.recent":"Нещодавні рідкісні (Epic і вище)","dh.f_all":"Усі","dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.f_m":"Mythical","dh.noneF":"Немає випадінь цієї рідкості",
 "dh.empty":"Поки порожньо. Відкрийте кейс або зробіть Upgrade — випадіння з’являться тут автоматично.","rk.ms50":"Мега-політ","rk.ms100":"Легендарний рівень",
 "rk.ms250":"Абсолютний максимум","rk.inRound":["{n} гравець у раунді", "{n} гравці в раунді", "{n} гравців у раунді"],
 "rk.lockedN":["{n} зафіксував", "{n} зафіксували", "{n} зафіксували"],"set.intro":"Заставка",
@@ -2429,8 +2583,8 @@ var UK={
 "e.rkamt0":"Недостатньо ⭐ Stars для ставки. Заробіть їх у завданнях або продайте предмет.","e.rkin":"Ви вже в цьому раунді","e.upfar":"Ціль надто дорога: шанс був би нижчим за 1%",
 "rk.refund":"Ставку повернено","h.rkref":"Rocket: повернення ставки ⭐ {bet}","h.k.rkref":"Rocket: повернення","h.upgradeW":"Upgrade успішний: «{f}» → «{t}»",
 "h.upgradeL":"Upgrade невдалий: «{f}» втрачено (ціль «{t}»)","up.win":"Успіх","up.lose":"Невдача","up.ev":"Очікування","up.confirm":"Запустити Upgrade?",
-"up.confirmSub":"Результат визначається чесно за показаним шансом. Дію не можна скасувати.","up.onFail":"При невдачі","up.onFailV":"предмет буде втрачено",
-"up.hookFirst":"✨ Новачку завжди везе!","up.hookHot":"🔥 Удача повертається!","up.hookDrain":"🧊 Серія виграшів…","up.spin":"Крутити · {p}%","up.won":"Успіх! Предмет ваш","up.lost":"Не пощастило","up.resWin":"Успіх","up.resLose":"Невдача","up.resWinT":"Ви отримали «{b}» замість «{a}»",
+"up.confirmSub":"Результат визначається чесно за показаним шансом. Дію не можна скасувати.","up.onFail":"При невдачі","up.onFailV":"предмет буде втрачено","up.pity":"Пітті бонус","up.pityV":"{n} поразк. → +{b}%",
+"up.hookFirst":"✨ Новачку завжди везе!","up.hookHot":"🔥 Пітті активний! Шанс ↑","up.hookDrain":"🌟 Серія перемог! Бонус +5%","up.spin":"Крутити · {p}%","up.won":"Успіх! Предмет ваш","up.lost":"Не пощастило","up.resWin":"Успіх","up.resLose":"Невдача","up.resWinT":"Ви отримали «{b}» замість «{a}»",
 "up.resLoseT":"«{a}» втрачено, ціль «{b}» не випала","up.ban1":"Рідкісний успіх","up.ban2":"Неймовірний успіх","up.winH":"Успіх","up.keepGoing":"Покращити далі цим предметом",
 "up.toInv":"До інвентаря","rk.amtMax":"Макс.","ach.t1":"Рідкісне","ach.t2":"Епічне","ach.t3":"Легендарне","ach.f.all":"Усі","ach.f.ready":"Готові","ach.f.got":"Отримані",
 "ach.none":"Тут поки порожньо.","ach.ev1":"Рідкісне досягнення","ach.ev2":"Епічне досягнення!","ach.ev3":"Легендарне досягнення","ach.tap":"Торкніться, щоб продовжити",
@@ -2469,7 +2623,7 @@ var EN={
 "splash.tag":"Collect · Open · Upgrade","splash.skip":"Skip","seg.ops":"History","seg.hist":"Purchase history","n.home":"Home","n.cases":"Cases","n.inv":"Inventory",
 "n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Profile","n.ach":"Achievements","n.tasks":"Tasks","n.rating":"Leaderboard","n.shop":"Shop","tile.up":"No randomness",
 "tile.rocket":"Shared online game","tile.rating":"Real players","tile.profile":"Nickname, avatar, level","tile.inv":["{n} gift", "{n} gifts"],"tile.ach":"{a} of {b}",
-"tile.tasks":"{a} of {b} done","tile.shop":"{n} items for Stars",
+"tile.tasks":"{a} of {b} done","tile.shop":"{n} items",
 "home.note":"⭐ Stars are mirgift's game balance, valued at Telegram Gifts prices. You earn them for free: tasks, daily activity, achievements, selling gifts. These are not your Telegram Stars: nothing is charged from Telegram and the balance can't be withdrawn.",
 "mode.off":"Offline mode: ⭐ Stars, inventory and profile are stored only in this browser. To keep them on the server and see the real leaderboard, set CONFIG.apiBase (see README).",
 "home.bonus":"Claim activity reward","home.bonusDone":"Today’s reward claimed","home.bonusWait":"Today’s reward is already claimed. Come back tomorrow","lv.short":"Lv. {n}",
@@ -2480,7 +2634,7 @@ var EN={
 "res.keep":"Keep in inventory","res.sellAll":"Sell all for ⭐ {v}","ms.h":"Result: {n}","ms.spent":"Spent","ms.value":"Value of gifts","ms.diff":"Difference","ms.best":"Best drop",
 "inv.sum":"{n} · total value ⭐ {v}","inv.empty":"Your inventory is empty. Open a case and the gift will appear here automatically.","inv.selAll":"Select all {r}",
 "inv.cancel":"Clear selection","inv.sel":"Selected: {n}. You will receive ⭐ {v}","inv.hint":"Tap gifts to select them for sale. The “i” button opens the item details and history.",
-“inv.sell”:”Sell selected”,”inv.sellall”:”Sell all”,”inv.details”:”Details”,”sell.one”:”Sell “{n}”?”,”sell.many”:”Sell {n} gifts?”,
+"inv.sell":"Sell selected","inv.sellall":"Sell all","inv.details":"Details","sell.one":"Sell “{n}”?","sell.many":"Sell {n} gifts?",
 "sell.text":"You will receive <b style=\"color:var(--gold)\">⭐ {v} ⭐ Stars</b>. The gifts will be removed from your inventory. This cannot be undone.","sell.ok":"Confirm sale",
 "cancel":"Cancel","close":"Close","great":"Great","sell.done":"Sold. +⭐ {v}","im.value":"Value","im.origin":"Origin of this copy","im.date":"Date received","im.case":"Case “{c}”",
 "im.up":"Upgrade","im.upFrom":"Upgrade from “{n}”","im.old":"Received earlier","im.toUp":"Upgrade this gift","ops.h":"⭐ Stars history",
@@ -2498,16 +2652,16 @@ var EN={
 "rate.xps":"Top players by experience (XP) and level. Tap a player to open their profile.",
 "rate.off":"Offline mode: only you are here. The real-player leaderboard needs the server.","rate.empty":"The table is empty for now.","rate.fail":"Could not load the leaderboard.",
 "rate.lv":"Level {n}","rate.xpu":"{n} XP","shop.h":"Cosmetics shop",
-"shop.sub":"{n} digital items in {c} categories: frames, animated avatars, themes, effects, nickname colors, badges, titles, backgrounds, leaderboard row effects, inventory styles and seasonal sets. Everything is cosmetic and does not affect games, cases or ⭐.",
-"shop.pay":"Payment goes only through official Telegram Stars. A purchase appears after the server confirms the payment.",
+"shop.sub":"{n} cosmetic items in {c} categories: frames, themes, effects, nickname colors, badges, titles, backgrounds, animated avatars, decor, leaderboard and inventory. Bought with game balance ⭐.","shop.saleTimer":"🔥 Sale refreshes in {h}h {m}m",
+"shop.pay":"Purchases are deducted from your in-game balance ⭐ instantly.",
 "shop.payTg":"Stars payment is available only inside Telegram.",
 "shop.payOff":"Offline mode: Stars purchases are available only with a connected server and inside Telegram. Nothing is charged or granted.","shop.all":"All","sc.frame":"Frames",
 "sc.effect":"Profile effects","sc.theme":"Themes","sc.nickc":"Nickname colors","sc.vip":"VIP statuses","sc.badge":"Badges","sc.title":"Titles","sc.bg":"Profile backgrounds",
 "sc.anav":"Animated avatars","sc.deco":"Decor","sc.lrow":"Leaderboard row effects","sc.skin":"Inventory styles","sc.bundle":"Seasonal sets","shop.buy":"Buy","shop.buyB":"Buy set",
 "shop.own":"Set purchased","shop.part":"Some items of this set are already purchased","shop.eq":"Equip","shop.uneq":"Remove","shop.stars":"⭐ {n} Stars",
 "shop.sep":"Bought separately these items cost ⭐ {n}, the set is a better deal.","buy.h":"Confirm purchase",
-"buy.text":"Price: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Payment only through official Telegram Stars. ⭐ Stars are not used, the item is cosmetic.",
-"buy.pay":"Pay ⭐ {p}","hist.h":"Purchase history","hist.sub":"Only Telegram Stars payments confirmed by the server are shown here.",
+"buy.text":"Price: <b style=\"color:var(--gold)\">⭐ {p}</b>. Your balance: ⭐ {b}. The item is cosmetic.",
+"buy.pay":"Buy for ⭐ {p}","buy.nobal":"Need ⭐ {n} more","shop.bought":"{n} added","hist.h":"Purchase history","hist.sub":"Cosmetics shop purchases paid in ⭐.",
 "hist.empty":"No purchases yet. Only confirmed Telegram Stars payments will appear here.","hist.paid":"Paid","shop.nickItem":"Nickname change",
 "stars.noServer":"Stars purchases are available only with a connected server. Nothing was charged","stars.noTg":"Stars payment is available only inside Telegram",
 "stars.paid":"Payment received. Confirming the purchase…","stars.cancel":"Payment cancelled","stars.failed":"Payment failed","stars.pending":"Payment is being processed",
@@ -2518,7 +2672,7 @@ var EN={
 "st.rkruns":"Rocket launches","av.h":"Choose an avatar","av.sub":"Other players see your avatar in the leaderboard and on your public profile.","av.tg":"Use Telegram photo",
 "av.ok":"Avatar updated","nick.h":"Change nickname","nick.free":"The first nickname change is free.","nick.credit":"You have a paid nickname change.",
 "nick.paid":"Every next nickname change costs {p} ⭐ Telegram Stars. Payment only through official Telegram Stars; you will confirm before paying.","nick.cur":"Current nickname",
-"nick.rule":"3–20 characters: letters, digits, space, _ . -","nick.save":"Save","nick.next":"Next","nick.bad":"Nickname: 3–20 characters (letters, digits, space, _ . -)",
+"nick.rule":"3–20 characters: letters, digits, _ . - · no profanity","nick.save":"Save","nick.next":"Next","nick.bad":"Nickname: 3–20 characters (letters, digits, space, _ . -)",
 "nick.same":"That is already your nickname","nick.ok":"Nickname changed to “{n}”","nick.payH":"Confirm payment",
 "nick.payT":"New nickname: <b style=\"color:var(--gold)\">{n}</b><br>Price: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b><br>Payment only through official Telegram Stars. ⭐ Stars are not used.",
 "set.h":"Settings","set.sub":"Language, account and game rules.","set.lang":"Language","set.langSub":"The chosen language applies to the whole app and is kept after a restart.",
@@ -2542,7 +2696,7 @@ var EN={
 "e.taskwait":"The task is not complete yet","e.ach":"Achievement not found","e.achwait":"The achievement is not complete yet","e.n":"You can open from 1 to 5 cases at once",
 "e.nocase":"Case not found","e.dup":"A gift was selected twice","e.noitem":"Gift not found in your inventory","e.none":"Nothing selected","e.nogift":"Gift not found",
 "e.target":"The target must be worth more than the selected gift","e.nickfmt":"Nickname: 3–20 characters (letters, digits, space, _ . -)",
-"e.nicksame":"That is already your nickname","e.nickpay":"The next nickname change is paid","e.av":"Avatar unavailable","e.photo":"Telegram photo unavailable",
+"e.nicksame":"That is already your nickname","e.nickban":"Nickname violates community rules — choose another","e.nickpay":"The next nickname change is paid","e.av":"Avatar unavailable","e.photo":"Telegram photo unavailable",
 "e.lang":"Unknown language","e.slot":"Unknown category","e.shopnf":"Item not found","e.buyfirst":"Buy this item first","e.unknown":"Unknown action",
 "e.auth":"Telegram authorization required","e.rate":"Too many requests, try again in a moment","e.noplayer":"Player not found",
 "e.nopay":"Stars payment is not configured on the server","e.owned":"You already own this item","e.bundleown":"This set contains items you already own",
@@ -2561,7 +2715,7 @@ var EN={
 "case.inside":"What's inside","tasks.sub3":"Reset daily at 00:00 UTC. Progress is stored on the server and each reward can be claimed only once.","tasks.streak":"Login reward",
 "task.rk2":"Play 2 Rocket rounds with a bet of 5 or more","task.rk3":"Play 3 Rocket rounds with a bet of 5 or more","task.rk5":"Play 5 Rocket rounds with a bet of 5 or more",
 "task.open2":"Open 2 cases","ago.now":"just now","ago.m":"{n} min ago","ago.h":"{n} h ago","dh.h":"Drop history","dh.recent":"Recent rare drops (Epic and above)","dh.f_all":"All",
-"dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.noneF":"No drops of this rarity yet",
+"dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.f_m":"Mythical","dh.noneF":"No drops of this rarity yet",
 "dh.empty":"Nothing yet. Open a case or make an Upgrade and your drops will appear here automatically.","rk.ms50":"Mega flight","rk.ms100":"Legendary run",
 "rk.ms250":"Absolute maximum","rk.inRound":["{n} player in the round", "{n} players in the round"],"rk.lockedN":["{n} cashed out", "{n} cashed out"],"set.intro":"Intro",
 "set.introSub":"The full 3D comet intro plays on your first visit. You can watch it again here.","set.replay":"Play the intro","rk.amt":"Your bet","rk.avail":"Available: ⭐ {b}",
@@ -2574,7 +2728,7 @@ var EN={
 "e.rkin":"You are already in this round","e.upfar":"The target is too expensive: the chance would be below 1%","rk.refund":"Bet refunded","h.rkref":"Rocket: bet ⭐ {bet} refunded",
 "h.k.rkref":"Rocket: refund","h.upgradeW":"Upgrade won: “{f}” → “{t}”","h.upgradeL":"Upgrade lost: “{f}” gone (target “{t}”)","up.win":"Win","up.lose":"Miss",
 "up.ev":"Expected value","up.confirm":"Start the Upgrade?","up.confirmSub":"The result is decided fairly by the chance shown. This cannot be undone.","up.onFail":"On a miss",
-"up.onFailV":"your item is lost","up.hookFirst":"✨ Beginner's luck!","up.hookHot":"🔥 Luck is rising!","up.hookDrain":"🧊 On a winning streak…","up.spin":"Spin · {p}%","up.won":"You won the item","up.lost":"No luck this time","up.resWin":"Win","up.resLose":"Miss",
+"up.onFailV":"your item is lost","up.pity":"Pity bonus","up.pityV":"{n} loss streak → +{b}%","up.hookFirst":"✨ Beginner's luck!","up.hookHot":"🔥 Pity boost! Chance ↑","up.hookDrain":"🌟 Win streak! +5% bonus","up.spin":"Spin · {p}%","up.won":"You won the item","up.lost":"No luck this time","up.resWin":"Win","up.resLose":"Miss",
 "up.resWinT":"You got “{b}” instead of “{a}”","up.resLoseT":"“{a}” is gone, “{b}” did not drop","up.ban1":"Rare win","up.ban2":"Incredible win","up.winH":"Success",
 "up.keepGoing":"Keep upgrading with it","up.toInv":"To inventory","rk.amtMax":"Max","ach.t1":"Rare","ach.t2":"Epic","ach.t3":"Legendary","ach.f.all":"All","ach.f.ready":"Ready",
 "ach.f.got":"Earned","ach.none":"Nothing here yet.","ach.ev1":"Rare achievement","ach.ev2":"Epic achievement!","ach.ev3":"Legendary achievement","ach.tap":"Tap to continue",
@@ -2611,7 +2765,7 @@ var RU={
 "splash.tag":"Собирай · Открывай · Улучшай","splash.skip":"Пропустить","seg.ops":"История","seg.hist":"История покупок","n.home":"Главная","n.cases":"Кейсы","n.inv":"Инвентарь",
 "n.up":"Upgrade","n.rocket":"Rocket","n.profile":"Профиль","n.ach":"Достижения","n.tasks":"Задания","n.rating":"Рейтинг","n.shop":"Магазин","tile.up":"Без случайности",
 "tile.rocket":"Общая онлайн-игра","tile.rating":"Реальные игроки","tile.profile":"Ник, аватар, уровень","tile.inv":["{n} подарок", "{n} подарка", "{n} подарков"],
-"tile.ach":"{a} из {b}","tile.tasks":"{a} из {b} выполнено","tile.shop":"{n} товаров за Stars",
+"tile.ach":"{a} из {b}","tile.tasks":"{a} из {b} выполнено","tile.shop":"{n} предметов",
 "home.note":"⭐ Stars — игровой баланс mirgift, оценённый по ценам Telegram Gifts. Его зарабатывают бесплатно: задания, ежедневная активность, достижения, продажа подарков. Это не ваши Telegram Stars: ничего не списывается с Telegram, баланс не выводится.",
 "mode.off":"Офлайн-режим: ⭐ Stars, инвентарь и профиль хранятся только в этом браузере. Чтобы хранить их на сервере и видеть реальный рейтинг, укажите CONFIG.apiBase (см. README).",
 "home.bonus":"Забрать награду за активность","home.bonusDone":"Награда за сегодня получена","home.bonusWait":"Награда за сегодня уже получена. Возвращайтесь завтра",
@@ -2642,16 +2796,16 @@ var RU={
 "rate.coins":"Лучшие игроки по балансу ⭐. Коснитесь игрока, чтобы открыть профиль.","rate.xps":"Лучшие игроки по опыту (XP) и уровню. Нажмите на игрока, чтобы открыть профиль.",
 "rate.off":"Офлайн-режим: здесь только вы. Рейтинг с реальными игроками доступен с сервером.","rate.empty":"Таблица пока пуста.","rate.fail":"Не удалось загрузить рейтинг.",
 "rate.lv":"Уровень {n}","rate.xpu":"{n} XP","shop.h":"Магазин оформлений",
-"shop.sub":"{n} цифровых товаров в {c} категориях: рамки, анимированные аватары, темы, эффекты, цвета ника, значки, титулы, фоны, эффекты строки в рейтинге, оформление инвентаря и сезонные наборы. Всё косметическое и не влияет на игры, кейсы и ⭐.",
-"shop.pay":"Оплата происходит только через официальные Telegram Stars. Покупка появляется после подтверждения платежа сервером.",
+"shop.sub":"{n} косметических предметов в {c} категориях: рамки, темы, эффекты, цвета ника, значки, титулы, фоны, аватары, декор, рейтинг и инвентарь. Покупка за игровой баланс ⭐.","shop.saleTimer":"🔥 Скидки обновятся через {h}ч {m}м",
+"shop.pay":"Покупка списывается с игрового баланса ⭐ — мгновенно.",
 "shop.payTg":"Оплата Stars доступна только внутри Telegram.",
 "shop.payOff":"Офлайн-режим: покупки за Stars доступны только с подключённым сервером и внутри Telegram. Ничего не списывается и не выдаётся.","shop.all":"Все","sc.frame":"Рамки",
 "sc.effect":"Эффекты профиля","sc.theme":"Темы","sc.nickc":"Цвета ника","sc.vip":"VIP-статусы","sc.badge":"Значки","sc.title":"Титулы","sc.bg":"Фоны профиля",
 "sc.anav":"Анимированные аватары","sc.deco":"Декор","sc.lrow":"Рейтинг: эффекты строки","sc.skin":"Оформление инвентаря","sc.bundle":"Сезонные наборы","shop.buy":"Купить",
 "shop.buyB":"Купить набор","shop.own":"Набор куплен","shop.part":"Часть товаров набора уже куплена","shop.eq":"Выбрать","shop.uneq":"Снять","shop.stars":"⭐ {n} Stars",
 "shop.sep":"По отдельности эти товары стоят ⭐ {n}, набор выгоднее.","buy.h":"Подтвердите покупку",
-"buy.text":"Стоимость: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b>. Оплата только через официальные Telegram Stars. ⭐ Stars не используются, товар косметический.",
-"buy.pay":"Оплатить ⭐ {p}","hist.h":"История покупок","hist.sub":"Здесь показаны только платежи Telegram Stars, подтверждённые сервером.",
+"buy.text":"Стоимость: <b style=\"color:var(--gold)\">⭐ {p}</b>. Ваш баланс: ⭐ {b}. Товар косметический.",
+"buy.pay":"Купить за ⭐ {p}","buy.nobal":"Не хватает ⭐ {n}","shop.bought":"{n} добавлен","hist.h":"История покупок","hist.sub":"Покупки в магазине оформлений за ⭐.",
 "hist.empty":"Покупок пока нет. Здесь появятся только подтверждённые платежи Telegram Stars.","hist.paid":"Оплачено","shop.nickItem":"Смена ника",
 "stars.noServer":"Покупки за Stars доступны только с подключённым сервером. Ничего не списано","stars.noTg":"Оплата Stars доступна только внутри Telegram",
 "stars.paid":"Платёж получен. Подтверждаем покупку…","stars.cancel":"Оплата отменена","stars.failed":"Не удалось оплатить","stars.pending":"Платёж обрабатывается",
@@ -2662,7 +2816,7 @@ var RU={
 "st.rkruns":"Запусков Rocket","av.h":"Выберите аватар","av.sub":"Аватар видят другие игроки в рейтинге и в вашем публичном профиле.","av.tg":"Использовать фото Telegram",
 "av.ok":"Аватар обновлён","nick.h":"Сменить ник","nick.free":"Первая смена ника бесплатна.","nick.credit":"У вас есть оплаченная смена ника.",
 "nick.paid":"Каждая следующая смена ника стоит {p} ⭐ Telegram Stars. Оплата только через официальные Telegram Stars; перед оплатой будет подтверждение.","nick.cur":"Текущий ник",
-"nick.rule":"3–20 символов: буквы, цифры, пробел, _ . -","nick.save":"Сохранить","nick.next":"Далее","nick.bad":"Ник: 3–20 символов (буквы, цифры, пробел, _ . -)",
+"nick.rule":"3–20 символов: буквы, цифры, _ . - · без мата","nick.save":"Сохранить","nick.next":"Далее","nick.bad":"Ник: 3–20 символов (буквы, цифры, пробел, _ . -)",
 "nick.same":"Это уже ваш ник","nick.ok":"Ник изменён на «{n}»","nick.payH":"Подтвердите оплату",
 "nick.payT":"Новый ник: <b style=\"color:var(--gold)\">{n}</b><br>Стоимость: <b style=\"color:var(--gold)\">⭐ {p} Telegram Stars</b><br>Оплата происходит только через официальные Telegram Stars. ⭐ Stars не используются.",
 "set.h":"Настройки","set.sub":"Язык, учётная запись и правила игры.","set.lang":"Язык",
@@ -2688,7 +2842,7 @@ var RU={
 "e.taskwait":"Задание ещё не выполнено","e.ach":"Достижение не найдено","e.achwait":"Достижение ещё не выполнено","e.n":"Можно открыть от 1 до 5 кейсов за раз",
 "e.nocase":"Кейс не найден","e.dup":"Подарок выбран дважды","e.noitem":"Подарок не найден в инвентаре","e.none":"Ничего не выбрано","e.nogift":"Подарок не найден",
 "e.target":"Цель должна быть дороже выбранного подарка","e.nickfmt":"Ник: 3–20 символов (буквы, цифры, пробел, _ . -)","e.nicksame":"Это уже ваш ник",
-"e.nickpay":"Следующая смена ника платная","e.av":"Аватар недоступен","e.photo":"Фото Telegram недоступно","e.lang":"Неизвестный язык","e.slot":"Неизвестная категория",
+"e.nickpay":"Следующая смена ника платная","e.nickban":"Ник нарушает правила — выберите другой","e.av":"Аватар недоступен","e.photo":"Фото Telegram недоступно","e.lang":"Неизвестный язык","e.slot":"Неизвестная категория",
 "e.shopnf":"Товар не найден","e.buyfirst":"Сначала купите этот товар","e.unknown":"Неизвестное действие","e.auth":"Нужна авторизация Telegram",
 "e.rate":"Слишком много запросов, попробуйте через мгновение","e.noplayer":"Игрок не найден","e.nopay":"Оплата Stars не настроена на сервере","e.owned":"Этот товар уже куплен",
 "e.bundleown":"В этом наборе есть товары, которые вы уже купили","e.invoice":"Telegram не создал счёт","e.notfound":"Не найдено","e.server":"Ошибка сервера",
@@ -2708,7 +2862,7 @@ var RU={
 "case.inside":"Что внутри","tasks.sub3":"Обновляются ежедневно в 00:00 по UTC. Прогресс хранится на сервере, каждую награду можно забрать только раз.",
 "tasks.streak":"Награда за вход","task.rk2":"Сыграть 2 раунда Rocket со ставкой от 5","task.rk3":"Сыграть 3 раунда Rocket со ставкой от 5",
 "task.rk5":"Сыграть 5 раундов Rocket со ставкой от 5","task.open2":"Открыть 2 кейса","ago.now":"только что","ago.m":"{n} мин назад","ago.h":"{n} ч назад","dh.h":"История выпадений",
-"dh.recent":"Недавние редкие (Epic и выше)","dh.f_all":"Все","dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.noneF":"Нет выпадений этой редкости",
+"dh.recent":"Недавние редкие (Epic и выше)","dh.f_all":"Все","dh.f_r":"Rare+","dh.f_e":"Epic+","dh.f_l":"Legendary+","dh.f_m":"Mythical","dh.noneF":"Нет выпадений этой редкости",
 "dh.empty":"Пока пусто. Откройте кейс или сделайте Upgrade — выпадения появятся здесь автоматически.","rk.ms50":"Мега-полёт","rk.ms100":"Легендарный уровень",
 "rk.ms250":"Абсолютный максимум","rk.inRound":["{n} игрок в раунде", "{n} игрока в раунде", "{n} игроков в раунде"],
 "rk.lockedN":["{n} зафиксировал", "{n} зафиксировали", "{n} зафиксировали"],"set.intro":"Заставка",
@@ -2721,8 +2875,8 @@ var RU={
 "e.rkamt0":"Недостаточно ⭐ Stars для ставки. Заработайте их в заданиях или продайте предмет.","e.rkin":"Вы уже в этом раунде","e.upfar":"Цель слишком дорогая: шанс был бы ниже 1%",
 "rk.refund":"Ставка возвращена","h.rkref":"Rocket: возврат ставки ⭐ {bet}","h.k.rkref":"Rocket: возврат","h.upgradeW":"Upgrade успешен: «{f}» → «{t}»",
 "h.upgradeL":"Upgrade неудачен: «{f}» потерян (цель «{t}»)","up.win":"Успех","up.lose":"Неудача","up.ev":"Ожидание","up.confirm":"Запустить Upgrade?",
-"up.confirmSub":"Результат определяется честно по показанному шансу. Действие нельзя отменить.","up.onFail":"При неудаче","up.onFailV":"предмет будет потерян",
-"up.hookFirst":"✨ Новичкам всегда везёт!","up.hookHot":"🔥 Удача возвращается!","up.hookDrain":"🧊 Серия выигрышей…","up.spin":"Крутить · {p}%","up.won":"Успех! Предмет ваш","up.lost":"Не повезло","up.resWin":"Успех","up.resLose":"Неудача","up.resWinT":"Вы получили «{b}» вместо «{a}»",
+"up.confirmSub":"Результат определяется честно по показанному шансу. Действие нельзя отменить.","up.onFail":"При неудаче","up.onFailV":"предмет будет потерян","up.pity":"Питти бонус","up.pityV":"{n} поражений → +{b}%",
+"up.hookFirst":"✨ Новичкам всегда везёт!","up.hookHot":"🔥 Питти активен! Шанс ↑","up.hookDrain":"🌟 Серия побед! Бонус +5%","up.spin":"Крутить · {p}%","up.won":"Успех! Предмет ваш","up.lost":"Не повезло","up.resWin":"Успех","up.resLose":"Неудача","up.resWinT":"Вы получили «{b}» вместо «{a}»",
 "up.resLoseT":"«{a}» потерян, цель «{b}» не выпала","up.ban1":"Редкий успех","up.ban2":"Невероятный успех","up.winH":"Успех","up.keepGoing":"Улучшать дальше этим предметом",
 "up.toInv":"В инвентарь","rk.amtMax":"Макс.","ach.t1":"Редкое","ach.t2":"Эпическое","ach.t3":"Легендарное","ach.f.all":"Все","ach.f.ready":"Готовы","ach.f.got":"Полученные",
 "ach.none":"Здесь пока пусто.","ach.ev1":"Редкое достижение","ach.ev2":"Эпическое достижение!","ach.ev3":"Легендарное достижение","ach.tap":"Коснитесь, чтобы продолжить",
@@ -2861,7 +3015,7 @@ function pm(w){return(w/10).toFixed(w%10?1:0)+"%"}
 function avatar(p,size){
   var eq=p.eq||{},fr=item(eq.frame),ef=item(eq.effect),an=item(eq.anav),dc=item(eq.deco),inner;
   if(an)inner=an.e;
-  else if(p.av&&p.av.t==="tg"&&p.ph)inner='<img src="'+esc(p.ph)+'" alt="" referrerpolicy="no-referrer">';
+  else if((!p.av||p.av.t==="tg")&&p.ph)inner='<img src="'+esc(p.ph)+'" alt="" referrerpolicy="no-referrer">';
   else inner=(p.av&&p.av.v)||"🦊";
   var cls="avx"+(fr?" hasfr fr-"+(fr.o.an||"st"):"")+(ef?" ef-"+ef.o.k:"")+(an?" an-"+an.o.an:"");
   var st="--s:"+size+"px"+(fr?";--f1:"+fr.o.a+";--f2:"+fr.o.b:"")+(ef&&ef.o.c?";--e1:"+ef.o.c:"")+(ef&&ef.o.em?";--emc:'"+ef.o.em+"'":"");
@@ -2914,7 +3068,7 @@ var Api={
   },
   board:function(type){
     if(remote)return net(CONFIG.apiBase+"/api/leaderboard?type="+type,{headers:H()}).then(function(d){if(!d.ok)throw new Error();return d});
-    var me={n:G.prof.nick,s:type==="xp"?G.xp:G.bal,lv:E.level(G),av:G.prof.av,eq:G.prof.eq,me:true};
+    var me={n:G.prof.nick,s:type==="xp"?G.xp:G.bal,lv:E.level(G),av:G.prof.av,eq:G.prof.eq,ph:G.photo||MYPH,me:true};
     return Promise.resolve({rows:[me],rank:1});
   },
   profile:function(pub){return net(CONFIG.apiBase+"/api/profile?id="+encodeURIComponent(pub),{headers:H()})},
@@ -4338,8 +4492,9 @@ $("cdBtn").onclick=function(){
   if(opening||!cur)return;var c=cur,n=qty,tot=c.price*n;
   if(G.bal<tot){toast(t("case.need",{n:fmt(tot-G.bal)}));return}
   opening=true;G.bal-=tot;$("bal").textContent=fmt(G.bal);$("hb").textContent=fmt(G.bal);renderCaseDetail();
+  if(!remote)G.bal+=tot;
   act({type:"open",id:c.id,n:n},true).then(function(res){
-    if(!res){opening=false;G.bal+=tot;$("bal").textContent=fmt(G.bal);$("hb").textContent=fmt(G.bal);renderCaseDetail();return}
+    if(!res){opening=false;if(remote){G.bal+=tot;$("bal").textContent=fmt(G.bal);$("hb").textContent=fmt(G.bal);}renderCaseDetail();return}
     if(n===1){if(quickOpen){$("rollWrap").hidden=true;$("multi").hidden=true;finishOpen(c,res);}else{$("multi").hidden=true;$("rollWrap").hidden=false;roulette(c,res.items[0],function(){finishOpen(c,res)});}}
     else{$("rollWrap").hidden=true;if(quickOpen){finishOpen(c,res);}else{multiOpen(c,res,function(){finishOpen(c,res)});}}
   });
@@ -4384,7 +4539,7 @@ function revealOne(c,res){
   for(i=0;i<14;i++){a=i*Math.PI*2/(i<8?8:6)+(i<8?0:.5);rr=i<8?78:46;pat+='<use href="#gs-'+g.id+'" x="'+(100+Math.cos(a)*rr-9).toFixed(1)+'" y="'+(96+Math.sin(a)*rr-9).toFixed(1)+'" width="18" height="18"/>'}
   var spk="";if(g.ri>=2)for(i=0;i<(g.ri>=4?10:6);i++)spk+='<i class="gvs" style="left:'+(8+((i*37+g.sx*13)%84))+'%;top:'+(8+((i*53+g.sx*7)%60))+'%;animation-delay:'+(i*.37).toFixed(2)+'s"></i>';
   modal('<div class="r'+g.ri+' revc" style="--gh:'+g.h+'">'+'<div class="gvbg"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+pat+'</svg></div>'+(g.ri>=4?'<div class="gvrays"></div>':'')+spk+'<div class="rn">'+rn(g.ri)+'</div><div class="big" id="rv3">'+giftArt(g)+'</div><h3>'+esc(gn(g))+'</h3><p>'+t("res.text",{d:esc(gd(g)),v:fmt(g.v)})+'</p></div>'+
-    '<button class="btn gold block" data-sellone="'+it.uid+'">'+t("res.sell",{v:fmt(g.v)})+'</button>'+
+    '<button class="btn gold block" data-sellone="'+it.uid+'">'+t("res.sell",{v:fmt(sellV(it))})+'</button>'+
     (can?'<button class="btn block" data-again>'+t("res.again")+'</button>':'')+'<button class="btn ghost block" data-close>'+t("res.keep")+'</button>');
   put3d("rv3",g,{appear:true});
 }
@@ -4416,7 +4571,7 @@ function multiOpen(c,res,done){
   setTimeout(done,last+(reduce?500:1500));
 }
 function revealMulti(c,res){
-  var its=res.items.map(function(x){return{x:x,g:E.GIFT[x.g]}}),val=its.reduce(function(a,i){return a+i.g.v},0),sellVal=Math.round(val*(E.SELL_RATE||.3));
+  var its=res.items.map(function(x){return{x:x,g:E.GIFT[x.g]}}),val=its.reduce(function(a,i){return a+i.g.v},0),sellVal=its.reduce(function(a,i){return a+sellV(i.x)},0);
   var best=its.slice().sort(function(a,b){return b.g.v-a.g.v})[0].g,diff=val-res.total,aff=G.bal>=c.price*res.n;lastUids=res.items.map(function(x){return x.uid});
   modal('<h3>'+t("ms.h",{n:"×"+res.n})+'</h3><div class="msgrid">'+its.map(function(i,ix){return '<button type="button" class="ms r'+i.g.ri+'" style="--i:'+ix+'" data-gv="'+i.g.id+'">'+giftArt(i.g)+'<b>'+esc(gn(i.g))+'</b><small>⭐ '+fmt(i.g.v)+'</small>'+'</button>'}).join("")+'</div>'+
     '<div class="kv"><span>'+t("ms.spent")+'</span><b>⭐ '+fmt(res.total)+'</b></div><div class="kv"><span>'+t("ms.value")+'</span><b>⭐ '+fmt(val)+'</b></div>'+
@@ -5794,7 +5949,7 @@ function renderProfile(){
   $("profBody").innerHTML=pcard(p)+'<div class="sellbar"><button class="btn sm" data-do="nick">'+t("prof.nick")+'</button><button class="btn ghost sm" data-do="avatar">'+t("prof.av")+'</button><button class="btn ghost sm" data-go="shop">'+t("prof.shop")+'</button><button class="btn ghost sm" data-go="ach">'+t("n.ach")+'</button><button class="btn ghost sm" data-go="gifts">'+t("n.gifts")+'</button><button class="btn ghost sm" data-go="settings">'+t("prof.set")+'</button></div><div class="stats">'+pstats(p,true)+'</div>'+histHTML();
 }
 /* ===== Історія випадінь (реальна, зберігається на сервері: G.dh — усі, G.rh — Epic+) ===== */
-var hf="all",HFS=[["all",0],["r",2],["e",3],["l",4]];
+var hf="all",HFS=[["all",0],["r",2],["e",3],["l",4],["m",5]];
 function dropSrc(h){
   if(h.c==="upg"){var f=h.f&&E.GIFT[h.f];return '<svg class="ic"><use href="#i-up"/></svg> '+(f?t("im.upFrom",{n:esc(gn(f))}):t("im.up"))}
   var c=E.CASE[h.c];return '🎁 '+(c?esc(cn(c)):t("im.old"))}
@@ -5826,6 +5981,7 @@ var pendingNick="";
 function nickGo(){
   var n=($("nickIn").value||"").trim().replace(/\s+/g," ");
   if(!/^[\p{L}\p{N}_.\- ]{3,20}$/u.test(n)){toast(t("nick.bad"));return}
+  if(E.nickBanned(n)){toast(t("e.nickban"));return}
   if(n===G.prof.nick){toast(t("nick.same"));return}
   var free=G.prof.nc===0,cr=(G.shop&&G.shop.credits)||0;
   if(free||cr>0){closeModal();act({type:"setnick",nick:n}).then(function(r){r&&toast(t("nick.ok",{n:r.nick}))});return}
@@ -5843,7 +5999,7 @@ function renderSettings(){
 
 /* ===== Магазин за Telegram Stars ===== */
 var shopCat="all";
-function owned(){return(G&&G.shop&&G.shop.owned)||{}}
+function owned(){return Object.assign({},(G&&G.shop&&G.shop.owned)||{},(G&&G.sh)||{})}
 function payReady(){return !!(remote&&tg&&tg.openInvoice)}
 function buildShopChips(){$("shopChips").innerHTML='<button data-c="all" class="'+(shopCat==="all"?"on":"")+'">'+t("shop.all")+'</button>'+E.SC.map(function(c){return '<button data-c="'+c[0]+'" class="'+(shopCat===c[0]?"on":"")+'">'+t("sc."+c[0])+'</button>'}).join("")}
 $("shopChips").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;shopCat=b.dataset.c;buildShopChips();renderShop()};
@@ -5857,19 +6013,23 @@ function preview(it){
   if(c==="bg")return '<div class="pv" style="background:'+it.o.css+'"></div>';
   if(c==="theme")return '<div class="pv" style="background:linear-gradient(135deg,'+it.o.v+','+it.o.d+' 55%,'+it.o.g+')"></div>';
   if(c==="lrow")return '<div class="pv"><div class="row lr-'+it.o.k+' rowp">1 · '+esc(nk)+'</div></div>';
-  if(c==="skin"){return '<div class="pv" data-skp="'+it.o.k+'" style="gap:6px"><div class="gc r4 sk-'+it.o.k+'" style="width:54px;padding:6px 2px;font-size:11px;'+(it.o.k==="gold"?"border-color:#e8c468":it.o.k==="neon"?"border-color:#a855f7;box-shadow:0 0 14px #a855f7":it.o.k==="holo"?"border-color:#ff4d8d":it.o.k==="dark"?"background:#050308;border-color:#2a2238":"border-color:rgba(255,255,255,.5)")+'">🎁</div></div>'}
+  if(c==="skin"){return '<div class="pv" data-skp="'+it.o.k+'" style="gap:6px"><div class="gc r4 sk-'+it.o.k+'" style="width:54px;padding:6px 2px;font-size:11px">🎁</div></div>'}
   if(c==="bundle")return '<div class="pv emo">'+it.o.m.map(function(m){return item(m).e}).join("")+'</div>';
   return '<div class="pv">'+it.e+'</div>'}
 function bundleState(i){var ow=owned(),n=i.o.m.filter(function(m){return ow[m]}).length;return{all:n===i.o.m.length,part:n>0&&n<i.o.m.length}}
 function renderShop(){
   $("shopSub").textContent=t("shop.sub",{n:E.SHOP.length,c:E.SC.length});
-  $("payNote").textContent=payReady()?t("shop.pay"):(remote?t("shop.payTg"):t("shop.payOff"));
-  var ow=owned(),eq=G.prof.eq||{};
+  var _sNext=new Date();_sNext.setUTCHours(7,0,0,0);if(_sNext<=new Date())_sNext.setDate(_sNext.getDate()+1);
+  var _sMs=+_sNext-Date.now(),_sH=Math.floor(_sMs/3600000),_sM=Math.floor((_sMs%3600000)/60000);
+  var _sEl=$("shopSaleTimer");if(_sEl)_sEl.textContent=t("shop.saleTimer",{h:_sH,m:_sM});
+  var ow=owned(),eq=G.prof.eq||{},sales=E.shopSale?E.shopSale(Date.now()):{};
   $("shopList").innerHTML=E.SHOP.filter(function(i){return shopCat==="all"||i.cat===shopCat}).map(function(i){
-    var btn,has,on=false,pr='<div class="pr">'+t("shop.stars",{n:i.p})+(i.cat==="bundle"?'<s>⭐ '+i.o.sum+'</s>':'')+'</div>';
-    if(i.cat==="bundle"){var bs=bundleState(i);has=bs.all;btn=has?'<span class="rw">'+t("shop.own")+'</span>':bs.part?'<span class="rw" style="font-size:11px;color:var(--muted)">'+t("shop.part")+'</span>':'<button class="btn gold sm" data-buy="'+i.id+'">'+t("shop.buyB")+'</button>'}
-    else{has=!!ow[i.id];on=eq[i.cat]===i.id;btn=has?'<button class="btn '+(on?"ghost":"")+' sm" data-eq="'+i.id+'">'+(on?t("shop.uneq"):t("shop.eq"))+'</button>':'<button class="btn gold sm" data-buy="'+i.id+'">'+t("shop.buy")+'</button>'}
-    return '<div class="item'+(has?" own":"")+(on?" eq":"")+'">'+preview(i)+'<b>'+esc(sn(i))+'</b><small>'+t("sc."+i.cat)+'. '+esc(sd(i))+'</small>'+pr+btn+'</div>'}).join("");
+    var btn,has,on=false,pr='<div class="pr">⭐ '+i.p+'</div>';
+    has=!!ow[i.id];on=eq[i.cat]===i.id;
+    var sal=!has&&sales[i.id],sprBadge=sal?'<span class="sale-badge">-'+sal.pct+'%</span>':'';
+    var prEl=sal?'<div class="pr"><s class="pr-orig">⭐ '+sal.orig+'</s><span class="pr-sale"> ⭐ '+i.p+'</span></div>':pr;
+    btn=has?'<button class="btn '+(on?"ghost":"")+' sm" data-eq="'+i.id+'">'+(on?t("shop.uneq"):t("shop.eq"))+'</button>':'<button class="btn gold sm'+(sal?" sale-btn":"")+'" data-buy="'+i.id+'">'+t("shop.buy")+' ⭐ '+i.p+'</button>';
+    return '<div class="item'+(has?" own":"")+(on?" eq":"")+(sal?" on-sale":"")+'">'+sprBadge+preview(i)+'<b>'+esc(sn(i))+'</b><small>'+t("sc."+i.cat)+'. '+esc(sd(i))+'</small>'+prEl+btn+'</div>'}).join("");
 }
 $("shopList").addEventListener("click",function(e){
   var b=e.target.closest("[data-buy]"),q=e.target.closest("[data-eq]");
@@ -5877,8 +6037,8 @@ $("shopList").addEventListener("click",function(e){
   if(q){var it=item(q.dataset.eq),on=(G.prof.eq||{})[it.cat]===it.id;act({type:"equip",slot:it.cat,item:on?"":it.id})}
 });
 function buyConfirm(id){
-  var it=item(id);
-  modal('<h3>'+t("buy.h")+'</h3>'+preview(it).replace("pv","pv big2")+'<h3 style="font-size:15px">'+esc(sn(it))+'</h3><p>'+esc(sd(it))+(it.cat==="bundle"?'<br>'+t("shop.sep",{n:it.o.sum}):'')+'<br>'+t("buy.text",{p:it.p})+'</p><button class="btn gold block" data-do="buyok" data-id="'+id+'">'+t("buy.pay",{p:it.p})+'</button><button class="btn ghost block" data-close>'+t("cancel")+'</button>');
+  var it=item(id),canAfford=G.bal>=it.p;
+  modal('<h3>'+t("buy.h")+'</h3>'+preview(it).replace("pv","pv big2")+'<h3 style="font-size:15px">'+esc(sn(it))+'</h3><p>'+esc(sd(it))+'<br>'+t("buy.text",{p:it.p,b:fmt(G.bal)})+'</p>'+(canAfford?'<button class="btn gold block" data-do="buyok" data-id="'+id+'">'+t("buy.pay",{p:it.p})+'</button>':'<button class="btn block" disabled style="opacity:.5">'+t("buy.nobal",{n:fmt(it.p-G.bal)})+'</button>')+'<button class="btn ghost block" data-close>'+t("cancel")+'</button>');
 }
 function stars(id,after,onPaid){
   if(!remote){toast(t("stars.noServer"));return}
@@ -5902,9 +6062,9 @@ function waitBuy(id,after){var n=0;(function tick(){Api.load().then(function(s){
   var ok=id==="nick"?(G.shop.credits>0):(item(id)&&item(id).cat==="bundle"?item(id).o.m.every(function(m){return G.shop.owned[m]}):!!G.shop.owned[id]);
   if(ok){toast(t("stars.ok"));after&&after()}else if(++n<8)setTimeout(tick,1500);else toast(t("stars.wait"))}).catch(function(){})})()}
 function renderHist(){
-  var h=(G.shop&&G.shop.hist)||[];
-  $("histList").innerHTML=h.length?h.map(function(x){var it=x.item==="nick"?{n:t("shop.nickItem"),e:"✏️"}:(item(x.item)?{n:sn(item(x.item)),e:item(x.item).e}:{n:x.item,e:"🎁"});
-    return '<div class="row"><div class="av">'+it.e+'</div><div class="nm">'+esc(it.n)+'<small>'+dt(x.ts)+' · '+t("hist.paid")+'</small></div><div class="sc">⭐ '+x.stars+'</div></div>'}).join("")
+  var h=(G.hist||[]).filter(function(x){return x.k==="shopbuy"});
+  $("histList").innerHTML=h.length?h.map(function(x){var id=x.x&&x.x.id,it=id?item(id):null;
+    return '<div class="row"><div class="av">'+(it?it.e:"🎁")+'</div><div class="nm">'+esc(it?sn(it):(id||"?"))+'<small>'+dt(x.t)+'</small></div><div class="sc">⭐ '+Math.abs(x.a||0)+'</div></div>'}).join("")
     :'<div class="empty">'+t("hist.empty")+'</div>';
 }
 
@@ -5927,7 +6087,7 @@ $("sheet").addEventListener("click",function(e){
     case"avatar":avatarModal();break;
     case"nickgo":nickGo();break;
     case"nickpay":closeModal();stars("nick",function(){act({type:"setnick",nick:pendingNick}).then(function(r){r&&toast(t("nick.ok",{n:r.nick}))})});break;
-    case"buyok":closeModal();stars(d.dataset.id);break;
+    case"buyok":closeModal();act({type:"shopbuy",id:d.dataset.id}).then(function(r){if(r){renderShop();toast(t("shop.bought",{n:sn(item(d.dataset.id))}))}});break;
   }
 });
 document.addEventListener("click",function(e){var d=e.target.closest("#profBody [data-do]");if(d){if(d.dataset.do==="nick")nickModal();if(d.dataset.do==="avatar")avatarModal()}});
@@ -5955,6 +6115,76 @@ Api.load().then(function(s){
 window.__mg={t:t,setLang:setLang,get wheel(){return wheel},get lang(){return lang},get rk(){return rk},get G(){return G}};
 })();
 
+/* ═══════════════════════════════════════
+   ❄️  ЗИМОВЕ ОНОВЛЕННЯ 2026 — логіка
+   ═══════════════════════════════════════ */
+(function(){
+  var W="mirgift:winter";
+  function isW(){return localStorage.getItem(W)==="1"}
+
+  function setText(){
+    var on=isW();
+    var btn=document.getElementById("winterToggle");
+    var lbl=document.getElementById("winterCardLabel");
+    var sub=document.getElementById("winterCardSub");
+    if(btn){btn.textContent=on?"❄️ Вимкнути":"❄️ Увімкнути";btn.className="winter-toggle"+(on?"":" w-off")}
+    if(lbl)lbl.textContent=on?"✓ Активно":"Вимкнено";
+    if(sub)sub.textContent=on?"Зимова тема увімкнена — сніг та крижане небо.":"Вмикай крижаний режим з живим снігом та нічним небом.";
+  }
+
+  function nyTimer(){
+    var el=document.getElementById("nyCountdown");if(!el)return;
+    var now=new Date(),y=now.getFullYear();
+    var ny=new Date(y+1,0,1);
+    if(now.getMonth()===0&&now.getDate()<=2){el.textContent="🎆 З Новим "+y+" Роком!";return}
+    var ms=+ny-+now,d=Math.floor(ms/86400000),h=Math.floor((ms%86400000)/3600000),m=Math.floor((ms%3600000)/60000);
+    el.textContent="🎆 до "+ny.getFullYear()+": "+d+"д "+h+"год "+m+"хв";
+  }
+
+  var sOn=false;
+  function startSnow(){
+    if(sOn)return;sOn=true;
+    var c=document.getElementById("snowCnt");if(!c)return;
+    var ch=["❄","❅","❆","✦","·","✧","⁕"];
+    for(var i=0;i<28;i++){
+      var el=document.createElement("span");el.className="snowflake";
+      el.textContent=ch[Math.floor(Math.random()*ch.length)];
+      var size=(10+Math.random()*10).toFixed(0);
+      var dur=(7+Math.random()*9).toFixed(1);
+      var delay=(-Math.random()*12).toFixed(1);
+      var left=(Math.random()*106-3).toFixed(0);
+      var dx=((Math.random()-.5)*120).toFixed(0);
+      el.style.cssText="--ss:"+size+"px;--sd:"+dur+"s;--sl:"+delay+"s;--sx:"+dx+"px;left:"+left+"%";
+      c.appendChild(el);
+    }
+  }
+  function stopSnow(){sOn=false;var c=document.getElementById("snowCnt");if(c)c.innerHTML=""}
+
+  function applyWinter(on){
+    if(on){
+      document.documentElement.dataset.ev="winter";
+      startSnow();
+      var b=document.getElementById("winterBanner");if(b)b.hidden=false;
+      nyTimer();
+    }else{
+      delete document.documentElement.dataset.ev;
+      stopSnow();
+      var b=document.getElementById("winterBanner");if(b)b.hidden=true;
+    }
+    setText();
+  }
+
+  window.toggleWinter=function(){
+    var on=!isW();localStorage.setItem(W,on?"1":"0");applyWinter(on);
+  };
+
+  document.addEventListener("click",function(e){
+    if(e.target.id==="wbClose"){var b=document.getElementById("winterBanner");if(b)b.hidden=true}
+  });
+
+  if(isW())applyWinter(true);else setText();
+  setInterval(function(){if(isW())nyTimer()},60000);
+})();
 </script>
 </body>
 </html>
